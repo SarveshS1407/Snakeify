@@ -4,7 +4,7 @@ Overall Phase: Phase 3 — Game Engine
 Current Milestone: P3-01 — Deterministic fixed-tick simulation
 Whole-Project Progress: 14.3% (8/56 verified tasks)
 Phase 1 Progress: 50.0% (6/12 verified tasks)
-Implementation Progress: 14.3% verified; 6 implemented tasks blocked on live runtime/asset availability; P3-01 verified and awaiting push
+Implementation Progress: 14.3% verified; 6 implemented tasks blocked on live runtime/asset availability
 
 Scope expanded on 2026-12-04 per the full-game master prompt. Whole-project progress is verified tasks divided by 56 tracked tasks; Phase 1 progress remains verified Phase 1 tasks divided by 12. Existing phase progress is preserved. A task is counted only after relevant checks pass; PUSHED rows require a remote commit check.
 
@@ -51,7 +51,7 @@ All new tasks begin NOT STARTED unless noted. Phase 1 rows above remain the sour
 
 | ID | Development Task | Status | Verification | Commit |
 | --- | --- | --- | --- | --- |
-| P3-01 | Deterministic fixed-tick simulation model | VERIFIED | Pure accumulator caps catch-up at five ticks and is integrated with animation-frame timing; TypeScript, 13 tests, and all-platform export pass | — |
+| P3-01 | Deterministic fixed-tick simulation model | PUSHED | Pure accumulator caps catch-up at five ticks and is integrated with animation-frame timing; TypeScript, 13 tests, and all-platform export pass; remote verified | `3fa3ddc` |
 | P3-02 | Core movement, turn rules, food, growth, collision, and scoring | PUSHED | Existing six engine tests pass; remote commit verified | `697911d` |
 | P3-03 | Pause, resume, restart, difficulty progression, and single-loop lifecycle | NOT STARTED | Pending | — |
 | P3-04 | Engine state integration for obstacles and mode modifiers | NOT STARTED | Pending | — |

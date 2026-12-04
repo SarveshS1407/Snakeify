@@ -116,3 +116,4 @@
 
 - Began P3-01: move Classic game updates from interval-driven React effects to a deterministic fixed-step scheduler with bounded catch-up after delayed frames.
 - Implemented `advanceFixedTicks` and integrated it with `requestAnimationFrame`. Verification passed: TypeScript, 13 tests (including four scheduler tests), all-platform Expo export, and diff check.
+- Commit: `3fa3ddc` — `feat(game): add deterministic fixed tick scheduler`; push succeeded and `origin/main` was verified at the same hash. P3-01 is PUSHED.
