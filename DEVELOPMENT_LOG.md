@@ -95,4 +95,5 @@
 
 - Replaced the settings placeholder with four SQLite-persisted toggles for sound effects, background music, vibration, and visual effects. Controls stay disabled until saved preferences hydrate.
 - Verification: TypeScript passed; 6 engine tests passed; web, Android, and iOS Expo exports passed. Live interaction remains blocked by the blank local browser preview.
+- Commit: `942e097` — `feat(settings): add persistent preference controls`; push succeeded and `origin/main` was verified at the same hash. P1-10 remains BLOCKED and is not counted as verified.
 - Current task: P1-10 — BLOCKED pending a working runtime preview or device test.

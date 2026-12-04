@@ -19,7 +19,7 @@ Scope expanded on 2026-12-04 per the full-game master prompt. Whole-project prog
 | P1-07 | Game setup screen | BLOCKED | TypeScript, 6 engine tests, Expo SDK check, and web/Android/iOS exports pass; browser app renders blank on ports 8084 and 8085, so setup interactions/runtime are unverified; implementation commit is pushed | `8ab8ca4` |
 | P1-08 | Statistics screen foundation | BLOCKED | SQLite-backed best score, games, food count, and recent sessions implemented; TypeScript, 6 engine tests, and all-platform export pass; live browser runtime renders blank so UI remains unverified; commit is pushed | `5d8dc7a` |
 | P1-09 | Profile screen | BLOCKED | Editable persisted player name, real game summaries, available skin presets, and settings shortcut implemented; TypeScript, 6 engine tests, and all-platform export pass; runtime renders blank; commit is pushed | `31a3f76` |
-| P1-10 | Settings and preferences persistence | BLOCKED | Four settings switches read/write persisted SQLite preferences and wait for hydration; TypeScript, 6 engine tests, and all-platform export pass; live interaction remains unverified due blank preview | — |
+| P1-10 | Settings and preferences persistence | BLOCKED | Four settings switches read/write persisted SQLite preferences and wait for hydration; TypeScript, 6 engine tests, and all-platform export pass; live interaction remains unverified due blank preview; commit is pushed | `942e097` |
 | P1-11 | Responsive layout verification | NOT STARTED | Web bundle passed; device-size and safe-area review pending | — |
 | P1-12 | Final testing and audit | NOT STARTED | Phase completion checks pending | — |
 
