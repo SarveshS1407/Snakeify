@@ -6,7 +6,7 @@ Whole-Project Progress: 39.3% (22/56 verified tasks)
 Phase 1 Progress: 50.0% (6/12 verified tasks)
 Phase 6 Progress: 75.0% (3/4 verified tasks)
 Phase 7 Progress: 80.0% (4/5 verified tasks)
-Implementation Progress: 39.3% verified; 13 implemented tasks blocked on live runtime/asset availability
+Implementation Progress: 39.3% verified; 14 implemented tasks blocked on live runtime/asset availability
 
 Scope expanded on 2026-12-04 per the full-game master prompt. Whole-project progress is verified tasks divided by 56 tracked tasks; Phase 1 progress remains verified Phase 1 tasks divided by 12. Existing phase progress is preserved. A task is counted only after relevant checks pass; PUSHED rows require a remote commit check.
 
@@ -96,7 +96,7 @@ All new tasks begin NOT STARTED unless noted. Phase 1 rows above remain the sour
 | P7-02 | Persist scores, mode, duration, tracks collected, and session history | PUSHED | Completed runs record mode, score, elapsed milliseconds, food collected, and track-linked foods; recent-session queries return those fields; TypeScript, 52 tests, all-platform exports, and a real SQLite insert/read integrity check pass; remote verified | `90dbfd2` |
 | P7-03 | Achievement rules and unlockable skins/themes | PUSHED | Five deterministic thresholds award three skins and two themes; version 3 stores achievements and cosmetics, and completed-run saves resync unlocks idempotently; TypeScript, 58 tests, all-platform exports, and real SQLite reward persistence pass; remote verified | `633d46e` |
 | P7-04 | Real statistics and recent-game queries | PUSHED | Summary aggregates all modes for best score/mode, game count, food, tracks, and playtime; recent rows include duration and collection counts; TypeScript, 58 tests, all-platform exports, and a real SQLite aggregate/order check pass; remote main verified | `9e07e4f` |
-| P7-05 | Profile progress and unlock presentation | BLOCKED | Profile displays saved progress, achievements, earned skins/themes, and selection controls; setup and gameplay honor saved cosmetic selections; TypeScript, 58 tests, all-platform exports, and diff check pass; live interaction remains unverified due blank preview and no device | Pending commit |
+| P7-05 | Profile progress and unlock presentation | PUSHED | Profile displays saved progress, achievements, earned skins/themes, and selection controls; setup and gameplay honor saved cosmetic selections; TypeScript, 58 tests, all-platform exports, and diff check pass; live interaction remains blocked due blank preview and no device; remote main verified | `0fb9fad` |
 
 ### Phase 8 — Polish
 
