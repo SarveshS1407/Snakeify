@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { router } from 'expo-router';
-import type { GameModeId } from '../../src/components/ModeCard';
+import { useGameStore } from '../../src/stores/gameStore';
 import { HomeScreen } from '../../src/screens/HomeScreen';
 import { readGameStats, type GameStats } from '../../src/storage/stats';
 
 export default function HomeRoute() {
   const [stats, setStats] = useState<GameStats>({ bestScore: 0, gamesPlayed: 0 });
-  const [selectedMode, setSelectedMode] = useState<GameModeId>('classic');
+  const selectedMode = useGameStore((state) => state.mode);
+  const setSelectedMode = useGameStore((state) => state.setMode);
 
   useEffect(() => {
     void readGameStats()

@@ -35,3 +35,8 @@ The native splash uses the shared dark background. `app/_layout.tsx` keeps it vi
 - `/profile` — Profile preview.
 - `/setup` — Labeled Phase 1 setup placeholder, to be implemented in P1-07.
 - `/settings` — Labeled preferences placeholder, to be implemented in P1-10.
+
+
+## Music providers and Spotify boundary
+
+The game integrates only through a provider-independent music interface. The default catalogue and playback must use original or properly licensed local demo assets; no sample metadata should be represented as a Spotify catalogue. Spotify gameplay integration is disabled: Spotify's Developer Policy prohibits creating games and prohibits synchronizing sound recordings with visual media. Any future authorized provider must remain separate from the game engine, use approved OAuth/token handling, and be reviewed against the then-current policy before implementation. No Spotify connection screen or playback claim is part of the app. See the [Spotify Developer Policy](https://developer.spotify.com/policy).

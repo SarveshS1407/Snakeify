@@ -64,3 +64,14 @@
 - Updated README, architecture notes, and changelog for the route structure.
 - Verification: TypeScript passed; 6 tests passed; Expo SDK compatibility, public config, and web/Android/iOS exports passed. Browser verified Home, Statistics, and Profile tabs; Play → Setup → Home back; Profile → Settings → Profile back.
 - Commit: `064f58c` — `feat(navigation): configure Expo Router application shell`. Push succeeded and `origin/main` was verified at the same hash. P1-06 is PUSHED after browser verification.
+
+
+## 2026-12-04 — Full-game scope accepted; game setup started
+
+- Expanded `PROJECT_STATUS.md` from the 12-task Phase 1 checklist to 56 tracked tasks spanning the 10 phases in the full-game master prompt. Preserved Phase 1 progress separately at 6/12 verified (50.0%).
+- Verified existing engine baseline: six unit tests pass; the baseline is in pushed commit `697911d`.
+- P1-06 runtime navigation is now verified in Chrome, including Setup/Home and Settings/Profile back actions; tracker commit records the result.
+- Confirmed Spotify's current Developer Policy prohibits building games on the Spotify Platform and synchronizing recordings with visual media. The architecture documents a disabled integration boundary and local original/licensed audio direction.
+- Implemented Zustand game configuration, settings, and profile stores persisted through a shared Expo SQLite preference table; added setup screen mode/difficulty/skin/audio controls and routed setup into the existing Classic game engine.
+- Verification: `npm run typecheck`, `npm test` (6 passing), `npx expo install --check`, and `npx expo export --platform all` passed. Browser runtime remains blocked: fresh attempts on localhost ports 8084 and 8085 each rendered blank, even after a clean Metro restart. No device runtime was available. No commit created because runtime interactions are not verified.
+- Current task: P1-07 — BLOCKED pending a working runtime preview or device test; exact attempts and results are in `PROJECT_STATUS.md`.

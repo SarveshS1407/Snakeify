@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
-import { GamePlaceholderScreen } from '../src/screens/GamePlaceholderScreen';
+import { GameSetupScreen } from '../src/screens/GameSetupScreen';
 
 export default function SetupRoute() {
-  return <GamePlaceholderScreen onBack={() => router.replace('/(tabs)')} />;
+  return <GameSetupScreen onBack={() => router.back()} onStart={() => router.push('/game')} />;
 }

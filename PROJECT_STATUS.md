@@ -2,10 +2,11 @@
 
 Overall Phase: Phase 1 — Project Foundation, Design System & Mobile Application Shell
 Current Milestone: P1-07 — Game setup screen
-Overall Progress: 50.0% (6/12 verified tasks)
-Implementation Progress: 50.0% verified; 0 implemented but unverified; 2 partial tasks in progress
+Whole-Project Progress: 12.5% (7/56 verified tasks)
+Phase 1 Progress: 50.0% (6/12 verified tasks)
+Implementation Progress: 12.5% verified; 3 tasks in progress
 
-Progress is calculated as verified task count divided by 12. A task is counted only after its relevant checks pass; PUSHED rows include verification and a remote commit check.
+Scope expanded on 2026-12-04 per the full-game master prompt. Whole-project progress is verified tasks divided by 56 tracked tasks; Phase 1 progress remains verified Phase 1 tasks divided by 12. Existing phase progress is preserved. A task is counted only after relevant checks pass; PUSHED rows require a remote commit check.
 
 | ID | Development Task | Status | Verification | Commit |
 | --- | --- | --- | --- | --- |
@@ -15,7 +16,7 @@ Progress is calculated as verified task count divided by 12. A task is counted o
 | P1-04 | Animated splash screen | PUSHED | TypeScript, 6 tests, Expo SDK check, config, web export, and browser transition passed; native devices not tested; remote verified | `8e9a9b1` |
 | P1-05 | Premium home screen | PUSHED | TypeScript, 6 tests, Expo SDK/config, web export, and diff check passed; browser interaction not tested after browser became unavailable; remote main verified | `b941aec` |
 | P1-06 | Expo Router navigation | PUSHED | TypeScript, 6 tests, SDK check, config, and web/Android/iOS exports passed. Browser verified Home/Stats/Profile tabs, Play → Setup → Home back, and Profile → Settings → Profile back; remote main verified | `064f58c` |
-| P1-07 | Game setup screen | NOT STARTED | Setup/configuration screen not implemented; existing game screen is prior work | — |
+| P1-07 | Game setup screen | BLOCKED | TypeScript, 6 engine tests, Expo SDK check, and web/Android/iOS exports pass; browser app renders blank on ports 8084 and 8085, so setup interactions/runtime are unverified | — |
 | P1-08 | Statistics screen foundation | IN PROGRESS | SQLite game-result persistence exists; dedicated stats screen remains | — |
 | P1-09 | Profile screen | NOT STARTED | Pending | — |
 | P1-10 | Settings and preferences persistence | IN PROGRESS | Game statistics persist; user preference settings remain | — |
@@ -24,6 +25,101 @@ Progress is calculated as verified task count divided by 12. A task is counted o
 
 ## Existing work and phase alignment
 
-- Earlier pushed commits include a Classic game engine and SQLite game statistics. These are preserved as existing work. The Phase 1 user flow will use a setup screen and clearly labeled temporary game placeholder; the engine will not be treated as a Phase 1 completion item.
-- The project currently uses Expo SDK 54, React Native 0.81, and TypeScript. Expo Router and Zustand remain to be configured; Reanimated is installed; Gesture Handler and Lucide remain uninstalled.
+- Earlier pushed commits include a Classic game engine and SQLite game statistics. These are preserved as existing work. Phase 1 setup now routes to that existing Classic engine; Pulse and Overdrive remain explicitly unavailable until their rules are implemented.
+- The project currently uses Expo SDK 54, React Native 0.81, TypeScript, Expo Router, Reanimated, and Zustand. Expo Audio, Gesture Handler, and Skia remain unconfigured pending their relevant phase requirements.
 - The latest dependency installation reported 12 npm audit advisories (6 moderate, 6 high). Full remediation requires `npm audit fix --force`, which proposes breaking dependency changes; review separately before applying.
+- P1-07 browser runtime blocker: local Expo web bundles successfully but both live preview attempts (localhost ports 8084 and 8085) render a blank page with no accessibility content. Android/iOS export bundles succeed, but native devices are unavailable in this session. Attempted a clean Metro restart on 8085; issue persists.
+
+
+## Full-game phase checklist (scope expanded from the Phase 1 prompt)
+
+All new tasks begin NOT STARTED unless noted. Phase 1 rows above remain the source of the historical foundation progress.
+
+### Phase 2 — UI implementation
+
+| ID | Development Task | Status | Verification | Commit |
+| --- | --- | --- | --- | --- |
+| P2-01 | Home continuation, recent musical journey, and settings shortcut | NOT STARTED | Pending | — |
+| P2-02 | Music selection catalogue, search, filters, and preview | NOT STARTED | Pending | — |
+| P2-03 | Gameplay HUD and music collectible presentation | NOT STARTED | Pending | — |
+| P2-04 | Game results and musical journey recap | NOT STARTED | Pending | — |
+| P2-05 | Statistics backed by persisted records | NOT STARTED | Pending | — |
+| P2-06 | Profile, achievements, and unlocked items | NOT STARTED | Pending | — |
+| P2-07 | Complete settings interface | NOT STARTED | Pending | — |
+
+### Phase 3 — Game engine
+
+| ID | Development Task | Status | Verification | Commit |
+| --- | --- | --- | --- | --- |
+| P3-01 | Deterministic fixed-tick simulation model | NOT STARTED | Pending | — |
+| P3-02 | Core movement, turn rules, food, growth, collision, and scoring | PUSHED | Existing six engine tests pass; remote commit verified | `697911d` |
+| P3-03 | Pause, resume, restart, difficulty progression, and single-loop lifecycle | NOT STARTED | Pending | — |
+| P3-04 | Engine state integration for obstacles and mode modifiers | NOT STARTED | Pending | — |
+| P3-05 | Expanded deterministic engine test coverage | NOT STARTED | Pending | — |
+
+### Phase 4 — Music system
+
+| ID | Development Task | Status | Verification | Commit |
+| --- | --- | --- | --- | --- |
+| P4-01 | Provider interface, catalogue, metadata, queue, and playback controller | NOT STARTED | Pending | — |
+| P4-02 | Catalogue of at least 20 fully attributed sample tracks | NOT STARTED | Pending | — |
+| P4-03 | Original or properly licensed audio and artwork assets | NOT STARTED | Pending | — |
+| P4-04 | Playback controls, transitions, interruption handling, and duplicate-playback guard | NOT STARTED | Pending | — |
+| P4-05 | Collectible event integration and reusable music UI components | NOT STARTED | Pending | — |
+| P4-06 | Music tests, missing-asset handling, and authorized-provider boundary documentation | NOT STARTED | Pending | — |
+
+### Phase 5 — Theme engine
+
+| ID | Development Task | Status | Verification | Commit |
+| --- | --- | --- | --- | --- |
+| P5-01 | Six deterministic track-linked visual theme presets | NOT STARTED | Pending | — |
+| P5-02 | Theme selection and gameplay visual token mapping | NOT STARTED | Pending | — |
+| P5-03 | 700–1200 ms animated theme transitions | NOT STARTED | Pending | — |
+| P5-04 | Theme rendering across board, snake, collectible, and ambient effects | NOT STARTED | Pending | — |
+
+### Phase 6 — Game modes
+
+| ID | Development Task | Status | Verification | Commit |
+| --- | --- | --- | --- | --- |
+| P6-01 | Classic mode scoring and gradual difficulty | NOT STARTED | Pending | — |
+| P6-02 | Pulse events, speed modifiers, combos, and special collectibles | NOT STARTED | Pending | — |
+| P6-03 | Overdrive speed, obstacles, multipliers, and survival rules | NOT STARTED | Pending | — |
+| P6-04 | Mode-specific UI, setup integration, and tests | NOT STARTED | Pending | — |
+
+### Phase 7 — Progression and persistence
+
+| ID | Development Task | Status | Verification | Commit |
+| --- | --- | --- | --- | --- |
+| P7-01 | Versioned SQLite schema and migrations for game sessions | NOT STARTED | Pending | — |
+| P7-02 | Persist scores, mode, duration, tracks collected, and session history | NOT STARTED | Pending | — |
+| P7-03 | Achievement rules and unlockable skins/themes | NOT STARTED | Pending | — |
+| P7-04 | Real statistics and recent-game queries | NOT STARTED | Pending | — |
+| P7-05 | Profile progress and unlock presentation | NOT STARTED | Pending | — |
+
+### Phase 8 — Polish
+
+| ID | Development Task | Status | Verification | Commit |
+| --- | --- | --- | --- | --- |
+| P8-01 | Safe areas, responsive layouts, touch targets, and accessibility | NOT STARTED | Pending | — |
+| P8-02 | Collection animations, haptics, and reduced-motion settings | NOT STARTED | Pending | — |
+| P8-03 | Render performance and re-render optimization | NOT STARTED | Pending | — |
+| P8-04 | App foreground/background and audio lifecycle handling | NOT STARTED | Pending | — |
+
+### Phase 9 — Quality assurance
+
+| ID | Development Task | Status | Verification | Commit |
+| --- | --- | --- | --- | --- |
+| P9-01 | Complete game engine unit tests | NOT STARTED | Pending | — |
+| P9-02 | Music provider and playback tests | NOT STARTED | Pending | — |
+| P9-03 | SQLite persistence tests | NOT STARTED | Pending | — |
+| P9-04 | Navigation, setup, screen, and touch interaction tests | NOT STARTED | Pending | — |
+| P9-05 | TypeScript, lint, Expo, Android/iOS build checks, and bug fixes | NOT STARTED | Pending | — |
+
+### Phase 10 — Release preparation
+
+| ID | Development Task | Status | Verification | Commit |
+| --- | --- | --- | --- | --- |
+| P10-01 | App metadata, icons, and native splash assets | NOT STARTED | Pending | — |
+| P10-02 | Android production build configuration | NOT STARTED | Pending | — |
+| P10-03 | iOS production build configuration | NOT STARTED | Pending | — |
+| P10-04 | Release documentation and final security/GitHub audit | NOT STARTED | Pending | — |

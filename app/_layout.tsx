@@ -29,6 +29,7 @@ export default function RootLayout() {
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#090B09' } }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="setup" options={{ presentation: 'card' }} />
+        <Stack.Screen name="game" options={{ presentation: 'card', gestureEnabled: false }} />
         <Stack.Screen name="settings" options={{ presentation: 'card' }} />
       </Stack>
       {showSplash ? <AnimatedSplashScreen ready={ready} onFinished={() => setShowSplash(false)} /> : null}

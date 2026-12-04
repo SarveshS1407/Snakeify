@@ -1,0 +1,125 @@
+import { useEffect, useRef, useState } from 'react';
+import { Pressable, StyleSheet, Text, View, type NativeTouchEvent } from 'react-native';
+import { AmbientBackground } from '../components/AmbientBackground';
+import { PrimaryButton } from '../components/PrimaryButton';
+import { ScreenHeader } from '../components/ScreenHeader';
+import { BOARD_SIZE, createGame, step, turn, type Direction, type GameState, type Point } from '../game/engine';
+import { useGameStore } from '../stores/gameStore';
+import { useSettingsStore } from '../stores/settingsStore';
+import { readGameStats, saveGameResult } from '../storage/stats';
+import { colors, layout, radii, spacing, typography } from '../theme/tokens';
+
+const speeds = { easy: 230, normal: 160, hard: 105 } as const;
+const skinColors = {
+  'classic-green': { head: colors.primarySoft, body: colors.primary },
+  'emerald-glow': { head: '#9AF4D5', body: '#24B989' },
+  shadow: { head: '#D0D7D2', body: '#828B85' },
+} as const;
+
+export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish: () => void }) {
+  const difficulty = useGameStore((state) => state.difficulty);
+  const skin = useGameStore((state) => state.skin);
+  const soundEnabled = useSettingsStore((state) => state.soundEffects);
+  const [game, setGame] = useState<GameState>(() => createGame());
+  const [running, setRunning] = useState(true);
+  const direction = useRef<Direction>('right');
+  const touchStart = useRef<Point | null>(null);
+  const recorded = useRef(false);
+  const palette = skinColors[skin];
+
+  useEffect(() => {
+    if (!running || !game.alive) return undefined;
+    const timer = setInterval(() => setGame((current) => step(current, direction.current)), speeds[difficulty]);
+    return () => clearInterval(timer);
+  }, [difficulty, game.alive, running]);
+
+  useEffect(() => {
+    if (game.alive || recorded.current) return;
+    recorded.current = true;
+    void saveGameResult(game.score)
+      .then(readGameStats)
+      .catch((error: unknown) => console.warn('Could not save Snakeify game result.', error));
+  }, [game.alive, game.score]);
+
+  const onSwipeStart = (event: { nativeEvent: NativeTouchEvent }) => {
+    touchStart.current = { x: event.nativeEvent.pageX, y: event.nativeEvent.pageY };
+  };
+
+  const changeDirection = (next: Direction) => {
+    direction.current = turn(direction.current, next);
+  };
+
+  const onSwipeEnd = (event: { nativeEvent: NativeTouchEvent }) => {
+    if (!touchStart.current) return;
+    const dx = event.nativeEvent.pageX - touchStart.current.x;
+    const dy = event.nativeEvent.pageY - touchStart.current.y;
+    touchStart.current = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
+    changeDirection(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+  };
+
+  const restart = () => {
+    direction.current = 'right';
+    recorded.current = false;
+    setGame(createGame());
+    setRunning(true);
+  };
+
+  return (
+    <AmbientBackground style={styles.screen}>
+      <ScreenHeader title="CLASSIC MODE" onBack={() => { setRunning(false); onBack(); }} right={<Text style={styles.score}>SCORE {game.score.toString().padStart(2, '0')}</Text>} />
+      <View style={styles.gameIntro}>
+        <Text style={styles.gameTitle}>{game.alive ? 'Stay in the flow.' : 'Nice run.'}</Text>
+        <Text style={styles.gameSubtitle}>{game.alive ? 'Swipe the board or use the controls.' : 'Your next high score is waiting.'}</Text>
+      </View>
+      <View style={styles.boardWrap}>
+        <View style={styles.board} onTouchStart={onSwipeStart} onTouchEnd={onSwipeEnd} accessibilityLabel="Snake game board. Swipe to change direction." accessibilityRole="image">
+          {game.snake.map((segment, index) => <View key={`snake-${index}`} style={[styles.cell, { left: `${(segment.x / BOARD_SIZE) * 100}%`, top: `${(segment.y / BOARD_SIZE) * 100}%`, backgroundColor: index === 0 ? palette.head : palette.body }]} />)}
+          <View style={[styles.cell, styles.food, { left: `${(game.food.x / BOARD_SIZE) * 100}%`, top: `${(game.food.y / BOARD_SIZE) * 100}%` }]} />
+          {!game.alive ? (
+            <View style={styles.gameOverOverlay}>
+              <Text style={styles.gameOverTitle}>GAME OVER</Text>
+              <Text style={styles.finalScore}>FINAL SCORE {game.score.toString().padStart(2, '0')}</Text>
+              <PrimaryButton title="PLAY AGAIN  →" onPress={restart} />
+              <Pressable accessibilityRole="button" onPress={onFinish} style={styles.homeButton}><Text style={styles.homeButtonText}>BACK TO HOME</Text></Pressable>
+            </View>
+          ) : null}
+        </View>
+      </View>
+      <View style={styles.controls}>
+        <DirectionButton label="↑" direction="up" onPress={changeDirection} />
+        <View style={styles.controlSpacer} />
+        <DirectionButton label="←" direction="left" onPress={changeDirection} />
+        <DirectionButton label="↓" direction="down" onPress={changeDirection} />
+        <DirectionButton label="→" direction="right" onPress={changeDirection} />
+      </View>
+      <Text style={styles.controlHint}>{soundEnabled ? 'SOUND EFFECTS ON' : 'SOUND EFFECTS OFF'} · EAT THE GLOWING FRUIT</Text>
+    </AmbientBackground>
+  );
+}
+
+function DirectionButton({ label, direction, onPress }: { label: string; direction: Direction; onPress: (direction: Direction) => void }) {
+  return <Pressable style={styles.directionButton} onPress={() => onPress(direction)} accessibilityRole="button" accessibilityLabel={`Move ${direction}`}><Text style={styles.directionText}>{label}</Text></Pressable>;
+}
+
+const styles = StyleSheet.create({
+  screen: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.lg },
+  score: { color: colors.primary, fontSize: typography.micro, fontWeight: typography.weightBold, letterSpacing: 0.6 },
+  gameIntro: { marginTop: spacing.xl, marginBottom: spacing.md },
+  gameTitle: { color: colors.textPrimary, fontSize: 27, fontWeight: typography.weightBold, letterSpacing: -0.7 },
+  gameSubtitle: { color: colors.textSecondary, fontSize: typography.caption, marginTop: spacing.xs },
+  boardWrap: { width: '100%', aspectRatio: 1, maxHeight: '58%', alignSelf: 'center', justifyContent: 'center' },
+  board: { width: '100%', aspectRatio: 1, backgroundColor: colors.surfaceElevated, borderRadius: radii.lg, borderWidth: 1, borderColor: colors.border, overflow: 'hidden', position: 'relative' },
+  cell: { position: 'absolute', width: `${100 / BOARD_SIZE}%`, height: `${100 / BOARD_SIZE}%`, borderRadius: 4 },
+  food: { backgroundColor: colors.food, borderRadius: radii.pill, borderWidth: 3, borderColor: '#FFD3BB' },
+  gameOverOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(9,11,9,0.86)', alignItems: 'center', justifyContent: 'center', padding: spacing.lg, gap: spacing.sm },
+  gameOverTitle: { color: colors.textPrimary, fontSize: 25, fontWeight: typography.weightHeavy, letterSpacing: 1.5 },
+  finalScore: { color: colors.primarySoft, fontSize: typography.caption, fontWeight: typography.weightBold, letterSpacing: 0.8, marginBottom: spacing.sm },
+  homeButton: { minHeight: 42, paddingHorizontal: spacing.md, justifyContent: 'center' },
+  homeButtonText: { color: colors.textSecondary, fontSize: typography.micro, fontWeight: typography.weightBold, letterSpacing: 1 },
+  controls: { width: 170, height: 104, alignSelf: 'center', marginTop: 'auto', marginBottom: spacing.md, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: spacing.xs },
+  controlSpacer: { width: layout.controlMinimum, height: layout.controlMinimum },
+  directionButton: { width: layout.controlMinimum, height: layout.controlMinimum, borderRadius: radii.md, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
+  directionText: { color: colors.textPrimary, fontSize: 20, fontWeight: typography.weightSemibold },
+  controlHint: { textAlign: 'center', color: colors.textSecondary, fontSize: 8, fontWeight: typography.weightBold, letterSpacing: 1, marginTop: spacing.xs },
+});

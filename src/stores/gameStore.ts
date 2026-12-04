@@ -1,0 +1,36 @@
+import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
+import { sqliteStateStorage } from '../storage/zustandStorage';
+
+export type GameMode = 'classic' | 'pulse' | 'overdrive';
+export type Difficulty = 'easy' | 'normal' | 'hard';
+export type SnakeSkin = 'classic-green' | 'emerald-glow' | 'shadow';
+
+type GameConfigStore = {
+  mode: GameMode;
+  difficulty: Difficulty;
+  skin: SnakeSkin;
+  hydrated: boolean;
+  setMode: (mode: GameMode) => void;
+  setDifficulty: (difficulty: Difficulty) => void;
+  setSkin: (skin: SnakeSkin) => void;
+  setHydrated: (hydrated: boolean) => void;
+};
+
+export const useGameStore = create<GameConfigStore>()(persist(
+  (set) => ({
+    mode: 'classic',
+    difficulty: 'normal',
+    skin: 'classic-green',
+    hydrated: false,
+    setMode: (mode) => set({ mode }),
+    setDifficulty: (difficulty) => set({ difficulty }),
+    setSkin: (skin) => set({ skin }),
+    setHydrated: (hydrated) => set({ hydrated }),
+  }),
+  {
+    name: 'snakeify-game-config-v1',
+    storage: createJSONStorage(() => sqliteStateStorage),
+    onRehydrateStorage: () => (state) => state?.setHydrated(true),
+  },
+));

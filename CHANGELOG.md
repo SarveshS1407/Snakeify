@@ -10,3 +10,5 @@
 - Added an animated Snakeify splash transition with app-readiness gating.
 - Reworked the home screen with the Play hero, selectable game mode previews, and truthful empty statistics.
 - Added Expo Router file-based navigation with Home, Statistics, and Profile tabs plus Setup and Settings stack routes.
+- Added persisted game configuration, audio preferences, and player profile stores backed by SQLite preferences; setup now configures the existing playable Classic mode and routes into its game screen.
+- Pulse and Overdrive remain unavailable in setup until their gameplay rules are implemented. Live setup interaction verification is blocked by a blank local browser preview.
