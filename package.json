@@ -9,7 +9,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test src/game/engine.test.ts"
+    "test": "node --experimental-strip-types --test src/game/engine.test.ts src/music/catalogue.test.ts"
   },
   "dependencies": {
     "expo": "~54.0.0",

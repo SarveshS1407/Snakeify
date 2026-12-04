@@ -20,3 +20,5 @@
 - Settings interaction verification is blocked by the same blank local browser preview.
 - Expanded Home with the three most recent saved runs and a direct Settings shortcut in the header; the empty journey state remains clear for new players.
 - Home runtime verification is blocked by the blank local browser preview.
+- Added 20 original Snakeify demo catalogue entries with search, mood filters, selectable track cards, and persisted selection. No audio preview is claimed because demo recordings and artwork files are not yet included.
+- Catalogue runtime verification is blocked by the blank local browser preview.

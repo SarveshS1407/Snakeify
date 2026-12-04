@@ -104,3 +104,9 @@
 - Verification: TypeScript passed; 6 engine tests passed; Expo SDK compatibility check passed; web, Android, and iOS exports passed. Live UI interaction remains blocked by the blank preview.
 - Commit: `891cf6a` — `feat(home): show recent runs and settings shortcut`; push succeeded and `origin/main` was verified at the same hash. P2-01 remains BLOCKED and is not counted as verified.
 - Current task: P2-01 — BLOCKED pending a working runtime preview or device test.
+
+## 2026-12-04 — Music catalogue started
+
+- Added 20 original Snakeify demo metadata entries, searchable by track/artist/album, mood filters, track artwork cards, and persistent selected track state. Setup links directly to the catalogue. No preview is offered because no licensed audio assets are included.
+- Verification: TypeScript passed, including generated typed `/music` route types; all 9 engine/catalogue tests passed; Expo SDK compatibility check passed; web, Android, and iOS exports passed. The live screen remains unverified because the browser renders a blank app surface.
+- Current task: P2-02 — BLOCKED pending a working runtime preview and licensed audio assets for preview playback.

@@ -26,7 +26,7 @@ const skins: { id: SnakeSkin; label: string; color: string; secondary: string }[
   { id: 'shadow', label: 'Shadow', color: '#828B85', secondary: '#D0D7D2' },
 ];
 
-export function GameSetupScreen({ onBack, onStart }: { onBack: () => void; onStart: () => void }) {
+export function GameSetupScreen({ onBack, onStart, onBrowseMusic }: { onBack: () => void; onStart: () => void; onBrowseMusic: () => void }) {
   const mode = useGameStore((state) => state.mode);
   const difficulty = useGameStore((state) => state.difficulty);
   const skin = useGameStore((state) => state.skin);
@@ -82,6 +82,9 @@ export function GameSetupScreen({ onBack, onStart }: { onBack: () => void; onSta
           <SettingsToggle label="Background music" value={backgroundMusic} onValueChange={setBackgroundMusic} />
           <SettingsToggle label="Vibration" value={vibration} onValueChange={setVibration} />
         </View>
+        <Pressable accessibilityRole="button" onPress={onBrowseMusic} style={styles.musicButton}>
+          <Text style={styles.musicButtonLabel}>BROWSE SOUNDTRACK  →</Text>
+        </Pressable>
 
         {!hydrated ? <Text style={styles.notice}>Restoring your last setup…</Text> : null}
         {!modeIsPlayable ? <Text style={styles.notice}>Classic is playable now. Pulse and Overdrive become available when their gameplay rules are complete.</Text> : null}
@@ -125,5 +128,7 @@ const styles = StyleSheet.create({
   skinLabel: { color: colors.textPrimary, fontSize: 9, fontWeight: typography.weightSemibold, textAlign: 'center' },
   toggles: { backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: radii.lg, paddingHorizontal: spacing.md, paddingVertical: spacing.xs },
   notice: { color: colors.textSecondary, fontSize: typography.caption, lineHeight: 17, marginTop: spacing.md },
+  musicButton: { minHeight: 48, justifyContent: 'center', alignItems: 'center', marginTop: spacing.xs },
+  musicButtonLabel: { color: colors.primarySoft, fontSize: typography.micro, fontWeight: typography.weightBold, letterSpacing: 1 },
   startButton: { marginTop: spacing.xl },
 });
