@@ -244,3 +244,9 @@
 - Replaced one-shot table creation with ordered transactional SQLite migrations tracked by `PRAGMA user_version`. Version 1 creates the existing session/preferences schema; version 2 adds session duration, food/track counters, and a mode/date index. Existing sessions retain their score and receive safe zero defaults.
 - Verification: TypeScript passed; all 50 tests passed, including fresh/legacy/current migration paths, rollback/retry, and an in-memory SQLite upgrade that preserved a legacy score; Expo web, Android, and iOS exports passed. P7-01 is VERIFIED before commit.
 - Commit: `e9fabe6` — `feat(storage): add versioned SQLite migrations`; push succeeded and `origin/main` was verified at the same hash. P7-01 is PUSHED. Began P7-02 for full session recording and history.
+
+
+## 2026-12-04 — Full game-session persistence
+
+- Game-over writes now record selected mode, score, elapsed run milliseconds, food collected, and food linked to a soundtrack. Restart clears per-run counters. Recent-game queries return duration and collection counts; legacy sessions retain an estimated-food fallback. The legacy `App.tsx` entry was updated to use the session API too.
+- Verification: TypeScript passed; all 52 tests passed; Expo web, Android, and iOS exports passed. A real in-memory SQLite insert/read check confirmed all five session fields persist. P7-02 is VERIFIED before commit.

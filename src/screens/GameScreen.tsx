@@ -34,6 +34,8 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
   pulseState.current = game.pulse;
   const [running, setRunning] = useState(true);
   const [lastCollectible, setLastCollectible] = useState<MusicCollectibleEvent | null>(null);
+  const startedAt = useRef(Date.now());
+  const tracksCollected = useRef(0);
   const direction = useRef<Direction>('right');
   const touchStart = useRef<Point | null>(null);
   const recorded = useRef(false);
@@ -55,7 +57,10 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
   useEffect(() => {
     const event = createMusicCollectibleEvent(previousGame.current, game, soundtrack?.id ?? null);
     previousGame.current = game;
-    if (event) setLastCollectible(event);
+    if (event) {
+      if (event.trackId) tracksCollected.current += 1;
+      setLastCollectible(event);
+    }
   }, [game, soundtrack?.id]);
 
   useEffect(() => {
@@ -95,10 +100,16 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
   useEffect(() => {
     if (game.alive || recorded.current) return;
     recorded.current = true;
-    void saveGameResult(game.score)
+    void saveGameResult({
+      mode,
+      score: game.score,
+      durationMs: Math.max(0, Date.now() - startedAt.current),
+      foodCollected: Math.max(0, game.snake.length - 3),
+      tracksCollected: tracksCollected.current,
+    })
       .then(readGameStats)
       .catch((error: unknown) => console.warn('Could not save Snakeify game result.', error));
-  }, [game.alive, game.score]);
+  }, [game.alive, game.score, game.snake.length, mode]);
 
   const onSwipeStart = (event: { nativeEvent: NativeTouchEvent }) => {
     touchStart.current = { x: event.nativeEvent.pageX, y: event.nativeEvent.pageY };
@@ -118,9 +129,14 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
   };
 
   const restart = () => {
+    const nextGame = createGame(Math.random, { mode });
     direction.current = 'right';
     recorded.current = false;
-    setGame(createGame(Math.random, { mode }));
+    startedAt.current = Date.now();
+    tracksCollected.current = 0;
+    previousGame.current = nextGame;
+    setLastCollectible(null);
+    setGame(nextGame);
     setRunning(true);
   };
 

@@ -33,6 +33,7 @@ export default function App() {
   const [appReady, setAppReady] = useState(false);
   const [showSplash, setShowSplash] = useState(true);
   const sessionRecorded = useRef(false);
+  const sessionStartedAt = useRef(Date.now());
   const direction = useRef<Direction>('right');
   const touchStart = useRef<Point | null>(null);
 
@@ -57,7 +58,13 @@ export default function App() {
   useEffect(() => {
     if (screen !== 'game' || game.alive || sessionRecorded.current) return;
     sessionRecorded.current = true;
-    void saveGameResult(game.score)
+    void saveGameResult({
+      mode: 'classic',
+      score: game.score,
+      durationMs: Math.max(0, Date.now() - sessionStartedAt.current),
+      foodCollected: Math.max(0, game.snake.length - 3),
+      tracksCollected: 0,
+    })
       .then(readGameStats)
       .then(setStats)
       .catch((error: unknown) => console.warn('Could not save Snakeify game result.', error));
@@ -76,6 +83,7 @@ export default function App() {
   const startGame = () => {
     direction.current = 'right';
     sessionRecorded.current = false;
+    sessionStartedAt.current = Date.now();
     setGame(createGame());
     setScreen('game');
     setRunning(true);

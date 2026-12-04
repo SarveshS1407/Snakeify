@@ -2,11 +2,11 @@
 
 Overall Phase: Phase 7 — Progression and persistence
 Current Milestone: P7-02 — Session data persistence
-Whole-Project Progress: 33.9% (19/56 verified tasks)
+Whole-Project Progress: 35.7% (20/56 verified tasks)
 Phase 1 Progress: 50.0% (6/12 verified tasks)
 Phase 6 Progress: 75.0% (3/4 verified tasks)
-Phase 7 Progress: 25.0% (1/4 verified tasks)
-Implementation Progress: 33.9% verified; 13 implemented tasks blocked on live runtime/asset availability
+Phase 7 Progress: 50.0% (2/4 verified tasks)
+Implementation Progress: 35.7% verified; 13 implemented tasks blocked on live runtime/asset availability
 
 Scope expanded on 2026-12-04 per the full-game master prompt. Whole-project progress is verified tasks divided by 56 tracked tasks; Phase 1 progress remains verified Phase 1 tasks divided by 12. Existing phase progress is preserved. A task is counted only after relevant checks pass; PUSHED rows require a remote commit check.
 
@@ -93,7 +93,7 @@ All new tasks begin NOT STARTED unless noted. Phase 1 rows above remain the sour
 | ID | Development Task | Status | Verification | Commit |
 | --- | --- | --- | --- | --- |
 | P7-01 | Versioned SQLite schema and migrations for game sessions | PUSHED | Transactional `user_version` migrations create the existing schema and add session duration/collection columns; migration runner tests and a real in-memory SQLite upgrade preserve existing score data; TypeScript, 50 tests, and web/Android/iOS exports pass; remote verified | `e9fabe6` |
-| P7-02 | Persist scores, mode, duration, tracks collected, and session history | IN PROGRESS | Extending completed-run writes and history queries to use the new session columns | — |
+| P7-02 | Persist scores, mode, duration, tracks collected, and session history | VERIFIED | Completed runs record mode, score, elapsed milliseconds, food collected, and track-linked foods; recent-session queries return those fields; TypeScript, 52 tests, all-platform exports, and a real SQLite insert/read integrity check pass | — |
 | P7-03 | Achievement rules and unlockable skins/themes | NOT STARTED | Pending | — |
 | P7-04 | Real statistics and recent-game queries | NOT STARTED | Pending | — |
 | P7-05 | Profile progress and unlock presentation | NOT STARTED | Pending | — |

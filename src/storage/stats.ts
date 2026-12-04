@@ -1,6 +1,7 @@
 import { openAppDatabase } from './database';
+import { buildSessionInsert, type GameSessionInput } from './sessionRecord';
 
-export type RecentGame = { id: number; mode: string; score: number; playedAt: string };
+export type RecentGame = { id: number; mode: string; score: number; durationMs: number; foodCollected: number; tracksCollected: number; playedAt: string };
 export type GameStats = {
   bestScore: number;
   gamesPlayed: number;
@@ -22,19 +23,22 @@ export async function readGameStats(): Promise<GameStats> {
   const row = await database.getFirstAsync<GameStats>(
     `SELECT COALESCE(MAX(score), 0) AS bestScore,
             COUNT(*) AS gamesPlayed,
-            COALESCE(SUM(score / 10), 0) AS foodCollected,
+            COALESCE(SUM(CASE WHEN food_collected = 0 AND score > 0 THEN CAST(score / 10 AS INTEGER) ELSE food_collected END), 0) AS foodCollected,
             CASE WHEN COUNT(*) > 0 THEN 'Classic' ELSE NULL END AS bestMode
      FROM game_sessions WHERE mode = ?`,
     'classic',
   );
   const recentGames = await database.getAllAsync<RecentGame>(
-    `SELECT id, mode, score, played_at AS playedAt
+    `SELECT id, mode, score, duration_ms AS durationMs,
+            food_collected AS foodCollected, tracks_collected AS tracksCollected,
+            played_at AS playedAt
      FROM game_sessions ORDER BY played_at DESC, id DESC LIMIT 5`,
   );
   return { ...(row ?? EMPTY_GAME_STATS), recentGames };
 }
 
-export async function saveGameResult(score: number): Promise<void> {
+export async function saveGameResult(session: GameSessionInput): Promise<void> {
   const database = await openAppDatabase();
-  await database.runAsync('INSERT INTO game_sessions (mode, score) VALUES (?, ?)', 'classic', score);
+  const insert = buildSessionInsert(session);
+  await database.runAsync(insert.sql, ...insert.params);
 }
