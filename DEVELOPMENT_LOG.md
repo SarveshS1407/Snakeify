@@ -13,5 +13,5 @@
 - Added a pure grid-based snake engine with food placement, growth, scoring, direction safeguards, and collision handling.
 - Added a game screen with swipe and button controls, restart flow, and score display.
 - Verification: `npm run typecheck`, `npm test` (6 passing engine tests), `npx expo export --platform web`, and `git diff --check` passed.
-- Commit: pending.
+- Commit: `697911d` — `feat(game): implement playable Classic mode`.
 - Remaining: persist scores and session statistics; add music and theme systems.
