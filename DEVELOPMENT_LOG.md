@@ -223,3 +223,10 @@
 - Added deterministic 40-tick event windows for surge speed, double score, golden-beat collectibles, and chill speed. Collection combos build within a 12-tick window, cap at 2.5×, and reset after inactivity. Golden food scores 3×. The game loop uses event speed modifiers and the HUD reports active effects and combo count.
 - Verification: TypeScript passed; all 43 tests passed, including event boundaries, speed changes, combo expiry, and scoring; Expo web, Android, and iOS exports passed. Pulse mode is not yet selectable in setup; that integration is planned under P6-04.
 - Commit: `43ffe39` — `feat(game): add deterministic Pulse mode events`; push succeeded and `origin/main` was verified at the same hash. P6-02 is PUSHED. Began P6-03 audit of Overdrive support.
+
+
+## 2026-12-04 — Overdrive rules
+
+- Added an Overdrive-specific six-obstacle field, 1.5× default scoring, and difficulty-scaled 0.78× tick duration with a 55 ms minimum. Callers can still explicitly replace the obstacle field or score multiplier. Obstacle food placement and collision rules remain in the deterministic engine.
+- Verification: TypeScript passed; all 47 tests passed, including mode pace, floor, obstacle safety, override, collision, and score checks; Expo web, Android, and iOS exports passed.
+- Commit: `98dd419` — `feat(game): add Overdrive speed and survival rules`; push succeeded and `origin/main` was verified at the same hash. P6-03 is PUSHED. Began P6-04 for mode selection and HUD integration.
