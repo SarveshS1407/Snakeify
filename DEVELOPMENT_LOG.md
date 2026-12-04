@@ -55,12 +55,12 @@
 - Added labeled game and profile placeholder destinations so the visible Play and profile controls have destinations while setup/navigation/profile work proceeds.
 - Verification: `npx expo install --check`, TypeScript, 6 tests, Expo config, web export, and `git diff --check` passed. Browser interaction was not tested: Chrome reported no window; Brave reported an app switch during UI automation.
 - Commit: `b941aec` — `feat(home): build premium Snakeify dashboard`. Push succeeded and `origin/main` was verified at the same hash.
-- Current task: P1-06 — Expo Router navigation.
+- Current task: P1-07 — Game setup screen.
 
 
-## 2026-12-04 — Expo Router navigation (implemented; runtime back verification pending)
+## 2026-12-04 — Expo Router navigation (verified and pushed)
 
 - Added Expo Router SDK 54 dependencies, app entry, deep-link scheme, typed routes, root stack, Home/Statistics/Profile tabs, and Setup/Settings routes. The Home Play and Profile Settings actions now navigate to their routes.
 - Updated README, architecture notes, and changelog for the route structure.
-- Verification: TypeScript passed; 6 tests passed; Expo SDK compatibility, public config, and web/Android/iOS exports passed. Browser preview displayed Home, Statistics, Profile, Setup, and Settings. CUA accessibility capture became inconsistent after back actions, so the screen-level back transition remains unverified.
-- Commit: `064f58c` — `feat(navigation): configure Expo Router application shell`. Push succeeded and `origin/main` was verified at the same hash. P1-06 remains IMPLEMENTED (not VERIFIED) until back navigation can be checked reliably.
+- Verification: TypeScript passed; 6 tests passed; Expo SDK compatibility, public config, and web/Android/iOS exports passed. Browser verified Home, Statistics, and Profile tabs; Play → Setup → Home back; Profile → Settings → Profile back.
+- Commit: `064f58c` — `feat(navigation): configure Expo Router application shell`. Push succeeded and `origin/main` was verified at the same hash. P1-06 is PUSHED after browser verification.
