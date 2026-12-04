@@ -163,3 +163,5 @@
 ## 2026-12-04 — Music playback controls started
 
 - Began P4-04 to add one persistent player control surface to the catalogue, transitions between tracks, and pause behavior during app interruptions/backgrounding.
+- Added a catalogue player with play/pause, previous/next, ±10-second seek, progress, and persisted volume controls. Selecting a track starts local playback through a single provider instance; disabling Background Music prevents playback, and app backgrounding pauses and invalidates a pending track load.
+- Verification: TypeScript passed; all 29 tests passed, including stale-selection, pause-during-load, and player-cleanup controller checks; web, Android, and iOS bundle exports passed. No device audio test was available and the prior browser preview is blank, so live controls/audio remain BLOCKED pending runtime verification.

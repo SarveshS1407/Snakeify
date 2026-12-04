@@ -69,3 +69,32 @@ test('controller ignores stale queued selections when a newer selection arrives'
   ]);
   assert.deepEqual(provider.calls, [`load:${musicCatalogue[1].id}`, 'play']);
 });
+
+test('pausing while a track is loading prevents that selection from starting later', async () => {
+  const provider = new FakeMusicProvider();
+  let markLoadStarted: () => void = () => undefined;
+  let finishLoad: () => void = () => undefined;
+  const loadStarted = new Promise<void>((resolve) => { markLoadStarted = resolve; });
+  const loadGate = new Promise<void>((resolve) => { finishLoad = resolve; });
+  provider.load = async (track) => {
+    provider.calls.push(`load:${track.id}`);
+    markLoadStarted();
+    await loadGate;
+    await FakeMusicProvider.prototype.load.call(provider, track);
+  };
+  const controller = new PlaybackController(provider, new MusicQueueManager(musicCatalogue));
+  const pendingSelection = controller.playTrack(musicCatalogue[0]);
+  await loadStarted;
+  controller.pause();
+  finishLoad();
+  await pendingSelection;
+  assert.equal(provider.calls.includes('play'), false);
+});
+
+test('controller releases the player even when stopping fails', async () => {
+  const provider = new FakeMusicProvider();
+  provider.stop = async () => { throw new Error('stop failed'); };
+  const controller = new PlaybackController(provider, new MusicQueueManager([]));
+  await assert.rejects(controller.dispose(), /stop failed/);
+  assert.equal(provider.calls.includes('dispose'), true);
+});

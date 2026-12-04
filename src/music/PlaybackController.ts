@@ -14,6 +14,14 @@ export class PlaybackController {
     this.queue = queue;
   }
 
+  getSnapshot() {
+    return this.provider.getSnapshot();
+  }
+
+  subscribe(listener: Parameters<MusicProvider['subscribe']>[0]): () => void {
+    return this.provider.subscribe(listener);
+  }
+
   async playTrack(track: TrackMetadata): Promise<void> {
     const generation = ++this.generation;
     this.queue.remember(track);
@@ -44,11 +52,16 @@ export class PlaybackController {
   }
 
   pause(): void {
+    ++this.generation;
     this.provider.pause();
   }
 
   resume(): void {
     this.provider.resume();
+  }
+
+  seekTo(seconds: number): Promise<void> {
+    return this.provider.seekTo(seconds);
   }
 
   async stop(): Promise<void> {
@@ -65,7 +78,10 @@ export class PlaybackController {
   async dispose(): Promise<void> {
     ++this.generation;
     this.pending = this.pending.catch(() => undefined).then(() => this.provider.stop());
-    await this.pending;
-    this.provider.dispose();
+    try {
+      await this.pending;
+    } finally {
+      this.provider.dispose();
+    }
   }
 }

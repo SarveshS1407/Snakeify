@@ -2,10 +2,12 @@ import { useMemo, useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { AmbientBackground } from '../components/AmbientBackground';
 import { ScreenHeader } from '../components/ScreenHeader';
+import { MusicPlayerControls } from '../components/MusicPlayerControls';
 import { useGameStore } from '../stores/gameStore';
 import { filterTracks, musicCatalogue, type MusicMood, type TrackMetadata } from '../music/catalogue';
 import { colors, radii, spacing, typography } from '../theme/tokens';
 import { getArtworkAsset } from '../music/assets';
+import { useMusicPlayback } from '../music/useMusicPlayback';
 
 const moods: Array<MusicMood | 'All'> = ['All', 'Ambient', 'Focus', 'Energy', 'Warm', 'Night'];
 
@@ -13,8 +15,9 @@ export function MusicCatalogueScreen({ onBack }: { onBack: () => void }) {
   const [query, setQuery] = useState('');
   const [mood, setMood] = useState<MusicMood | 'All'>('All');
   const selectedTrackId = useGameStore((state) => state.selectedTrackId);
-  const setSelectedTrackId = useGameStore((state) => state.setSelectedTrackId);
+  const playback = useMusicPlayback();
   const selectedTrack = musicCatalogue.find((track) => track.id === selectedTrackId) ?? null;
+  const activeTrack = playback.snapshot.track ?? selectedTrack;
   const tracks = useMemo(() => filterTracks(musicCatalogue, query, mood), [mood, query]);
 
   return (
@@ -44,26 +47,27 @@ export function MusicCatalogueScreen({ onBack }: { onBack: () => void }) {
           ))}
         </ScrollView>
 
-        {selectedTrack ? (
-          <View style={styles.selection}>
-            <AlbumArtwork track={selectedTrack} size={94} />
-            <View style={styles.selectionCopy}>
-              <Text style={styles.selectionEyebrow}>SELECTED SOUNDTRACK</Text>
-              <Text style={styles.selectionTitle} numberOfLines={1}>{selectedTrack.title}</Text>
-              <Text style={styles.selectionArtist} numberOfLines={1}>{selectedTrack.artist} · {selectedTrack.album}</Text>
-            </View>
-          </View>
-        ) : null}
+        {activeTrack ? <MusicPlayerControls
+          track={activeTrack}
+          snapshot={playback.snapshot}
+          enabled={playback.backgroundMusic}
+          volume={playback.musicVolume}
+          error={playback.error ?? playback.snapshot.error}
+          onToggle={() => void playback.togglePlayback()}
+          onSkip={(direction) => void playback.skip(direction)}
+          onSeek={playback.seekBy}
+          onVolumeChange={playback.setMusicVolume}
+        /> : null}
 
         <Text style={styles.sectionTitle}>{tracks.length} {tracks.length === 1 ? 'track' : 'tracks'}</Text>
         {tracks.map((track) => (
-          <TrackRow key={track.id} track={track} selected={selectedTrackId === track.id} onPress={() => setSelectedTrackId(track.id)} />
+          <TrackRow key={track.id} track={track} selected={selectedTrackId === track.id} onPress={() => void playback.playTrack(track)} />
         ))}
         {!tracks.length ? <Text style={styles.empty}>No demos match that search. Try another title or mood.</Text> : null}
 
         <View style={styles.disclosure}>
           <Text style={styles.disclosureTitle}>Original Snakeify soundtrack</Text>
-          <Text style={styles.disclosureBody}>Every loop and cover is generated for Snakeify. Playback controls are coming in the next music milestone.</Text>
+          <Text style={styles.disclosureBody}>Every loop and cover is generated for Snakeify and plays locally on your device. Turn on Background Music in Settings to listen.</Text>
         </View>
       </ScrollView>
     </AmbientBackground>
@@ -108,11 +112,6 @@ const styles = StyleSheet.create({
   activeMood: { backgroundColor: colors.primary, borderColor: colors.primary },
   moodText: { color: colors.textSecondary, fontSize: typography.caption, fontWeight: typography.weightSemibold },
   activeMoodText: { color: colors.background },
-  selection: { minHeight: 116, flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, backgroundColor: colors.surfaceElevated, borderRadius: radii.lg, borderWidth: 1, borderColor: colors.border, marginTop: spacing.xs },
-  selectionCopy: { flex: 1 },
-  selectionEyebrow: { color: colors.primary, fontSize: 8, fontWeight: typography.weightBold, letterSpacing: 1 },
-  selectionTitle: { color: colors.textPrimary, fontSize: typography.body, fontWeight: typography.weightBold, marginTop: spacing.xs },
-  selectionArtist: { color: colors.textSecondary, fontSize: typography.caption, marginTop: spacing.xxs },
   sectionTitle: { color: colors.textPrimary, fontSize: typography.body, fontWeight: typography.weightBold, marginTop: spacing.xl, marginBottom: spacing.xs },
   trackRow: { minHeight: 68, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.xs, borderBottomWidth: 1, borderBottomColor: colors.border },
   selectedTrack: { backgroundColor: colors.surfaceElevated, borderRadius: radii.sm, paddingHorizontal: spacing.xs, borderBottomColor: 'transparent' },
