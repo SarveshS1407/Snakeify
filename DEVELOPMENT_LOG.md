@@ -258,3 +258,9 @@
 - Added five deterministic milestones for first run, 100 food, 25 soundtrack-linked foods, a 300-point score, and completing all three modes. Rewards include three snake skins and two themes (`aurora`, `starlight`). SQLite schema version 3 stores achievement and cosmetic unlocks; each completed run syncs qualified rewards idempotently.
 - Verification: TypeScript passed; all 58 tests passed; Expo web, Android, and iOS exports passed. Real in-memory SQLite checks applied version 3, synchronized all five achievements and rewards from session rows, and confirmed repeated sync did not duplicate records. P7-03 is VERIFIED before commit.
 - Commit: `633d46e` — `feat(progression): add achievement unlock rewards`; push succeeded and `origin/main` was verified at the same hash. P7-03 is PUSHED. Began P7-04 for accurate statistics and recent-game summaries.
+
+
+## 2026-12-04 — Cross-mode statistics and recent games
+
+- Updated SQLite aggregates to include all game modes, the highest-scoring mode, total playtime, food, and soundtrack-linked food. Recent games now include duration and collection counts. The statistics screen replaces the placeholder playtime and Classic-only mode with saved totals and session detail.
+- Verification: TypeScript passed; all 58 tests passed; Expo web, Android, and iOS exports passed. A real SQLite query check confirmed cross-mode totals, best-mode selection, and newest-first history order. P7-04 is VERIFIED before commit.

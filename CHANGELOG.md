@@ -44,3 +44,4 @@
 - SQLite now upgrades session storage through transactional, versioned migrations while preserving existing records.
 - Completed runs now persist mode, score, duration, food collected, and soundtrack-linked collectibles.
 - Added five achievement milestones with cosmetic skin/theme rewards saved in SQLite.
+- Statistics now include all-mode bests, total playtime, food/music collectibles, and detailed recent runs.
