@@ -26,7 +26,7 @@ The native splash uses the shared dark background. `app/_layout.tsx` keeps it vi
 
 ## Home screen
 
-`src/screens/HomeScreen.tsx` composes the logo, mode cards, stat cards, snake trail illustration, and primary action. It receives statistics from SQLite and mode selection from the persisted game configuration store.
+`src/screens/HomeScreen.tsx` composes the logo, mode cards, stat cards, recent run list, snake trail illustration, and primary action. It receives statistics and recent runs from SQLite, mode selection from the persisted game configuration store, and a player initial from the profile store.
 
 ## Navigation routes
 

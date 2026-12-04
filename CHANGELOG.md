@@ -18,3 +18,5 @@
 - Profile runtime verification is blocked by the same blank local browser preview.
 - Added a settings screen with persistent sound, background music, vibration, and visual effects switches; preferences remain clearly separate from audio and haptic playback features still in development.
 - Settings interaction verification is blocked by the same blank local browser preview.
+- Expanded Home with the three most recent saved runs and a direct Settings shortcut in the header; the empty journey state remains clear for new players.
+- Home runtime verification is blocked by the blank local browser preview.

@@ -11,6 +11,7 @@ import { SnakeifyLogo } from './src/components/SnakeifyLogo';
 import { StatCard } from './src/components/StatCard';
 import { AnimatedSplashScreen } from './src/components/AnimatedSplashScreen';
 import { HomeScreen } from './src/screens/HomeScreen';
+import { SettingsScreen } from './src/screens/SettingsScreen';
 import { useProfileStore } from './src/stores/profileStore';
 import { GamePlaceholderScreen } from './src/screens/GamePlaceholderScreen';
 import { ProfilePlaceholderScreen } from './src/screens/ProfilePlaceholderScreen';
@@ -23,7 +24,7 @@ SplashScreen.preventAutoHideAsync().catch(() => undefined);
 SplashScreen.setOptions({ duration: 260, fade: true });
 
 export default function App() {
-  const [screen, setScreen] = useState<'home' | 'game' | 'game-placeholder' | 'profile-placeholder'>('home');
+  const [screen, setScreen] = useState<'home' | 'game' | 'game-placeholder' | 'profile-placeholder' | 'settings'>('home');
   const [selectedMode, setSelectedMode] = useState<GameModeId>('classic');
   const [game, setGame] = useState<GameState>(() => createGame());
   const [running, setRunning] = useState(false);
@@ -164,15 +165,20 @@ export default function App() {
     return <View style={styles.appRoot}><ProfilePlaceholderScreen onBack={() => setScreen('home')} />{splash}</View>;
   }
 
+  if (screen === 'settings') {
+    return <View style={styles.appRoot}><SettingsScreen onBack={() => setScreen('home')} />{splash}</View>;
+  }
+
   return (
     <View style={styles.appRoot}>
       <HomeScreen
         stats={stats}
         selectedMode={selectedMode}
-      playerInitial={displayName.trim().charAt(0).toUpperCase() || 'P'}
+        playerInitial={displayName.trim().charAt(0).toUpperCase() || 'P'}
         onSelectMode={setSelectedMode}
         onPlay={() => setScreen('game-placeholder')}
         onProfile={() => setScreen('profile-placeholder')}
+        onSettings={() => setScreen('settings')}
       />
       {splash}
     </View>

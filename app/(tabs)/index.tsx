@@ -25,6 +25,7 @@ export default function HomeRoute() {
       onSelectMode={setSelectedMode}
       onPlay={() => router.push('/setup')}
       onProfile={() => router.navigate('/profile')}
+      onSettings={() => router.push('/settings')}
     />
   );
 }

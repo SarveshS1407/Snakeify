@@ -29,7 +29,7 @@ Use the Expo Go app to scan the QR code, or run `npm run ios` / `npm run android
 
 ## Features
 
-- Dark Snakeify home dashboard with selectable mode previews and truthful empty states
+- Dark Snakeify home dashboard with selectable mode previews, recent saved runs, and truthful empty states
 - Home, Statistics, and Profile tab navigation
 - Persisted game setup for mode, difficulty, skin, and audio preferences
 - SQLite game history with personal best, games played, food collected, and recent sessions

@@ -13,13 +13,14 @@ const modeOptions: { id: GameModeId; title: string; description: string; accent:
   { id: 'overdrive', title: 'Overdrive', description: 'A faster challenge for sharp reflexes.', accent: '#FF9A68' },
 ];
 
-export function HomeScreen({ stats, selectedMode, playerInitial, onSelectMode, onPlay, onProfile }: {
+export function HomeScreen({ stats, selectedMode, playerInitial, onSelectMode, onPlay, onProfile, onSettings }: {
   stats: GameStats;
   selectedMode: GameModeId;
   playerInitial: string;
   onSelectMode: (mode: GameModeId) => void;
   onPlay: () => void;
   onProfile: () => void;
+  onSettings: () => void;
 }) {
   const currentMode = modeOptions.find((mode) => mode.id === selectedMode) ?? modeOptions[0];
 
@@ -28,9 +29,14 @@ export function HomeScreen({ stats, selectedMode, playerInitial, onSelectMode, o
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <SnakeifyLogo />
-          <Pressable onPress={onProfile} accessibilityRole="button" accessibilityLabel="Open profile" style={styles.avatar}>
-            <Text style={styles.avatarText}>{playerInitial}</Text>
-          </Pressable>
+          <View style={styles.headerActions}>
+            <Pressable onPress={onSettings} accessibilityRole="button" accessibilityLabel="Open settings" style={styles.settingsShortcut}>
+              <Text style={styles.settingsShortcutText}>⚙</Text>
+            </Pressable>
+            <Pressable onPress={onProfile} accessibilityRole="button" accessibilityLabel="Open profile" style={styles.avatar}>
+              <Text style={styles.avatarText}>{playerInitial}</Text>
+            </Pressable>
+          </View>
         </View>
 
         <View style={styles.welcome}>
@@ -58,6 +64,24 @@ export function HomeScreen({ stats, selectedMode, playerInitial, onSelectMode, o
           <StatCard value={stats.gamesPlayed ? String(stats.gamesPlayed) : '—'} label="GAMES PLAYED" />
           <StatCard value="—" label="CURRENT STREAK" accessibilityLabel="Current streak: no data yet" />
         </View>
+
+        <View style={styles.recentHeading}>
+          <Text style={styles.sectionTitle}>Recent journey</Text>
+          <Text style={styles.sectionNote}>{stats.recentGames.length ? 'LATEST RUNS' : 'READY TO BEGIN'}</Text>
+        </View>
+        {stats.recentGames.length ? (
+          <View style={styles.recentList}>
+            {stats.recentGames.slice(0, 3).map((game) => (
+              <View key={game.id} style={styles.recentRow}>
+                <View>
+                  <Text style={styles.recentMode}>{game.mode.toUpperCase()}</Text>
+                  <Text style={styles.recentDate}>{formatRecentDate(game.playedAt)}</Text>
+                </View>
+                <Text style={styles.recentScore}>{game.score} PTS</Text>
+              </View>
+            ))}
+          </View>
+        ) : <Text style={styles.recentEmpty}>Your first run will show up here.</Text>}
 
         <View style={styles.modesHeading}>
           <Text style={styles.sectionTitle}>Choose your mood</Text>
@@ -97,9 +121,17 @@ function SnakeTrail() {
   );
 }
 
+function formatRecentDate(value: string): string {
+  const date = new Date(`${value.replace(' ', 'T')}Z`);
+  return Number.isNaN(date.getTime()) ? 'Date unavailable' : date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+}
+
 const styles = StyleSheet.create({
   content: { paddingHorizontal: spacing.xl, paddingTop: spacing.md, paddingBottom: spacing.xl, flexGrow: 1 },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  headerActions: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  settingsShortcut: { width: 40, height: 40, borderRadius: radii.pill, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.border },
+  settingsShortcutText: { color: colors.textSecondary, fontSize: 18 },
   avatar: { width: 40, height: 40, borderRadius: radii.pill, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.border },
   avatarText: { color: colors.primary, fontSize: typography.body, fontWeight: typography.weightBold },
   welcome: { marginTop: spacing.xxl },
@@ -120,6 +152,13 @@ const styles = StyleSheet.create({
   sectionTitle: { color: colors.textPrimary, fontSize: typography.body, fontWeight: typography.weightBold, letterSpacing: -0.2 },
   sectionNote: { color: colors.textSecondary, fontSize: 8, fontWeight: typography.weightBold, letterSpacing: 1 },
   statsRow: { flexDirection: 'row', alignItems: 'stretch', gap: spacing.xs },
+  recentHeading: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginTop: spacing.xl, marginBottom: spacing.xs },
+  recentList: { borderTopWidth: 1, borderTopColor: colors.border },
+  recentRow: { minHeight: 56, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: colors.border },
+  recentMode: { color: colors.textPrimary, fontSize: typography.caption, fontWeight: typography.weightBold, letterSpacing: 0.7 },
+  recentDate: { color: colors.textSecondary, fontSize: typography.micro, marginTop: spacing.xxs },
+  recentScore: { color: colors.primarySoft, fontSize: typography.caption, fontWeight: typography.weightBold },
+  recentEmpty: { color: colors.textSecondary, fontSize: typography.caption, paddingVertical: spacing.md },
   modesHeading: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginTop: spacing.xl, marginBottom: spacing.sm },
   modes: { gap: spacing.xs },
   footer: { color: colors.textSecondary, fontSize: 8, fontWeight: typography.weightBold, letterSpacing: 1.4, textAlign: 'center', marginTop: spacing.xxl },

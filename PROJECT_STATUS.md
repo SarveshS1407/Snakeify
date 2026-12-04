@@ -1,7 +1,7 @@
 # SNAKEIFY — DEVELOPMENT STATUS
 
-Overall Phase: Phase 1 — Project Foundation, Design System & Mobile Application Shell
-Current Milestone: P1-10 — Settings and preferences persistence
+Overall Phase: Phase 2 — Application UI Implementation
+Current Milestone: P2-01 — Home continuation and recent runs
 Whole-Project Progress: 12.5% (7/56 verified tasks)
 Phase 1 Progress: 50.0% (6/12 verified tasks)
 Implementation Progress: 12.5% verified; 3 tasks in progress
@@ -39,7 +39,7 @@ All new tasks begin NOT STARTED unless noted. Phase 1 rows above remain the sour
 
 | ID | Development Task | Status | Verification | Commit |
 | --- | --- | --- | --- | --- |
-| P2-01 | Home continuation, recent musical journey, and settings shortcut | NOT STARTED | Pending | — |
+| P2-01 | Home continuation, recent musical journey, and settings shortcut | BLOCKED | Home shows three latest SQLite-backed runs and has a direct Settings shortcut; TypeScript, 6 tests, SDK check, and all-platform export pass; live UI remains unverified because preview renders blank | — |
 | P2-02 | Music selection catalogue, search, filters, and preview | NOT STARTED | Pending | — |
 | P2-03 | Gameplay HUD and music collectible presentation | NOT STARTED | Pending | — |
 | P2-04 | Game results and musical journey recap | NOT STARTED | Pending | — |
