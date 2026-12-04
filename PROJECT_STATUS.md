@@ -1,7 +1,7 @@
 # SNAKEIFY — DEVELOPMENT STATUS
 
 Overall Phase: Phase 7 — Progression and persistence
-Current Milestone: P7-01 — Versioned SQLite session schema
+Current Milestone: P7-02 — Session data persistence
 Whole-Project Progress: 33.9% (19/56 verified tasks)
 Phase 1 Progress: 50.0% (6/12 verified tasks)
 Phase 6 Progress: 75.0% (3/4 verified tasks)
@@ -92,8 +92,8 @@ All new tasks begin NOT STARTED unless noted. Phase 1 rows above remain the sour
 
 | ID | Development Task | Status | Verification | Commit |
 | --- | --- | --- | --- | --- |
-| P7-01 | Versioned SQLite schema and migrations for game sessions | VERIFIED | Transactional `user_version` migrations create the existing schema and add session duration/collection columns; migration runner tests and a real in-memory SQLite upgrade preserve existing score data; TypeScript, 50 tests, and web/Android/iOS exports pass | — |
-| P7-02 | Persist scores, mode, duration, tracks collected, and session history | NOT STARTED | Pending | — |
+| P7-01 | Versioned SQLite schema and migrations for game sessions | PUSHED | Transactional `user_version` migrations create the existing schema and add session duration/collection columns; migration runner tests and a real in-memory SQLite upgrade preserve existing score data; TypeScript, 50 tests, and web/Android/iOS exports pass; remote verified | `e9fabe6` |
+| P7-02 | Persist scores, mode, duration, tracks collected, and session history | IN PROGRESS | Extending completed-run writes and history queries to use the new session columns | — |
 | P7-03 | Achievement rules and unlockable skins/themes | NOT STARTED | Pending | — |
 | P7-04 | Real statistics and recent-game queries | NOT STARTED | Pending | — |
 | P7-05 | Profile progress and unlock presentation | NOT STARTED | Pending | — |
