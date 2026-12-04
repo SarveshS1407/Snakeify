@@ -109,4 +109,5 @@
 
 - Added 20 original Snakeify demo metadata entries, searchable by track/artist/album, mood filters, track artwork cards, and persistent selected track state. Setup links directly to the catalogue. No preview is offered because no licensed audio assets are included.
 - Verification: TypeScript passed, including generated typed `/music` route types; all 9 engine/catalogue tests passed; Expo SDK compatibility check passed; web, Android, and iOS exports passed. The live screen remains unverified because the browser renders a blank app surface.
+- Commit: `f143fc3` — `feat(music): add searchable local demo catalogue`; push succeeded and `origin/main` was verified at the same hash. P2-02 remains BLOCKED and is not counted as verified.
 - Current task: P2-02 — BLOCKED pending a working runtime preview and licensed audio assets for preview playback.

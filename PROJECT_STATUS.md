@@ -40,7 +40,7 @@ All new tasks begin NOT STARTED unless noted. Phase 1 rows above remain the sour
 | ID | Development Task | Status | Verification | Commit |
 | --- | --- | --- | --- | --- |
 | P2-01 | Home continuation, recent musical journey, and settings shortcut | BLOCKED | Home shows three latest SQLite-backed runs and has a direct Settings shortcut; TypeScript, 6 tests, SDK check, and all-platform export pass; live UI remains unverified because preview renders blank; commit is pushed | `891cf6a` |
-| P2-02 | Music selection catalogue, search, filters, and preview | BLOCKED | Searchable 20-entry original demo catalogue, mood filters, and saved selection implemented; TypeScript, 9 tests, SDK check, and all-platform export pass; preview screen runtime remains unavailable because browser renders blank; audio files not yet licensed/included | — |
+| P2-02 | Music selection catalogue, search, filters, and preview | BLOCKED | Searchable 20-entry original demo catalogue, mood filters, and saved selection implemented; TypeScript, 9 tests, SDK check, and all-platform export pass; preview screen runtime remains unavailable because browser renders blank; audio files not yet licensed/included; commit is pushed | `f143fc3` |
 | P2-03 | Gameplay HUD and music collectible presentation | NOT STARTED | Pending | — |
 | P2-04 | Game results and musical journey recap | NOT STARTED | Pending | — |
 | P2-05 | Statistics backed by persisted records | NOT STARTED | Pending | — |
