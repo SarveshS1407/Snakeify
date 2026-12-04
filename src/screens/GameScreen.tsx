@@ -5,6 +5,7 @@ import { AmbientBackground } from '../components/AmbientBackground';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { MusicCollectibleBanner } from '../components/MusicCollectibleBanner';
+import { ThemeSnakeSegment } from '../components/ThemeSnakeSegment';
 import { BOARD_SIZE, createGame, step, turn, type Direction, type GameState, type Point } from '../game/engine';
 import { getTickDurationMs } from '../game/difficulty';
 import { advanceFixedTicks } from '../game/fixedTick';
@@ -137,7 +138,7 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
       /> : null}
       <View style={styles.boardWrap}>
         <Animated.View style={[styles.board, { backgroundColor: theme.board, borderColor: theme.border }, boardBackgroundStyle, boardBorderStyle]} onTouchStart={onSwipeStart} onTouchEnd={onSwipeEnd} accessibilityLabel="Snake game board. Swipe to change direction." accessibilityRole="image">
-          {game.snake.map((segment, index) => <View key={`snake-${index}`} style={[styles.cell, { left: `${(segment.x / BOARD_SIZE) * 100}%`, top: `${(segment.y / BOARD_SIZE) * 100}%`, backgroundColor: index === 0 ? snakePalette.head : snakePalette.body }]} />)}
+          {game.snake.map((segment, index) => <ThemeSnakeSegment key={`snake-${index}`} color={index === 0 ? snakePalette.head : snakePalette.body} style={[styles.cell, { left: `${(segment.x / BOARD_SIZE) * 100}%`, top: `${(segment.y / BOARD_SIZE) * 100}%` }]} />)}
           {game.food ? <Animated.View style={[styles.cell, styles.food, { left: `${(game.food.x / BOARD_SIZE) * 100}%`, top: `${(game.food.y / BOARD_SIZE) * 100}%`, backgroundColor: theme.food, borderColor: theme.primarySoft }, foodBackgroundStyle]} /> : null}
           {!game.alive ? (
             <View style={styles.gameOverOverlay}>

@@ -31,3 +31,24 @@ test('gameplay snake skins keep their identity while using the selected theme co
 test('theme transitions use a restrained duration within the product range', () => {
   assert.ok(themeTransitionDurationMs >= 700 && themeTransitionDurationMs <= 1200);
 });
+
+function luminance(hex: string): number {
+  const channels = hex.slice(1).match(/.{2}/g)?.map((channel) => Number.parseInt(channel, 16) / 255) ?? [];
+  const linear = channels.map((channel) => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * (linear[0] ?? 0) + 0.7152 * (linear[1] ?? 0) + 0.0722 * (linear[2] ?? 0);
+}
+
+function contrastRatio(first: string, second: string): number {
+  const [light, dark] = [luminance(first), luminance(second)].sort((a, b) => b - a);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+test('all theme text and gameplay accents meet contrast targets', () => {
+  for (const palette of Object.values(musicThemes)) {
+    assert.ok(contrastRatio(palette.textPrimary, palette.background) >= 7, `${palette.id} primary text contrast`);
+    assert.ok(contrastRatio(palette.textSecondary, palette.background) >= 4.5, `${palette.id} secondary text contrast`);
+    assert.ok(contrastRatio(palette.primary, palette.background) >= 4.5, `${palette.id} accent text contrast`);
+    assert.ok(contrastRatio(palette.food, palette.board) >= 3, `${palette.id} food contrast`);
+    assert.ok(contrastRatio(palette.snakeBody, palette.board) >= 3, `${palette.id} snake contrast`);
+  }
+});
