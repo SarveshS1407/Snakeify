@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { musicCatalogue } from '../music/catalogue.ts';
-import { getMusicTheme, getTrackTheme, musicThemes } from './musicThemes.ts';
+import { getMusicTheme, getSnakeColors, getTrackTheme, musicThemes } from './musicThemes.ts';
 
 test('theme engine defines six complete semantic palettes', () => {
   const requiredTokens = ['background', 'surface', 'surfaceElevated', 'board', 'border', 'primary', 'primarySoft', 'textPrimary', 'textSecondary', 'food', 'snakeHead', 'snakeBody', 'ambientGlow'] as const;
@@ -17,4 +17,12 @@ test('track-linked theme selection is deterministic and preserves catalogue mapp
     assert.deepEqual(getTrackTheme(track), getMusicTheme(track.theme));
     assert.deepEqual(getTrackTheme(track), getTrackTheme(track));
   }
+});
+
+test('gameplay snake skins keep their identity while using the selected theme colors', () => {
+  for (const palette of Object.values(musicThemes)) {
+    assert.deepEqual(getSnakeColors(palette, 'classic-green'), { head: palette.primarySoft, body: palette.primary });
+    assert.deepEqual(getSnakeColors(palette, 'emerald-glow'), { head: palette.snakeHead, body: palette.snakeBody });
+  }
+  assert.deepEqual(getSnakeColors(musicThemes.ocean, 'shadow'), { head: '#D0D7D2', body: '#828B85' });
 });

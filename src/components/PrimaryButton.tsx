@@ -1,16 +1,16 @@
 import { Pressable, StyleSheet, Text, type ViewStyle } from 'react-native';
 import { colors, radii, spacing, typography } from '../theme/tokens';
 
-export function PrimaryButton({ title, onPress, disabled = false, style }: { title: string; onPress: () => void; disabled?: boolean; style?: ViewStyle }) {
+export function PrimaryButton({ title, onPress, disabled = false, style, backgroundColor = colors.primary, textColor = colors.background }: { title: string; onPress: () => void; disabled?: boolean; style?: ViewStyle; backgroundColor?: string; textColor?: string }) {
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => [styles.button, pressed && styles.pressed, disabled && styles.disabled, style]}
+      style={({ pressed }) => [styles.button, { backgroundColor }, pressed && styles.pressed, disabled && styles.disabled, style]}
     >
-      <Text style={styles.title}>{title}</Text>
+      <Text style={[styles.title, { color: textColor }]}>{title}</Text>
     </Pressable>
   );
 }

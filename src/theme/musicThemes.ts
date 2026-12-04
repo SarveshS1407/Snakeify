@@ -51,3 +51,11 @@ export function getMusicTheme(theme: MusicTheme): MusicThemeTokens {
 export function getTrackTheme(track: Pick<TrackMetadata, 'theme'>): MusicThemeTokens {
   return getMusicTheme(track.theme);
 }
+
+export type ThemeSnakeSkin = 'classic-green' | 'emerald-glow' | 'shadow';
+
+export function getSnakeColors(theme: MusicThemeTokens, skin: ThemeSnakeSkin): { head: string; body: string } {
+  if (skin === 'shadow') return { head: '#D0D7D2', body: '#828B85' };
+  if (skin === 'emerald-glow') return { head: theme.snakeHead, body: theme.snakeBody };
+  return { head: theme.primarySoft, body: theme.primary };
+}

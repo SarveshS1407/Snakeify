@@ -1,12 +1,13 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { ReactNode } from 'react';
 import { colors, layout, spacing, typography } from '../theme/tokens';
+import type { MusicThemeTokens } from '../theme/musicThemes';
 
-export function ScreenHeader({ title, onBack, right }: { title: string; onBack?: () => void; right?: ReactNode }) {
+export function ScreenHeader({ title, onBack, right, theme }: { title: string; onBack?: () => void; right?: ReactNode; theme?: MusicThemeTokens }) {
   return (
     <View style={styles.header}>
-      {onBack ? <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel="Go back" style={styles.back}><Text style={styles.backText}>‹</Text></Pressable> : <View style={styles.side} />}
-      <Text style={styles.title} numberOfLines={1}>{title}</Text>
+      {onBack ? <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel="Go back" style={[styles.back, theme && { backgroundColor: theme.surface, borderColor: theme.border }]}><Text style={[styles.backText, theme && { color: theme.textPrimary }]}>‹</Text></Pressable> : <View style={styles.side} />}
+      <Text style={[styles.title, theme && { color: theme.textSecondary }]} numberOfLines={1}>{title}</Text>
       <View style={right ? styles.rightSide : styles.side}>{right}</View>
     </View>
   );

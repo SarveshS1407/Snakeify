@@ -2,26 +2,28 @@ import { Image, StyleSheet, Text, View } from 'react-native';
 import { getArtworkAsset } from '../music/assets';
 import type { TrackMetadata } from '../music/catalogue';
 import { colors, radii, spacing, typography } from '../theme/tokens';
+import type { MusicThemeTokens } from '../theme/musicThemes';
 
-export function MusicCollectibleBanner({ track, collectionNumber, score, playing }: {
+export function MusicCollectibleBanner({ track, theme, collectionNumber, score, playing }: {
   track: TrackMetadata;
+  theme: MusicThemeTokens;
   collectionNumber: number;
   score: number;
   playing: boolean;
 }) {
   const artwork = getArtworkAsset(track.artworkAsset);
   return (
-    <View accessibilityLabel={`${playing ? 'Playing' : 'Selected'} ${track.title}. ${collectionNumber} food collected.`} style={styles.container}>
+    <View accessibilityLabel={`${playing ? 'Playing' : 'Selected'} ${track.title}. ${collectionNumber} food collected.`} style={[styles.container, { backgroundColor: theme.surface, borderColor: theme.border }]}>
       {artwork ? <Image source={artwork} style={styles.cover} resizeMode="cover" /> : null}
       <View style={styles.copy}>
-        <Text style={styles.eyebrow}>{playing ? 'SOUNDTRACK LINKED' : 'SOUNDTRACK SELECTED'}</Text>
-        <Text numberOfLines={1} style={styles.track}>{track.title}</Text>
+        <Text style={[styles.eyebrow, { color: theme.primary }]}>{playing ? 'SOUNDTRACK LINKED' : 'SOUNDTRACK SELECTED'}</Text>
+        <Text numberOfLines={1} style={[styles.track, { color: theme.textPrimary }]}>{track.title}</Text>
       </View>
       <View style={styles.countWrap}>
-        <Text style={styles.count}>{String(collectionNumber).padStart(2, '0')}</Text>
-        <Text style={styles.countLabel}>FOOD</Text>
+        <Text style={[styles.count, { color: theme.textPrimary }]}>{String(collectionNumber).padStart(2, '0')}</Text>
+        <Text style={[styles.countLabel, { color: theme.textSecondary }]}>FOOD</Text>
       </View>
-      <Text style={styles.score}>SCORE {score}</Text>
+      <Text style={[styles.score, { color: theme.primarySoft }]}>SCORE {score}</Text>
     </View>
   );
 }

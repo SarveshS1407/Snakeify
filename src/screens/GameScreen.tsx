@@ -12,14 +12,9 @@ import { useSettingsStore } from '../stores/settingsStore';
 import { musicCatalogue } from '../music/catalogue';
 import { createMusicCollectibleEvent, type MusicCollectibleEvent } from '../music/collectibleEvents';
 import { useMusicPlayback } from '../music/useMusicPlayback';
+import { getMusicTheme, getSnakeColors, getTrackTheme } from '../theme/musicThemes';
 import { readGameStats, saveGameResult } from '../storage/stats';
 import { colors, layout, radii, spacing, typography } from '../theme/tokens';
-
-const skinColors = {
-  'classic-green': { head: colors.primarySoft, body: colors.primary },
-  'emerald-glow': { head: '#9AF4D5', body: '#24B989' },
-  shadow: { head: '#D0D7D2', body: '#828B85' },
-} as const;
 
 export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish: () => void }) {
   const difficulty = useGameStore((state) => state.difficulty);
@@ -34,12 +29,13 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
   const touchStart = useRef<Point | null>(null);
   const recorded = useRef(false);
   const previousGame = useRef(game);
-  const palette = skinColors[skin];
   const eventTrack = musicCatalogue.find((track) => track.id === lastCollectible?.trackId) ?? null;
   const soundtrack = eventTrack
     ?? musicPlayback.snapshot.track
     ?? musicCatalogue.find((track) => track.id === selectedTrackId)
     ?? null;
+  const theme = soundtrack ? getTrackTheme(soundtrack) : getMusicTheme('emerald');
+  const snakePalette = getSnakeColors(theme, skin);
 
   useEffect(() => {
     const event = createMusicCollectibleEvent(previousGame.current, game, soundtrack?.id ?? null);
@@ -113,60 +109,61 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
   };
 
   return (
-    <AmbientBackground style={styles.screen}>
-      <ScreenHeader title="CLASSIC MODE" onBack={() => { setRunning(false); onBack(); }} right={(
+    <AmbientBackground style={[styles.screen, { backgroundColor: theme.background }]} glowColor={theme.ambientGlow}>
+      <ScreenHeader theme={theme} title="CLASSIC MODE" onBack={() => { setRunning(false); onBack(); }} right={(
         <View style={styles.headerActions}>
-          <Text style={styles.score}>SCORE {game.score.toString().padStart(2, '0')}</Text>
-          {game.alive ? <Pressable accessibilityRole="button" accessibilityLabel={running ? 'Pause game' : 'Resume game'} onPress={() => setRunning((active) => !active)} style={styles.pauseButton}>
-            <Text style={styles.pauseText}>{running ? 'Ⅱ' : '▶'}</Text>
+          <Text style={[styles.score, { color: theme.primary }]}>SCORE {game.score.toString().padStart(2, '0')}</Text>
+          {game.alive ? <Pressable accessibilityRole="button" accessibilityLabel={running ? 'Pause game' : 'Resume game'} onPress={() => setRunning((active) => !active)} style={[styles.pauseButton, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+            <Text style={[styles.pauseText, { color: theme.primarySoft }]}>{running ? 'Ⅱ' : '▶'}</Text>
           </Pressable> : null}
         </View>
       )} />
       <View style={styles.gameIntro}>
-        <Text style={styles.gameTitle}>{game.alive ? 'Stay in the flow.' : 'Nice run.'}</Text>
-        <Text style={styles.gameSubtitle}>{game.alive ? 'Swipe the board or use the controls.' : 'Your next high score is waiting.'}</Text>
+        <Text style={[styles.gameTitle, { color: theme.textPrimary }]}>{game.alive ? 'Stay in the flow.' : 'Nice run.'}</Text>
+        <Text style={[styles.gameSubtitle, { color: theme.textSecondary }]}>{game.alive ? 'Swipe the board or use the controls.' : 'Your next high score is waiting.'}</Text>
       </View>
       {soundtrack ? <MusicCollectibleBanner
         track={soundtrack}
+        theme={theme}
         collectionNumber={lastCollectible?.collectionNumber ?? Math.max(0, game.snake.length - 3)}
         score={lastCollectible?.score ?? game.score}
         playing={musicPlayback.snapshot.phase === 'playing'}
       /> : null}
       <View style={styles.boardWrap}>
-        <View style={styles.board} onTouchStart={onSwipeStart} onTouchEnd={onSwipeEnd} accessibilityLabel="Snake game board. Swipe to change direction." accessibilityRole="image">
-          {game.snake.map((segment, index) => <View key={`snake-${index}`} style={[styles.cell, { left: `${(segment.x / BOARD_SIZE) * 100}%`, top: `${(segment.y / BOARD_SIZE) * 100}%`, backgroundColor: index === 0 ? palette.head : palette.body }]} />)}
-          {game.food ? <View style={[styles.cell, styles.food, { left: `${(game.food.x / BOARD_SIZE) * 100}%`, top: `${(game.food.y / BOARD_SIZE) * 100}%` }]} /> : null}
+        <View style={[styles.board, { backgroundColor: theme.board, borderColor: theme.border }]} onTouchStart={onSwipeStart} onTouchEnd={onSwipeEnd} accessibilityLabel="Snake game board. Swipe to change direction." accessibilityRole="image">
+          {game.snake.map((segment, index) => <View key={`snake-${index}`} style={[styles.cell, { left: `${(segment.x / BOARD_SIZE) * 100}%`, top: `${(segment.y / BOARD_SIZE) * 100}%`, backgroundColor: index === 0 ? snakePalette.head : snakePalette.body }]} />)}
+          {game.food ? <View style={[styles.cell, styles.food, { left: `${(game.food.x / BOARD_SIZE) * 100}%`, top: `${(game.food.y / BOARD_SIZE) * 100}%`, backgroundColor: theme.food, borderColor: theme.primarySoft }]} /> : null}
           {!game.alive ? (
             <View style={styles.gameOverOverlay}>
-              <Text style={styles.gameOverTitle}>GAME OVER</Text>
-              <Text style={styles.finalScore}>FINAL SCORE {game.score.toString().padStart(2, '0')}</Text>
-              <PrimaryButton title="PLAY AGAIN  →" onPress={restart} />
-              <Pressable accessibilityRole="button" onPress={onFinish} style={styles.homeButton}><Text style={styles.homeButtonText}>BACK TO HOME</Text></Pressable>
+              <Text style={[styles.gameOverTitle, { color: theme.textPrimary }]}>GAME OVER</Text>
+              <Text style={[styles.finalScore, { color: theme.primarySoft }]}>FINAL SCORE {game.score.toString().padStart(2, '0')}</Text>
+              <PrimaryButton title="PLAY AGAIN  →" onPress={restart} backgroundColor={theme.primary} textColor={theme.background} />
+              <Pressable accessibilityRole="button" onPress={onFinish} style={styles.homeButton}><Text style={[styles.homeButtonText, { color: theme.textSecondary }]}>BACK TO HOME</Text></Pressable>
             </View>
           ) : null}
           {game.alive && !running ? (
             <View style={styles.pauseOverlay}>
-              <Text style={styles.pauseTitle}>PAUSED</Text>
-              <Text style={styles.pauseSubtitle}>Take a breath. Your run is right here.</Text>
-              <PrimaryButton title="RESUME RUN  →" onPress={() => setRunning(true)} />
+              <Text style={[styles.pauseTitle, { color: theme.textPrimary }]}>PAUSED</Text>
+              <Text style={[styles.pauseSubtitle, { color: theme.textSecondary }]}>Take a breath. Your run is right here.</Text>
+              <PrimaryButton title="RESUME RUN  →" onPress={() => setRunning(true)} backgroundColor={theme.primary} textColor={theme.background} />
             </View>
           ) : null}
         </View>
       </View>
       <View style={styles.controls}>
-        <DirectionButton label="↑" direction="up" onPress={changeDirection} />
+        <DirectionButton theme={theme} label="↑" direction="up" onPress={changeDirection} />
         <View style={styles.controlSpacer} />
-        <DirectionButton label="←" direction="left" onPress={changeDirection} />
-        <DirectionButton label="↓" direction="down" onPress={changeDirection} />
-        <DirectionButton label="→" direction="right" onPress={changeDirection} />
+        <DirectionButton theme={theme} label="←" direction="left" onPress={changeDirection} />
+        <DirectionButton theme={theme} label="↓" direction="down" onPress={changeDirection} />
+        <DirectionButton theme={theme} label="→" direction="right" onPress={changeDirection} />
       </View>
-      <Text style={styles.controlHint}>{soundEnabled ? 'SOUND EFFECTS ON' : 'SOUND EFFECTS OFF'} · EAT THE GLOWING FRUIT</Text>
+      <Text style={[styles.controlHint, { color: theme.textSecondary }]}>{soundEnabled ? 'SOUND EFFECTS ON' : 'SOUND EFFECTS OFF'} · EAT THE GLOWING FRUIT</Text>
     </AmbientBackground>
   );
 }
 
-function DirectionButton({ label, direction, onPress }: { label: string; direction: Direction; onPress: (direction: Direction) => void }) {
-  return <Pressable style={styles.directionButton} onPress={() => onPress(direction)} accessibilityRole="button" accessibilityLabel={`Move ${direction}`}><Text style={styles.directionText}>{label}</Text></Pressable>;
+function DirectionButton({ label, direction, onPress, theme }: { label: string; direction: Direction; onPress: (direction: Direction) => void; theme: ReturnType<typeof getMusicTheme> }) {
+  return <Pressable style={[styles.directionButton, { backgroundColor: theme.surface, borderColor: theme.border }]} onPress={() => onPress(direction)} accessibilityRole="button" accessibilityLabel={`Move ${direction}`}><Text style={[styles.directionText, { color: theme.textPrimary }]}>{label}</Text></Pressable>;
 }
 
 const styles = StyleSheet.create({

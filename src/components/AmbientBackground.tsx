@@ -1,10 +1,10 @@
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { colors } from '../theme/tokens';
 
-export function AmbientBackground({ children, style }: { children: React.ReactNode; style?: StyleProp<ViewStyle> }) {
+export function AmbientBackground({ children, style, glowColor = colors.primary }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; glowColor?: string }) {
   return (
     <View style={[styles.container, style]}>
-      <View pointerEvents="none" style={styles.glow} />
+      <View pointerEvents="none" style={[styles.glow, { backgroundColor: glowColor }]} />
       {children}
     </View>
   );
