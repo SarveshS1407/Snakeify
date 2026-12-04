@@ -186,3 +186,8 @@
 - Began P5-01 to define deterministic semantic visual tokens for the six themes already assigned to catalogue tracks.
 - Added six complete palettes with semantic background, surface, border, accent, text, food, snake, and ambient-glow tokens, plus pure track-to-palette selectors.
 - Verification: TypeScript passed; all 35 tests passed, including completeness, accent distinctness, catalogue mapping, and deterministic selection; web, Android, and iOS exports passed. P5-01 is VERIFIED before commit; push records follow remote verification.
+- Commit: `229a20e` — `feat(theme): add six track-linked color palettes`; push succeeded and `origin/main` was verified at the same hash. P5-01 is PUSHED.
+
+## 2026-12-04 — Gameplay theme mapping started
+
+- Began P5-02 by mapping the selected soundtrack theme's semantic tokens to game surfaces and collectible rendering.
