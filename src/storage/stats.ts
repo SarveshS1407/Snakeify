@@ -1,5 +1,6 @@
 import { openAppDatabase } from './database';
 import { buildSessionInsert, type GameSessionInput } from './sessionRecord';
+import { syncAchievementUnlocks } from './progression';
 
 export type RecentGame = { id: number; mode: string; score: number; durationMs: number; foodCollected: number; tracksCollected: number; playedAt: string };
 export type GameStats = {
@@ -41,4 +42,9 @@ export async function saveGameResult(session: GameSessionInput): Promise<void> {
   const database = await openAppDatabase();
   const insert = buildSessionInsert(session);
   await database.runAsync(insert.sql, ...insert.params);
+  try {
+    await syncAchievementUnlocks(database);
+  } catch (error) {
+    console.warn('Could not update achievement unlocks.', error);
+  }
 }

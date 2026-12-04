@@ -42,6 +42,14 @@ export const musicThemes: Record<MusicTheme, MusicThemeTokens> = {
     id: 'crimson', background: '#130B0C', surface: '#1C1214', surfaceElevated: '#281719', board: '#180F11', border: '#47282C',
     primary: '#FF7885', primarySoft: '#FFC2C8', textPrimary: '#FFF8F8', textSecondary: '#B99EA1', food: '#FFD184', snakeHead: '#FFE0E2', snakeBody: '#E95D70', ambientGlow: '#5C202B',
   },
+  aurora: {
+    id: 'aurora', background: '#07120F', surface: '#10221D', surfaceElevated: '#183129', board: '#0C1A16', border: '#2A5142',
+    primary: '#55E0B0', primarySoft: '#C2FFE8', textPrimary: '#F7FFFB', textSecondary: '#9ABFAF', food: '#FFD27A', snakeHead: '#D3FFF1', snakeBody: '#35C597', ambientGlow: '#14573D',
+  },
+  starlight: {
+    id: 'starlight', background: '#0C0B16', surface: '#171426', surfaceElevated: '#211D37', board: '#131123', border: '#3C355C',
+    primary: '#BFA8FF', primarySoft: '#E5DAFF', textPrimary: '#FCFAFF', textSecondary: '#ADA4C9', food: '#FFAECA', snakeHead: '#F1E8FF', snakeBody: '#A68BFF', ambientGlow: '#35245B',
+  },
 };
 
 export function getMusicTheme(theme: MusicTheme): MusicThemeTokens {
@@ -52,10 +60,13 @@ export function getTrackTheme(track: Pick<TrackMetadata, 'theme'>): MusicThemeTo
   return getMusicTheme(track.theme);
 }
 
-export type ThemeSnakeSkin = 'classic-green' | 'emerald-glow' | 'shadow';
+export type ThemeSnakeSkin = 'classic-green' | 'emerald-glow' | 'shadow' | 'aurora-skin' | 'coral-skin' | 'prism-skin';
 
 export function getSnakeColors(theme: MusicThemeTokens, skin: ThemeSnakeSkin): { head: string; body: string } {
   if (skin === 'shadow') return { head: '#D0D7D2', body: '#828B85' };
+  if (skin === 'aurora-skin') return { head: '#D3FFF1', body: '#35C597' };
+  if (skin === 'coral-skin') return { head: '#FFE5D8', body: '#F47D5A' };
+  if (skin === 'prism-skin') return { head: '#F4D8FF', body: '#A886F7' };
   if (skin === 'emerald-glow') return { head: theme.snakeHead, body: theme.snakeBody };
   return { head: theme.primarySoft, body: theme.primary };
 }

@@ -5,7 +5,7 @@ import { CURRENT_SCHEMA_VERSION, migrateDatabase, type MigrationDatabase } from 
 class FakeMigrationDatabase implements MigrationDatabase {
   version = 0;
   statements: string[] = [];
-  failOnColumn = false;
+  failOnAchievementTable = false;
 
   async getFirstAsync<T>(): Promise<T> {
     return { user_version: this.version } as T;
@@ -13,7 +13,7 @@ class FakeMigrationDatabase implements MigrationDatabase {
 
   async execAsync(source: string): Promise<void> {
     this.statements.push(source);
-    if (this.failOnColumn && source.includes('ALTER TABLE game_sessions')) {
+    if (this.failOnAchievementTable && source.includes('CREATE TABLE IF NOT EXISTS achievements')) {
       throw new Error('migration failed');
     }
     const nextVersion = source.match(/PRAGMA user_version = (\d+)/)?.[1];
@@ -25,10 +25,12 @@ test('fresh databases apply every versioned migration in order', async () => {
   const database = new FakeMigrationDatabase();
   await migrateDatabase(database);
   assert.equal(database.version, CURRENT_SCHEMA_VERSION);
-  assert.equal(database.statements.length, 2);
+  assert.equal(database.statements.length, 3);
   assert.match(database.statements[0] ?? '', /CREATE TABLE IF NOT EXISTS game_sessions/);
   assert.match(database.statements[1] ?? '', /ADD COLUMN duration_ms/);
   assert.match(database.statements[1] ?? '', /ADD COLUMN tracks_collected/);
+  assert.match(database.statements[2] ?? '', /CREATE TABLE IF NOT EXISTS achievements/);
+  assert.match(database.statements[2] ?? '', /CREATE TABLE IF NOT EXISTS unlocked_items/);
 });
 
 test('migration runner upgrades legacy databases and skips current schemas', async () => {
@@ -36,20 +38,20 @@ test('migration runner upgrades legacy databases and skips current schemas', asy
   database.version = 1;
   await migrateDatabase(database);
   assert.equal(database.version, CURRENT_SCHEMA_VERSION);
-  assert.equal(database.statements.length, 1);
+  assert.equal(database.statements.length, 2);
   await migrateDatabase(database);
-  assert.equal(database.statements.length, 1);
+  assert.equal(database.statements.length, 2);
 });
 
 test('failed migration rolls back without advancing the version and can retry', async () => {
   const database = new FakeMigrationDatabase();
   await migrateDatabase(database);
-  database.version = 1;
-  database.failOnColumn = true;
+  database.version = 2;
+  database.failOnAchievementTable = true;
   await assert.rejects(migrateDatabase(database), /migration failed/);
-  assert.equal(database.version, 1);
+  assert.equal(database.version, 2);
   assert.equal(database.statements.at(-1), 'ROLLBACK;');
-  database.failOnColumn = false;
+  database.failOnAchievementTable = false;
   await migrateDatabase(database);
   assert.equal(database.version, CURRENT_SCHEMA_VERSION);
 });

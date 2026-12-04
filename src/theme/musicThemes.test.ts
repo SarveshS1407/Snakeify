@@ -4,13 +4,14 @@ import { musicCatalogue } from '../music/catalogue.ts';
 import { getMusicTheme, getSnakeColors, getTrackTheme, musicThemes } from './musicThemes.ts';
 import { themeTransitionDurationMs } from './themeTransition.ts';
 
-test('theme engine defines six complete semantic palettes', () => {
+test('theme engine defines complete semantic palettes for catalogue and unlockable themes', () => {
   const requiredTokens = ['background', 'surface', 'surfaceElevated', 'board', 'border', 'primary', 'primarySoft', 'textPrimary', 'textSecondary', 'food', 'snakeHead', 'snakeBody', 'ambientGlow'] as const;
-  assert.equal(Object.keys(musicThemes).length, 6);
+  assert.equal(new Set(musicCatalogue.map((track) => track.theme)).size, 6);
+  assert.equal(Object.values(musicThemes).length, 8);
   for (const palette of Object.values(musicThemes)) {
     assert.ok(requiredTokens.every((token) => palette[token].startsWith('#')));
   }
-  assert.equal(new Set(Object.values(musicThemes).map((palette) => palette.primary)).size, 6);
+  assert.equal(new Set(Object.values(musicThemes).map((palette) => palette.primary)).size, 8);
 });
 
 test('track-linked theme selection is deterministic and preserves catalogue mapping', () => {
@@ -26,6 +27,7 @@ test('gameplay snake skins keep their identity while using the selected theme co
     assert.deepEqual(getSnakeColors(palette, 'emerald-glow'), { head: palette.snakeHead, body: palette.snakeBody });
   }
   assert.deepEqual(getSnakeColors(musicThemes.ocean, 'shadow'), { head: '#D0D7D2', body: '#828B85' });
+  assert.deepEqual(getSnakeColors(musicThemes.aurora, 'aurora-skin'), { head: '#D3FFF1', body: '#35C597' });
 });
 
 test('theme transitions use a restrained duration within the product range', () => {

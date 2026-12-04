@@ -43,3 +43,4 @@
 - Pulse and Overdrive are now selectable from setup with mode-specific HUD information and obstacle rendering.
 - SQLite now upgrades session storage through transactional, versioned migrations while preserving existing records.
 - Completed runs now persist mode, score, duration, food collected, and soundtrack-linked collectibles.
+- Added five achievement milestones with cosmetic skin/theme rewards saved in SQLite.

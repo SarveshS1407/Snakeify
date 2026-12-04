@@ -1,5 +1,5 @@
 export type MusicMood = 'Ambient' | 'Focus' | 'Energy' | 'Warm' | 'Night';
-export type MusicTheme = 'emerald' | 'midnight' | 'sunset' | 'violet' | 'ocean' | 'crimson';
+export type MusicTheme = 'emerald' | 'midnight' | 'sunset' | 'violet' | 'ocean' | 'crimson' | 'aurora' | 'starlight';
 
 export type TrackMetadata = {
   id: string;
