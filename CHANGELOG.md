@@ -12,3 +12,5 @@
 - Added Expo Router file-based navigation with Home, Statistics, and Profile tabs plus Setup and Settings stack routes.
 - Added persisted game configuration, audio preferences, and player profile stores backed by SQLite preferences; setup now configures the existing playable Classic mode and routes into its game screen.
 - Pulse and Overdrive remain unavailable in setup until their gameplay rules are implemented. Live setup interaction verification is blocked by a blank local browser preview.
+- Replaced the statistics placeholder with SQLite-backed best score, games played, food count, best mode, and five recent runs; playtime remains explicitly unavailable until session duration is recorded.
+- Statistics screen runtime verification is blocked by the same blank local browser preview.

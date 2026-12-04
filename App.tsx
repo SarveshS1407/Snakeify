@@ -3,7 +3,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View, type NativeTouchEvent } from 'react-native';
 import { BOARD_SIZE, createGame, step, turn, type Direction, type GameState, type Point } from './src/game/engine';
-import { readGameStats, saveGameResult, type GameStats } from './src/storage/stats';
+import { EMPTY_GAME_STATS, readGameStats, saveGameResult, type GameStats } from './src/storage/stats';
 import { AmbientBackground } from './src/components/AmbientBackground';
 import { PrimaryButton } from './src/components/PrimaryButton';
 import { ScreenHeader } from './src/components/ScreenHeader';
@@ -26,7 +26,7 @@ export default function App() {
   const [selectedMode, setSelectedMode] = useState<GameModeId>('classic');
   const [game, setGame] = useState<GameState>(() => createGame());
   const [running, setRunning] = useState(false);
-  const [stats, setStats] = useState<GameStats>({ bestScore: 0, gamesPlayed: 0 });
+  const [stats, setStats] = useState<GameStats>(EMPTY_GAME_STATS);
   const [appReady, setAppReady] = useState(false);
   const [showSplash, setShowSplash] = useState(true);
   const sessionRecorded = useRef(false);

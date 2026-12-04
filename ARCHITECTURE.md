@@ -14,7 +14,7 @@ Music playback will sit behind a provider abstraction so local playback and futu
 
 ## State and persistence
 
-Screen-local React state currently holds transient selections. Zustand stores and persisted preferences are planned for later Phase 1 milestones. `src/storage/stats.ts` initializes a local SQLite database, records completed Classic sessions, and reads aggregate best score and games played for the dashboard. The existing game engine remains in `src/game/engine.ts` but is not currently wired into the Phase 1 route flow.
+Zustand stores under `src/stores/` hold game configuration, player profile, and settings. `src/storage/zustandStorage.ts` persists JSON state in the shared SQLite `app_preferences` table. `src/storage/database.ts` owns database initialization and creates the `game_sessions` and `app_preferences` tables. `src/storage/stats.ts` records completed Classic sessions and reads best score, games played, estimated food collected, and the five most recent sessions. Total playtime is not shown as a value until session duration is stored.
 
 ## Design system
 
@@ -26,14 +26,15 @@ The native splash uses the shared dark background. `app/_layout.tsx` keeps it vi
 
 ## Home screen
 
-`src/screens/HomeScreen.tsx` composes the logo, mode cards, stat cards, snake trail illustration, and primary action. It receives stats and navigation callbacks from `app/(tabs)/index.tsx`; mode selection remains local configuration until the setup and Zustand milestones.
+`src/screens/HomeScreen.tsx` composes the logo, mode cards, stat cards, snake trail illustration, and primary action. It receives statistics from SQLite and mode selection from the persisted game configuration store.
 
 ## Navigation routes
 
 - `/` — Home tab.
-- `/stats` — Statistics foundation.
+- `/stats` — Statistics aggregates and recent sessions from SQLite.
 - `/profile` — Profile preview.
-- `/setup` — Labeled Phase 1 setup placeholder, to be implemented in P1-07.
+- `/setup` — Persisted mode, difficulty, skin, and audio preference configuration.
+- `/game` — Existing Classic game engine screen; other modes are unavailable until their rules are implemented.
 - `/settings` — Labeled preferences placeholder, to be implemented in P1-10.
 
 

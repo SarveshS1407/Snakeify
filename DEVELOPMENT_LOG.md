@@ -76,3 +76,9 @@
 - Verification: `npm run typecheck`, `npm test` (6 passing), `npx expo install --check`, `npx expo export --platform all`, and `git diff --check` passed. Browser runtime remains blocked: fresh attempts on localhost ports 8084 and 8085 each rendered blank, even after a clean Metro restart. No device runtime was available.
 - Commit: `8ab8ca4` — `feat(setup): add persisted game configuration`; push succeeded and `origin/main` was verified at the same hash. P1-07 remains BLOCKED and is not counted as verified.
 - Current task: P1-07 — BLOCKED pending a working runtime preview or device test; exact attempts and results are in `PROJECT_STATUS.md`.
+
+## 2026-12-04 — Statistics screen foundation started
+
+- Added SQLite-backed statistics aggregates and five recent sessions, plus a dedicated statistics screen with truthful unavailable states for playtime.
+- Verification: TypeScript passed; 6 engine tests passed; web, Android, and iOS Expo exports passed. Runtime display could not be verified because the local browser preview renders blank on both attempted ports.
+- Current task: P1-08 — BLOCKED pending a working runtime preview or device test.

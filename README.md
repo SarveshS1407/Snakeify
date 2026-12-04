@@ -31,9 +31,10 @@ Use the Expo Go app to scan the QR code, or run `npm run ios` / `npm run android
 
 - Dark Snakeify home dashboard with selectable mode previews and truthful empty states
 - Home, Statistics, and Profile tab navigation
-- Setup and Settings route placeholders for upcoming Phase 1 milestones
-- Local SQLite persistence foundation for game results and dashboard statistics
-- Existing grid-based Snake engine preserved in `src/game/engine.ts`; gameplay is not connected to the current Phase 1 navigation flow
+- Persisted game setup for mode, difficulty, skin, and audio preferences
+- SQLite game history with personal best, games played, food collected, and recent sessions
+- Playable Classic game route using the existing grid-based Snake engine; Pulse and Overdrive remain unavailable while their rules are being built
+- Total playtime remains unreported until session duration tracking is implemented
 
 - Animated branded startup transition with ambient particles
 
