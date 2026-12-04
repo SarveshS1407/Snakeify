@@ -130,3 +130,4 @@
 - Began P3-04 to keep mode data, obstacle collisions, and score multipliers in the pure game engine, independent of React UI.
 - Added typed mode/obstacle/multiplier configuration, obstacle-aware food placement, no-food full-board handling, obstacle collision, and multiplier scoring.
 - Verification: TypeScript passed; all 20 tests passed; web, Android, and iOS exports passed; `git diff --check` passed.
+- Commit: `c021db0` — `feat(game): add mode obstacles and scoring modifiers`; push succeeded and `origin/main` was verified at the same hash. P3-04 is PUSHED.
