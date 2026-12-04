@@ -1,7 +1,7 @@
 # SNAKEIFY — DEVELOPMENT STATUS
 
 Overall Phase: Phase 6 — Game modes
-Current Milestone: P6-01 — Classic mode scoring and gradual difficulty
+Current Milestone: P6-02 — Pulse mode events and modifiers
 Whole-Project Progress: 26.8% (15/56 verified tasks)
 Phase 1 Progress: 50.0% (6/12 verified tasks)
 Implementation Progress: 26.8% verified; 12 implemented tasks blocked on live runtime/asset availability
@@ -81,8 +81,8 @@ All new tasks begin NOT STARTED unless noted. Phase 1 rows above remain the sour
 
 | ID | Development Task | Status | Verification | Commit |
 | --- | --- | --- | --- | --- |
-| P6-01 | Classic mode scoring and gradual difficulty | IN PROGRESS | Auditing existing score and difficulty progression implementation against Phase 6 criteria | — |
-| P6-02 | Pulse events, speed modifiers, combos, and special collectibles | NOT STARTED | Pending | — |
+| P6-01 | Classic mode scoring and gradual difficulty | PUSHED | Classic food scoring, score display, difficulty presets, and score-based tick acceleration are implemented; TypeScript, 38 tests, and web/Android/iOS exports pass; implementation commits verified on remote `main` | `697911d`, `94189db` |
+| P6-02 | Pulse events, speed modifiers, combos, and special collectibles | IN PROGRESS | Designing deterministic Pulse event rules around the existing engine modifiers and music collectible events | — |
 | P6-03 | Overdrive speed, obstacles, multipliers, and survival rules | NOT STARTED | Pending | — |
 | P6-04 | Mode-specific UI, setup integration, and tests | NOT STARTED | Pending | — |
 
