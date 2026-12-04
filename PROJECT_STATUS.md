@@ -1,7 +1,7 @@
 # SNAKEIFY — DEVELOPMENT STATUS
 
 Overall Phase: Phase 5 — Theme Engine
-Current Milestone: P5-03 — Animated theme transitions
+Current Milestone: P5-04 — Theme rendering coverage
 Whole-Project Progress: 26.8% (15/56 verified tasks)
 Phase 1 Progress: 50.0% (6/12 verified tasks)
 Implementation Progress: 26.8% verified; 9 implemented tasks blocked on live runtime/asset availability
@@ -74,8 +74,8 @@ All new tasks begin NOT STARTED unless noted. Phase 1 rows above remain the sour
 | --- | --- | --- | --- | --- |
 | P5-01 | Six deterministic track-linked visual theme presets | PUSHED | Six complete semantic palettes map deterministically to catalogue theme IDs; TypeScript, 35 tests, and web/Android/iOS exports pass; remote main verified | `229a20e` |
 | P5-02 | Theme selection and gameplay visual token mapping | BLOCKED | Semantic palette drives board, snake skin, food, banner, header, controls, buttons, and ambient glow; TypeScript, 36 tests, and web/Android/iOS exports pass; live interaction remains unverified because the browser preview is blank and no device is available; implementation commit is pushed | `982fe5c` |
-| P5-03 | 700–1200 ms animated theme transitions | IN PROGRESS | Implementing a lightweight animated interpolation when selected track themes change | — |
-| P5-04 | Theme rendering across board, snake, collectible, and ambient effects | NOT STARTED | Pending | — |
+| P5-03 | 700–1200 ms animated theme transitions | BLOCKED | 900 ms Reanimated color interpolation covers backdrop, ambient glow, board, food, border, and score accent; TypeScript, 37 tests, and web/Android/iOS exports pass; live transition remains unobserved because the browser preview is blank and no device is available; implementation pushed | `50e7029` |
+| P5-04 | Theme rendering across board, snake, collectible, and ambient effects | IN PROGRESS | Reviewing theme contrast and extending consistent semantic color coverage across gameplay UI | — |
 
 ### Phase 6 — Game modes
 

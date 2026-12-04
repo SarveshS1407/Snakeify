@@ -36,3 +36,4 @@
 - Expanded deterministic engine tests for RNG bounds, tail-vacating turns, full-board completion, and repeatable seeded transitions.
 
 - Gameplay now maps music-linked themes to the board, snake, food, collectible presentation, controls, and ambient glow.
+- Gameplay theme changes now animate over 900 ms across the ambient backdrop, board, food, and score accent.
