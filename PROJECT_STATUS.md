@@ -1,7 +1,7 @@
 # SNAKEIFY — DEVELOPMENT STATUS
 
-Overall Phase: Phase 4 — Music System
-Current Milestone: P4-06 — Music tests and provider boundary audit
+Overall Phase: Phase 5 — Theme Engine
+Current Milestone: P5-01 — Six deterministic track-linked theme presets
 Whole-Project Progress: 25.0% (14/56 verified tasks)
 Phase 1 Progress: 50.0% (6/12 verified tasks)
 Implementation Progress: 25.0% verified; 9 implemented tasks blocked on live runtime/asset availability
@@ -66,13 +66,13 @@ All new tasks begin NOT STARTED unless noted. Phase 1 rows above remain the sour
 | P4-03 | Original or properly licensed audio and artwork assets | PUSHED | 20 original WAV loops and 20 PNG covers generated; file headers/durations, TypeScript, 27 tests, Expo config, and web/Android/iOS asset exports pass; remote main verified; device playback not tested | `87c941d` |
 | P4-04 | Playback controls, transitions, interruption handling, and duplicate-playback guard | BLOCKED | Single-player controls, queue transitions, persisted volume, background-music gating, app-state pause, and stale-load cancellation implemented; TypeScript, 29 tests, and all-platform exports pass; live playback/runtime not verified because preview is blank and no device is available; implementation pushed to main | `a4525ae` |
 | P4-05 | Collectible event integration and reusable music UI components | BLOCKED | Root-scoped player persists into gameplay; food growth creates typed track-linked events and a reusable artwork/count HUD; TypeScript, 31 tests, and all-platform exports pass; live UI/audio runtime still unavailable; implementation pushed to main | `770ba8d` |
-| P4-06 | Music tests, missing-asset handling, and authorized-provider boundary documentation | VERIFIED | 33 tests pass, including missing-asset errors, playback races, collectible mapping, and all 40 bundled assets; TypeScript, Expo SDK check, and all-platform exports pass; provider policy documented | — |
+| P4-06 | Music tests, missing-asset handling, and authorized-provider boundary documentation | PUSHED | 33 tests pass, including missing-asset errors, playback races, collectible mapping, and all 40 bundled assets; TypeScript, Expo SDK check, and all-platform exports pass; provider policy documented; remote main verified | `f01d322` |
 
 ### Phase 5 — Theme engine
 
 | ID | Development Task | Status | Verification | Commit |
 | --- | --- | --- | --- | --- |
-| P5-01 | Six deterministic track-linked visual theme presets | NOT STARTED | Pending | — |
+| P5-01 | Six deterministic track-linked visual theme presets | IN PROGRESS | Defining a pure track-to-semantic-theme mapping from the catalogue theme identifiers | — |
 | P5-02 | Theme selection and gameplay visual token mapping | NOT STARTED | Pending | — |
 | P5-03 | 700–1200 ms animated theme transitions | NOT STARTED | Pending | — |
 | P5-04 | Theme rendering across board, snake, collectible, and ambient effects | NOT STARTED | Pending | — |

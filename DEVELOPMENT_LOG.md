@@ -179,3 +179,8 @@
 - Began P4-06 to test missing-asset behavior without importing the native audio module and confirm provider policy boundaries are clearly documented.
 - Extracted the track-specific missing-asset error into a pure helper and tested both missing and available sources. Added `src/music/PROVIDER_POLICY.md` to document local/original audio requirements and the disabled Spotify gameplay boundary.
 - Verification: TypeScript passed; all 33 tests passed; Expo SDK compatibility check and web/Android/iOS exports passed, including local audio/artwork bundling. P4-06 is VERIFIED before commit; commit and push records follow remote verification.
+- Commit: `f01d322` — `test(music): cover missing assets and provider policy`; push succeeded and `origin/main` was verified at the same hash. P4-06 is PUSHED.
+
+## 2026-12-04 — Theme engine started
+
+- Began P5-01 to define deterministic semantic visual tokens for the six themes already assigned to catalogue tracks.
