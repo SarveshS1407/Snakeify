@@ -53,7 +53,7 @@ All new tasks begin NOT STARTED unless noted. Phase 1 rows above remain the sour
 | --- | --- | --- | --- | --- |
 | P3-01 | Deterministic fixed-tick simulation model | PUSHED | Pure accumulator caps catch-up at five ticks and is integrated with animation-frame timing; TypeScript, 13 tests, and all-platform export pass; remote verified | `3fa3ddc` |
 | P3-02 | Core movement, turn rules, food, growth, collision, and scoring | PUSHED | Existing six engine tests pass; remote commit verified | `697911d` |
-| P3-03 | Pause, resume, restart, difficulty progression, and single-loop lifecycle | BLOCKED | Pause/resume overlay, restart lifecycle, score-based speed progression, and animation-frame cleanup implemented; TypeScript, 16 tests, and all-platform export pass; live controls remain unverified due blank preview | — |
+| P3-03 | Pause, resume, restart, difficulty progression, and single-loop lifecycle | BLOCKED | Pause/resume overlay, restart lifecycle, score-based speed progression, and animation-frame cleanup implemented; TypeScript, 16 tests, and all-platform export pass; live controls remain unverified due blank preview; commit is pushed | `94189db` |
 | P3-04 | Engine state integration for obstacles and mode modifiers | NOT STARTED | Pending | — |
 | P3-05 | Expanded deterministic engine test coverage | NOT STARTED | Pending | — |
 

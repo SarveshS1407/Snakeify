@@ -122,4 +122,5 @@
 
 - Added pause/resume controls and overlay, score-based speed progression with a minimum tick duration, restart loop reset, and a single animation-frame callback cleaned up on pause/game over/unmount.
 - Verification: TypeScript passed; all 16 tests passed, including fixed tick and difficulty progression; web, Android, and iOS exports passed. Live pause/resume controls remain unverified because the browser preview renders blank.
+- Commit: `94189db` — `feat(game): add pause and difficulty progression`; push succeeded and `origin/main` was verified at the same hash. P3-03 remains BLOCKED and is not counted as verified.
 - Current task: P3-03 — BLOCKED pending runtime controls verification.
