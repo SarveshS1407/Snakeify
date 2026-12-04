@@ -6,12 +6,18 @@
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "splash": {
-      "backgroundColor": "#10110f"
+      "backgroundColor": "#090B09"
     },
     "assetBundlePatterns": [
       "**/*"
     ],
     "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#090B09"
+        }
+      ],
       "expo-sqlite"
     ]
   }

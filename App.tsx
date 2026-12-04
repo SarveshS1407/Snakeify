@@ -1,5 +1,6 @@
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useRef, useState } from 'react';
+import * as SplashScreen from 'expo-splash-screen';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View, type NativeTouchEvent } from 'react-native';
 import { BOARD_SIZE, createGame, step, turn, type Direction, type GameState, type Point } from './src/game/engine';
 import { readGameStats, saveGameResult, type GameStats } from './src/storage/stats';
@@ -8,22 +9,38 @@ import { PrimaryButton } from './src/components/PrimaryButton';
 import { ScreenHeader } from './src/components/ScreenHeader';
 import { SnakeifyLogo } from './src/components/SnakeifyLogo';
 import { StatCard } from './src/components/StatCard';
+import { AnimatedSplashScreen } from './src/components/AnimatedSplashScreen';
 import { colors as tokens, layout, radii, spacing, typography } from './src/theme/tokens';
 
 const colors = { background: tokens.background, surface: tokens.surface, green: tokens.primary, text: tokens.textPrimary, muted: tokens.textSecondary };
+
+SplashScreen.preventAutoHideAsync().catch(() => undefined);
+SplashScreen.setOptions({ duration: 260, fade: true });
 
 export default function App() {
   const [screen, setScreen] = useState<'home' | 'game'>('home');
   const [game, setGame] = useState<GameState>(() => createGame());
   const [running, setRunning] = useState(false);
   const [stats, setStats] = useState<GameStats>({ bestScore: 0, gamesPlayed: 0 });
+  const [appReady, setAppReady] = useState(false);
+  const [showSplash, setShowSplash] = useState(true);
   const sessionRecorded = useRef(false);
   const direction = useRef<Direction>('right');
   const touchStart = useRef<Point | null>(null);
 
   useEffect(() => {
-    void readGameStats().then(setStats).catch((error: unknown) => console.warn('Could not load Snakeify stats.', error));
+    void readGameStats()
+      .then(setStats)
+      .catch((error: unknown) => console.warn('Could not load Snakeify stats.', error))
+      .finally(() => setAppReady(true));
   }, []);
+
+  useEffect(() => {
+    if (appReady) void SplashScreen.hideAsync().catch((error: unknown) => console.warn('Could not hide native splash screen.', error));
+  }, [appReady]);
+
+  const finishSplash = useCallback(() => setShowSplash(false), []);
+  const splash = showSplash ? <AnimatedSplashScreen ready={appReady} onFinished={finishSplash} /> : null;
 
   useEffect(() => {
     if (!game.alive) setRunning(false);
@@ -75,6 +92,7 @@ export default function App() {
 
   if (screen === 'game') {
     return (
+      <View style={styles.appRoot}>
       <AmbientBackground style={styles.gameScreen}>
         <StatusBar style="light" />
         <ScreenHeader
@@ -126,10 +144,13 @@ export default function App() {
         </View>
         <Text style={styles.controlHint}>EAT THE GLOWING FRUIT · AVOID THE WALLS</Text>
       </AmbientBackground>
+      {splash}
+      </View>
     );
   }
 
   return (
+    <View style={styles.appRoot}>
     <AmbientBackground style={styles.screen}>
       <StatusBar style="light" />
       <View style={styles.header}>
@@ -162,6 +183,8 @@ export default function App() {
 
       <View style={styles.footer}><Text style={styles.footerText}>TAKE IT ONE BITE AT A TIME</Text><Text style={styles.footerMark}>✳</Text></View>
     </AmbientBackground>
+    {splash}
+    </View>
   );
 }
 
@@ -170,6 +193,7 @@ function DirectionButton({ label, direction, onPress }: { label: string; directi
 }
 
 const styles = StyleSheet.create({
+  appRoot: { flex: 1 },
   screen: { flex: 1, paddingHorizontal: layout.screenPadding, paddingTop: spacing.xxxl + spacing.md, paddingBottom: spacing.lg },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   avatar: { width: 36, height: 36, borderRadius: radii.pill, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: tokens.border },

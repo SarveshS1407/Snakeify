@@ -19,3 +19,7 @@ React state coordinates the active session and screen. `src/storage/stats.ts` in
 ## Design system
 
 `src/theme/tokens.ts` defines the shared color, type, spacing, radius, elevation, animation, and layout tokens. Shared primitives such as buttons, logo, stats, mode card, ambient background, and settings toggle live under `src/components/`.
+
+## Startup and splash
+
+The native splash uses the shared dark background. `App.tsx` keeps it visible until local game statistics load (or load fails), then the Reanimated overlay reveals the Snakeify mark and fades into the first screen. The transition does not wait on a separate fake loading timer.

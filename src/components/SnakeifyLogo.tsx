@@ -1,15 +1,16 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { colors, spacing, typography } from '../theme/tokens';
 
-export function SnakeifyLogo({ compact = false }: { compact?: boolean }) {
+export function SnakeifyLogo({ compact = false, size = 28 }: { compact?: boolean; size?: number }) {
+  const scale = size / 28;
   return (
     <View style={styles.row} accessibilityLabel="Snakeify">
-      <View style={styles.mark}>
-        <View style={styles.markStem} />
-        <View style={styles.markHead} />
-        <View style={styles.markDot} />
+      <View style={[styles.mark, { width: size, height: size }]}>
+        <View style={[styles.markStem, { left: 3 * scale, top: 7 * scale, width: 21 * scale, height: 13 * scale, borderWidth: 3 * scale, borderRadius: 9 * scale }]} />
+        <View style={[styles.markHead, { right: 0, top: 2 * scale, width: 10 * scale, height: 10 * scale, borderRadius: 5 * scale }]} />
+        <View style={[styles.markDot, { left: 3 * scale, bottom: 3 * scale, width: 6 * scale, height: 6 * scale, borderRadius: 3 * scale }]} />
       </View>
-      {!compact && <Text style={styles.wordmark}>snakeify</Text>}
+      {!compact && <Text style={[styles.wordmark, { fontSize: size * 0.72 }]}>snakeify</Text>}
     </View>
   );
 }

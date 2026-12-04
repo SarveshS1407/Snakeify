@@ -34,7 +34,9 @@
 - P1-03 design system: centralized design tokens and added reusable UI components.
 - Verification: TypeScript passed; 6 tests passed; Expo public config passed; web export passed; `git diff --check` passed.
 - Commit: `e98e853` — `feat(ui): establish Snakeify design system`; push verified on `main`.
-- Current task: P1-04 — animated splash screen (IN PROGRESS).
+- P1-04 animated splash: configured the dark native splash and added a Reanimated brand reveal with ambient particles. The overlay waits for SQLite startup data and fades into the app.
+- Verification: TypeScript, 6 tests, Expo dependency check, config, web export, and browser transition passed. Android/iOS runtime not tested. Commit and push: pending.
+- Current task: P1-05 — premium home screen.
 
 
 ## 2026-12-04 — Expo SDK compatibility correction
