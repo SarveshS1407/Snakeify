@@ -111,3 +111,8 @@
 - Verification: TypeScript passed, including generated typed `/music` route types; all 9 engine/catalogue tests passed; Expo SDK compatibility check passed; web, Android, and iOS exports passed. The live screen remains unverified because the browser renders a blank app surface.
 - Commit: `f143fc3` — `feat(music): add searchable local demo catalogue`; push succeeded and `origin/main` was verified at the same hash. P2-02 remains BLOCKED and is not counted as verified.
 - Current task: P2-02 — BLOCKED pending a working runtime preview and licensed audio assets for preview playback.
+
+## 2026-12-04 — Fixed-tick game simulation started
+
+- Began P3-01: move Classic game updates from interval-driven React effects to a deterministic fixed-step scheduler with bounded catch-up after delayed frames.
+- Implemented `advanceFixedTicks` and integrated it with `requestAnimationFrame`. Verification passed: TypeScript, 13 tests (including four scheduler tests), all-platform Expo export, and diff check.

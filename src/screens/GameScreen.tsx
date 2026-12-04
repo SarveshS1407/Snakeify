@@ -4,6 +4,7 @@ import { AmbientBackground } from '../components/AmbientBackground';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { BOARD_SIZE, createGame, step, turn, type Direction, type GameState, type Point } from '../game/engine';
+import { advanceFixedTicks } from '../game/fixedTick';
 import { useGameStore } from '../stores/gameStore';
 import { useSettingsStore } from '../stores/settingsStore';
 import { readGameStats, saveGameResult } from '../storage/stats';
@@ -29,8 +30,29 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
 
   useEffect(() => {
     if (!running || !game.alive) return undefined;
-    const timer = setInterval(() => setGame((current) => step(current, direction.current)), speeds[difficulty]);
-    return () => clearInterval(timer);
+    let frameId = 0;
+    let previousTimestamp: number | null = null;
+    let remainderMs = 0;
+    const animate = (timestamp: number) => {
+      if (previousTimestamp !== null) {
+        const elapsed = timestamp - previousTimestamp;
+        const advance = advanceFixedTicks(elapsed, remainderMs, speeds[difficulty]);
+        remainderMs = advance.remainderMs;
+        if (advance.tickCount > 0) {
+          setGame((current) => {
+            let next = current;
+            for (let tick = 0; tick < advance.tickCount && next.alive; tick += 1) {
+              next = step(next, direction.current);
+            }
+            return next;
+          });
+        }
+      }
+      previousTimestamp = timestamp;
+      frameId = requestAnimationFrame(animate);
+    };
+    frameId = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frameId);
   }, [difficulty, game.alive, running]);
 
   useEffect(() => {
