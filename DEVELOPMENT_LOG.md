@@ -88,4 +88,5 @@
 
 - Marked P1-09 IN PROGRESS before inspecting profile implementation. Added editable local player name, live game summaries, available skin presets, settings shortcut, and a Home avatar initial tied to profile state.
 - Verification: TypeScript passed; 6 engine tests passed; all-platform Expo export passed. The screen runtime remains blocked by the blank local browser preview recorded under P1-07/P1-08.
+- Commit: `31a3f76` — `feat(profile): add local player profile`; push succeeded and `origin/main` was verified at the same hash. P1-09 remains BLOCKED and is not counted as verified.
 - Current task: P1-09 — BLOCKED pending a working runtime preview or device test.
