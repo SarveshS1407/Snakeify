@@ -165,3 +165,8 @@
 - Began P4-04 to add one persistent player control surface to the catalogue, transitions between tracks, and pause behavior during app interruptions/backgrounding.
 - Added a catalogue player with play/pause, previous/next, ±10-second seek, progress, and persisted volume controls. Selecting a track starts local playback through a single provider instance; disabling Background Music prevents playback, and app backgrounding pauses and invalidates a pending track load.
 - Verification: TypeScript passed; all 29 tests passed, including stale-selection, pause-during-load, and player-cleanup controller checks; web, Android, and iOS bundle exports passed. No device audio test was available and the prior browser preview is blank, so live controls/audio remain BLOCKED pending runtime verification.
+- Implementation commit: `a4525ae` — `feat(music): add local playback controls and lifecycle`; push succeeded and `origin/main` was verified at the same hash. P4-04 remains BLOCKED on live playback verification.
+
+## 2026-12-04 — Collectible music integration started
+
+- Began P4-05 by reviewing the game state and screen boundaries for a collectible event that can link the current soundtrack to gameplay without putting audio playback code in the engine.
