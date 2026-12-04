@@ -3,4 +3,5 @@
 ## Unreleased
 
 - Initialized the Expo and TypeScript mobile app.
-- Added the first Snakeify dashboard screen and project setup documentation.
+- Added the Snakeify dashboard and project setup documentation.
+- Added playable Classic mode with grid movement, food, scoring, touch controls, and collision handling.

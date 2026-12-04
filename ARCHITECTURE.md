@@ -2,11 +2,11 @@
 
 ## Application
 
-Snakeify is an Expo React Native app written in TypeScript. `App.tsx` is the current application entry screen. The initial dashboard establishes the visual foundation; gameplay modules will be separated as the game grows.
+Snakeify is an Expo React Native app written in TypeScript. `App.tsx` coordinates the home and game screens, game loop, touch gestures, and direction buttons. Semantic colors are currently defined alongside the app screen.
 
-## Planned game engine
+## Game engine
 
-The game engine will own the grid, snake segments, direction, food placement, collision rules, and score. UI components will render engine state and translate touch gestures into direction changes.
+`src/game/engine.ts` is a pure game-state module. It owns the grid size, snake segments, direction rules, food placement, score updates, and wall/self collision checks. The screen advances the engine on a timer and renders its state. The pure module is covered by Node's built-in test runner.
 
 ## Planned music and theme systems
 
@@ -14,4 +14,4 @@ Music playback will sit behind a provider abstraction so local playback and futu
 
 ## Planned state and persistence
 
-React state will coordinate the active session and screen. Durable scores and preferences will move to SQLite once the game loop and data model are established.
+React state currently coordinates the active session and screen. Durable scores and preferences will move to SQLite once the game data model is established.

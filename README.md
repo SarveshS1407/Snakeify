@@ -24,8 +24,11 @@ Use the Expo Go app to scan the QR code, or run `npm run ios` / `npm run android
 - `npm run android` — launch the Android emulator
 - `npm run web` — launch the web preview
 - `npm run typecheck` — check TypeScript types
+- `npm test` — run the snake engine unit tests
 
-## Current features
+## Features
 
-- Dark, high-contrast Snakeify dashboard foundation
-- Classic mode entry point and starter stats display
+- Dark Snakeify dashboard with a Classic mode entry point
+- Playable grid-based snake game with food, score, and wall/self collision rules
+- Swipe gestures and on-screen direction buttons
+- Restart flow after a game ends
