@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { AmbientBackground } from '../components/AmbientBackground';
 import { ModeCard } from '../components/ModeCard';
@@ -7,6 +8,8 @@ import { SettingsToggle } from '../components/SettingsToggle';
 import { colors, radii, spacing, typography } from '../theme/tokens';
 import { useGameStore, type Difficulty, type GameMode, type SnakeSkin } from '../stores/gameStore';
 import { useSettingsStore } from '../stores/settingsStore';
+import { readProgressionSnapshot } from '../storage/progression';
+import type { ProgressionSnapshot } from '../storage/progression';
 
 const modes: { id: GameMode; title: string; description: string; accent: string }[] = [
   { id: 'classic', title: 'Classic', description: 'Classic Snake rules for focused runs.', accent: colors.primary },
@@ -20,11 +23,16 @@ const difficulties: { id: Difficulty; label: string; note: string }[] = [
   { id: 'hard', label: 'Hard', note: 'Quick reflexes' },
 ];
 
-const skins: { id: SnakeSkin; label: string; color: string; secondary: string }[] = [
+const skins: { id: SnakeSkin; label: string; color: string; secondary: string; unlockId?: string }[] = [
   { id: 'classic-green', label: 'Classic Green', color: colors.primary, secondary: colors.primarySoft },
   { id: 'emerald-glow', label: 'Emerald Glow', color: '#24B989', secondary: '#9AF4D5' },
   { id: 'shadow', label: 'Shadow', color: '#828B85', secondary: '#D0D7D2' },
+  { id: 'aurora-skin', label: 'Aurora', color: '#35C597', secondary: '#D3FFF1', unlockId: 'aurora-skin' },
+  { id: 'coral-skin', label: 'Coral', color: '#F47D5A', secondary: '#FFE5D8', unlockId: 'coral-skin' },
+  { id: 'prism-skin', label: 'Prism', color: '#A886F7', secondary: '#F4D8FF', unlockId: 'prism-skin' },
 ];
+
+const EMPTY_PROGRESSION: ProgressionSnapshot = { achievementIds: [], unlockedItems: [] };
 
 export function GameSetupScreen({ onBack, onStart, onBrowseMusic }: { onBack: () => void; onStart: () => void; onBrowseMusic: () => void }) {
   const mode = useGameStore((state) => state.mode);
@@ -34,6 +42,7 @@ export function GameSetupScreen({ onBack, onStart, onBrowseMusic }: { onBack: ()
   const setMode = useGameStore((state) => state.setMode);
   const setDifficulty = useGameStore((state) => state.setDifficulty);
   const setSkin = useGameStore((state) => state.setSkin);
+  const [progression, setProgression] = useState(EMPTY_PROGRESSION);
   const soundEffects = useSettingsStore((state) => state.soundEffects);
   const backgroundMusic = useSettingsStore((state) => state.backgroundMusic);
   const vibration = useSettingsStore((state) => state.vibration);
@@ -41,6 +50,12 @@ export function GameSetupScreen({ onBack, onStart, onBrowseMusic }: { onBack: ()
   const setBackgroundMusic = useSettingsStore((state) => state.setBackgroundMusic);
   const setVibration = useSettingsStore((state) => state.setVibration);
   const selectedModeTitle = modes.find((item) => item.id === mode)?.title ?? 'Classic';
+
+  useEffect(() => {
+    void readProgressionSnapshot()
+      .then(setProgression)
+      .catch((error: unknown) => console.warn('Could not restore unlocked Snakeify cosmetics.', error));
+  }, []);
 
   return (
     <AmbientBackground>
@@ -65,13 +80,13 @@ export function GameSetupScreen({ onBack, onStart, onBrowseMusic }: { onBack: ()
         <SectionTitle title="Snake skin" />
         <View style={styles.skinRow}>
           {skins.map((item) => (
-            <Pressable key={item.id} accessibilityRole="radio" accessibilityState={{ checked: skin === item.id }} onPress={() => setSkin(item.id)} style={[styles.skinCard, skin === item.id && styles.selectedSkin]}>
+            <Pressable key={item.id} accessibilityRole="radio" accessibilityState={{ checked: skin === item.id, disabled: Boolean(item.unlockId && !progression.unlockedItems.some((unlock) => unlock.id === item.unlockId)) }} disabled={Boolean(item.unlockId && !progression.unlockedItems.some((unlock) => unlock.id === item.unlockId))} onPress={() => setSkin(item.id)} style={[styles.skinCard, skin === item.id && styles.selectedSkin, item.unlockId && !progression.unlockedItems.some((unlock) => unlock.id === item.unlockId) && styles.lockedSkin]}>
               <View style={styles.preview}>
                 <View style={[styles.previewSegment, { backgroundColor: item.secondary }]} />
                 <View style={[styles.previewSegment, { backgroundColor: item.color }]} />
                 <View style={[styles.previewSegment, { backgroundColor: item.color }]} />
               </View>
-              <Text style={styles.skinLabel}>{item.label}</Text>
+              <Text style={styles.skinLabel}>{item.unlockId && !progression.unlockedItems.some((unlock) => unlock.id === item.unlockId) ? 'LOCKED' : item.label}</Text>
             </Pressable>
           ))}
         </View>
@@ -119,8 +134,9 @@ const styles = StyleSheet.create({
   choiceLabel: { color: colors.textSecondary, fontSize: typography.caption, fontWeight: typography.weightBold },
   selectedChoiceLabel: { color: colors.primarySoft },
   choiceNote: { color: colors.textSecondary, fontSize: 8, marginTop: spacing.xxs, textAlign: 'center' },
-  skinRow: { flexDirection: 'row', gap: spacing.xs },
-  skinCard: { flex: 1, minHeight: 76, borderRadius: radii.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', gap: spacing.xs, padding: spacing.xs },
+  skinRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
+  skinCard: { flexGrow: 1, flexBasis: '31%', minHeight: 76, borderRadius: radii.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', gap: spacing.xs, padding: spacing.xs },
+  lockedSkin: { opacity: 0.48 },
   selectedSkin: { borderColor: colors.primary },
   preview: { flexDirection: 'row', gap: 3 },
   previewSegment: { width: 12, height: 12, borderRadius: 4 },

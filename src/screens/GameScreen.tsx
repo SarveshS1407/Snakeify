@@ -26,6 +26,7 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
   const difficulty = useGameStore((state) => state.difficulty);
   const mode = useGameStore((state) => state.mode);
   const skin = useGameStore((state) => state.skin);
+  const selectedTheme = useGameStore((state) => state.selectedTheme);
   const selectedTrackId = useGameStore((state) => state.selectedTrackId);
   const musicPlayback = useMusicPlayback();
   const soundEnabled = useSettingsStore((state) => state.soundEffects);
@@ -45,7 +46,7 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
     ?? musicPlayback.snapshot.track
     ?? musicCatalogue.find((track) => track.id === selectedTrackId)
     ?? null;
-  const theme = soundtrack ? getTrackTheme(soundtrack) : getMusicTheme('emerald');
+  const theme = selectedTheme ? getMusicTheme(selectedTheme) : (soundtrack ? getTrackTheme(soundtrack) : getMusicTheme('emerald'));
   const snakePalette = getSnakeColors(theme, skin);
   const boardBackgroundStyle = useAnimatedThemeColor(theme.board, 'backgroundColor');
   const boardBorderStyle = useAnimatedThemeColor(theme.border, 'borderColor');

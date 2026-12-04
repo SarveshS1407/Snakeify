@@ -16,6 +16,13 @@
 - Commit: `697911d` — `feat(game): implement playable Classic mode`.
 - Remaining: add music provider and visual theme variants.
 
+## 2026-12-04 — Phase 7 progression profile (P7-05)
+
+- Added profile presentation for all-mode stats, achievement rewards, and unlocked skins and themes. Cosmetic selections persist in the game configuration store and feed the setup/game screens; locked skins cannot be selected.
+- Home statistics refresh on focus, and short playtimes use concise minute formatting.
+- Verification: `npm run typecheck`, `npm test` (58 passing), `npx expo export --platform all`, and `git diff --check` passed. Live profile/setup interactions remain unverified because the preview renders blank and no device is available.
+- Status: implementation checks passed; runtime interaction verification is blocked. Commit/push pending.
+
 ## 2026-12-04 — Persistent game statistics
 
 - Added SQLite storage for completed Classic games and dashboard aggregates for best score and games played.

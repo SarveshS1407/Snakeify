@@ -45,3 +45,7 @@
 - Completed runs now persist mode, score, duration, food collected, and soundtrack-linked collectibles.
 - Added five achievement milestones with cosmetic skin/theme rewards saved in SQLite.
 - Statistics now include all-mode bests, total playtime, food/music collectibles, and detailed recent runs.
+# Unreleased
+
+- Profile now shows all-mode progress, earned achievements, and unlocked cosmetic rewards. Players can select unlocked skins and themes, and game setup prevents selection of locked skins.
+- Home refreshes its statistics preview whenever it regains focus.

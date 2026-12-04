@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { router } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { router, useFocusEffect } from 'expo-router';
 import { useGameStore } from '../../src/stores/gameStore';
 import { HomeScreen } from '../../src/screens/HomeScreen';
 import { EMPTY_GAME_STATS, readGameStats, type GameStats } from '../../src/storage/stats';
@@ -11,11 +11,13 @@ export default function HomeRoute() {
   const setSelectedMode = useGameStore((state) => state.setMode);
   const displayName = useProfileStore((state) => state.displayName);
 
-  useEffect(() => {
+  useFocusEffect(useCallback(() => {
+    let active = true;
     void readGameStats()
-      .then(setStats)
+      .then((result) => { if (active) setStats(result); })
       .catch((error: unknown) => console.warn('Could not load Snakeify stats.', error));
-  }, []);
+    return () => { active = false; };
+  }, []));
 
   return (
     <HomeScreen

@@ -1,7 +1,7 @@
 # SNAKEIFY — DEVELOPMENT STATUS
 
 Overall Phase: Phase 7 — Progression and persistence
-Current Milestone: P7-04 — Statistics and recent-game queries
+Current Milestone: P7-05 — Profile progress and unlock presentation
 Whole-Project Progress: 39.3% (22/56 verified tasks)
 Phase 1 Progress: 50.0% (6/12 verified tasks)
 Phase 6 Progress: 75.0% (3/4 verified tasks)
@@ -95,8 +95,8 @@ All new tasks begin NOT STARTED unless noted. Phase 1 rows above remain the sour
 | P7-01 | Versioned SQLite schema and migrations for game sessions | PUSHED | Transactional `user_version` migrations create the existing schema and add session duration/collection columns; migration runner tests and a real in-memory SQLite upgrade preserve existing score data; TypeScript, 50 tests, and web/Android/iOS exports pass; remote verified | `e9fabe6` |
 | P7-02 | Persist scores, mode, duration, tracks collected, and session history | PUSHED | Completed runs record mode, score, elapsed milliseconds, food collected, and track-linked foods; recent-session queries return those fields; TypeScript, 52 tests, all-platform exports, and a real SQLite insert/read integrity check pass; remote verified | `90dbfd2` |
 | P7-03 | Achievement rules and unlockable skins/themes | PUSHED | Five deterministic thresholds award three skins and two themes; version 3 stores achievements and cosmetics, and completed-run saves resync unlocks idempotently; TypeScript, 58 tests, all-platform exports, and real SQLite reward persistence pass; remote verified | `633d46e` |
-| P7-04 | Real statistics and recent-game queries | VERIFIED | Summary aggregates all modes for best score/mode, game count, food, tracks, and playtime; recent rows include duration and collection counts; statistics UI now displays real values; TypeScript, 58 tests, all-platform exports, and a real SQLite aggregate/order check pass | — |
-| P7-05 | Profile progress and unlock presentation | NOT STARTED | Pending | — |
+| P7-04 | Real statistics and recent-game queries | PUSHED | Summary aggregates all modes for best score/mode, game count, food, tracks, and playtime; recent rows include duration and collection counts; TypeScript, 58 tests, all-platform exports, and a real SQLite aggregate/order check pass; remote main verified | `9e07e4f` |
+| P7-05 | Profile progress and unlock presentation | BLOCKED | Profile displays saved progress, achievements, earned skins/themes, and selection controls; setup and gameplay honor saved cosmetic selections; TypeScript, 58 tests, all-platform exports, and diff check pass; live interaction remains unverified due blank preview and no device | Pending commit |
 
 ### Phase 8 — Polish
 
