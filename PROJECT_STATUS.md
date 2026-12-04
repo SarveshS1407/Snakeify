@@ -55,7 +55,7 @@ All new tasks begin NOT STARTED unless noted. Phase 1 rows above remain the sour
 | P3-02 | Core movement, turn rules, food, growth, collision, and scoring | PUSHED | Existing six engine tests pass; remote commit verified | `697911d` |
 | P3-03 | Pause, resume, restart, difficulty progression, and single-loop lifecycle | BLOCKED | Pause/resume overlay, restart lifecycle, score-based speed progression, and animation-frame cleanup implemented; TypeScript, 16 tests, and all-platform export pass; live controls remain unverified due blank preview; commit is pushed | `94189db` |
 | P3-04 | Engine state integration for obstacles and mode modifiers | PUSHED | Pure state carries mode, obstacles, and configurable multiplier; obstacle collisions and food exclusion tested; TypeScript, 20 tests, and all-platform export pass; remote verified | `c021db0` |
-| P3-05 | Expanded deterministic engine test coverage | VERIFIED | Added random-bound, tail-cell, full-board, and seeded repeatability coverage; TypeScript, 24 tests, and all-platform export pass | — |
+| P3-05 | Expanded deterministic engine test coverage | PUSHED | Added random-bound, tail-cell, full-board, and seeded repeatability coverage; TypeScript, 24 tests, and all-platform export pass; remote verified | `186a77f` |
 
 ### Phase 4 — Music system
 
