@@ -10,8 +10,8 @@ import { useSettingsStore } from '../stores/settingsStore';
 
 const modes: { id: GameMode; title: string; description: string; accent: string }[] = [
   { id: 'classic', title: 'Classic', description: 'Classic Snake rules for focused runs.', accent: colors.primary },
-  { id: 'pulse', title: 'Pulse', description: 'Music events and combo rules are being built.', accent: '#8B9CFF' },
-  { id: 'overdrive', title: 'Overdrive', description: 'Obstacle and survival rules are being built.', accent: '#FF9A68' },
+  { id: 'pulse', title: 'Pulse', description: 'Beat events, combo scoring, and golden collectibles.', accent: '#8B9CFF' },
+  { id: 'overdrive', title: 'Overdrive', description: 'Fast pace, obstacle field, and 1.5× scoring.', accent: '#FF9A68' },
 ];
 
 const difficulties: { id: Difficulty; label: string; note: string }[] = [
@@ -40,7 +40,7 @@ export function GameSetupScreen({ onBack, onStart, onBrowseMusic }: { onBack: ()
   const setSoundEffects = useSettingsStore((state) => state.setSoundEffects);
   const setBackgroundMusic = useSettingsStore((state) => state.setBackgroundMusic);
   const setVibration = useSettingsStore((state) => state.setVibration);
-  const modeIsPlayable = mode === 'classic';
+  const selectedModeTitle = modes.find((item) => item.id === mode)?.title ?? 'Classic';
 
   return (
     <AmbientBackground>
@@ -87,8 +87,7 @@ export function GameSetupScreen({ onBack, onStart, onBrowseMusic }: { onBack: ()
         </Pressable>
 
         {!hydrated ? <Text style={styles.notice}>Restoring your last setup…</Text> : null}
-        {!modeIsPlayable ? <Text style={styles.notice}>Classic is playable now. Pulse and Overdrive become available when their gameplay rules are complete.</Text> : null}
-        <PrimaryButton title="START CLASSIC RUN  →" onPress={onStart} disabled={!hydrated || !modeIsPlayable} style={styles.startButton} />
+        <PrimaryButton title={`START ${selectedModeTitle.toUpperCase()} RUN  →`} onPress={onStart} disabled={!hydrated} style={styles.startButton} />
       </ScrollView>
     </AmbientBackground>
   );

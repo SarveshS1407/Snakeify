@@ -7,6 +7,7 @@ import { ScreenHeader } from '../components/ScreenHeader';
 import { MusicCollectibleBanner } from '../components/MusicCollectibleBanner';
 import { ThemeSnakeSegment } from '../components/ThemeSnakeSegment';
 import { PulseStatusBanner } from '../components/PulseStatusBanner';
+import { OverdriveStatusBanner } from '../components/OverdriveStatusBanner';
 import { BOARD_SIZE, createGame, step, turn, type Direction, type GameState, type Point } from '../game/engine';
 import { advanceFixedTicks } from '../game/fixedTick';
 import { getPulseEvent } from '../game/pulse';
@@ -138,6 +139,7 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
         <Text style={[styles.gameSubtitle, { color: theme.textSecondary }]}>{game.alive ? 'Swipe the board or use the controls.' : 'Your next high score is waiting.'}</Text>
       </View>
       {mode === 'pulse' && game.pulse ? <PulseStatusBanner event={pulseEvent} combo={game.pulse.combo} theme={theme} /> : null}
+      {mode === 'overdrive' ? <OverdriveStatusBanner theme={theme} /> : null}
       {soundtrack ? <MusicCollectibleBanner
         track={soundtrack}
         theme={theme}
@@ -147,6 +149,7 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
       /> : null}
       <View style={styles.boardWrap}>
         <Animated.View style={[styles.board, { backgroundColor: theme.board, borderColor: theme.border }, boardBackgroundStyle, boardBorderStyle]} onTouchStart={onSwipeStart} onTouchEnd={onSwipeEnd} accessibilityLabel="Snake game board. Swipe to change direction." accessibilityRole="image">
+          {game.obstacles.map((obstacle, index) => <View key={`obstacle-${index}`} accessibilityLabel="Obstacle" style={[styles.cell, styles.obstacle, { left: `${(obstacle.x / BOARD_SIZE) * 100}%`, top: `${(obstacle.y / BOARD_SIZE) * 100}%`, backgroundColor: theme.surfaceElevated, borderColor: theme.primary }]} />)}
           {game.snake.map((segment, index) => <ThemeSnakeSegment key={`snake-${index}`} color={index === 0 ? snakePalette.head : snakePalette.body} style={[styles.cell, { left: `${(segment.x / BOARD_SIZE) * 100}%`, top: `${(segment.y / BOARD_SIZE) * 100}%` }]} />)}
           {game.food ? <Animated.View accessibilityLabel={game.foodType === 'golden' ? 'Golden beat collectible' : 'Food collectible'} style={[styles.cell, styles.food, { left: `${(game.food.x / BOARD_SIZE) * 100}%`, top: `${(game.food.y / BOARD_SIZE) * 100}%`, backgroundColor: foodColor, borderColor: theme.primarySoft }, foodBackgroundStyle]} /> : null}
           {!game.alive ? (
@@ -194,6 +197,7 @@ const styles = StyleSheet.create({
   boardWrap: { width: '100%', aspectRatio: 1, maxHeight: '58%', alignSelf: 'center', justifyContent: 'center' },
   board: { width: '100%', aspectRatio: 1, backgroundColor: colors.surfaceElevated, borderRadius: radii.lg, borderWidth: 1, borderColor: colors.border, overflow: 'hidden', position: 'relative' },
   cell: { position: 'absolute', width: `${100 / BOARD_SIZE}%`, height: `${100 / BOARD_SIZE}%`, borderRadius: 4 },
+  obstacle: { borderWidth: 1, borderRadius: 3 },
   food: { backgroundColor: colors.food, borderRadius: radii.pill, borderWidth: 3, borderColor: '#FFD3BB' },
   gameOverOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(9,11,9,0.86)', alignItems: 'center', justifyContent: 'center', padding: spacing.lg, gap: spacing.sm },
   pauseOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(9,11,9,0.86)', alignItems: 'center', justifyContent: 'center', padding: spacing.lg, gap: spacing.sm },
