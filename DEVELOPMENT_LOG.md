@@ -23,3 +23,12 @@
 - Verification: `npm run typecheck`, `npm test` (6 passing engine tests), `npx expo config --type public`, `npx expo export --platform web`, and `git diff --check` passed.
 - Commit: `0f31d52` — `feat(stats): persist scores with SQLite`.
 - Remaining: add music provider and visual theme variants.
+
+## 2026-12-04 — Phase 1 tracker and repository resumption
+
+- Resumed the existing `main` checkout at `8c5d034`; confirmed the worktree is clean, GitHub authentication is active, and `origin/main` matches the checkout.
+- Inspected existing project files, Expo configuration, dependencies, and screens.
+- Added `PROJECT_STATUS.md` with the requested 12-task Phase 1 checklist and accurate verified progress.
+- Recorded the previously implemented game engine as existing work to preserve; Phase 1 navigation will lead to a setup screen and a clearly labeled temporary placeholder.
+- Verification: repository inspection and remote branch check passed. Tracker commit: pending.
+- Current task: P1-03 — centralize design tokens and reusable UI components.
