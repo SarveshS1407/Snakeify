@@ -41,4 +41,5 @@
 
 - `npx expo install --check` detected that the pinned React Native 0.81.4 is below the SDK 54 expected patch, 0.81.5.
 - Reopened P1-02 before changing dependencies; exact finding and correction are tracked in `PROJECT_STATUS.md`.
-- Fix and verification: in progress.
+- Fix: updated React Native to the SDK-compatible 0.81.5.
+- Verification: `npx expo install --check`, `npm run typecheck`, `npm test` (6 passing), Expo config, web export, and `git diff --check` passed. Commit and push: pending.
