@@ -7,6 +7,7 @@ Snakeify is a mobile-first take on the classic snake game, built with Expo and R
 - Expo SDK 54
 - React Native 0.81
 - TypeScript
+- Expo Router for file-based navigation
 
 ## Getting started
 
@@ -28,12 +29,13 @@ Use the Expo Go app to scan the QR code, or run `npm run ios` / `npm run android
 
 ## Features
 
-- Dark Snakeify dashboard with a Classic mode entry point
-- Playable grid-based snake game with food, score, and wall/self collision rules
-- Swipe gestures and on-screen direction buttons
-- Restart flow after a game ends
-- Local SQLite persistence for best score and games played
+- Dark Snakeify home dashboard with selectable mode previews and truthful empty states
+- Home, Statistics, and Profile tab navigation
+- Setup and Settings route placeholders for upcoming Phase 1 milestones
+- Local SQLite persistence foundation for game results and dashboard statistics
+- Existing grid-based Snake engine preserved in `src/game/engine.ts`; gameplay is not connected to the current Phase 1 navigation flow
+
+- Animated branded startup transition with ambient particles
 
 For a self-hosted web build, serve the app with `Cross-Origin-Embedder-Policy: credentialless` and `Cross-Origin-Opener-Policy: same-origin` headers to support SQLite's WebAssembly worker. The included Metro config adds these headers to the Expo development server.
-- Animated branded startup transition with ambient particles
 - Premium home dashboard with a prominent Play action, selectable mode previews, and empty states for unearned stats

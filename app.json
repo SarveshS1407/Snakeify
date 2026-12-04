@@ -4,6 +4,7 @@
     "slug": "snakeify",
     "version": "1.0.0",
     "orientation": "portrait",
+    "scheme": "snakeify",
     "userInterfaceStyle": "dark",
     "splash": {
       "backgroundColor": "#090B09"
@@ -18,7 +19,9 @@
           "backgroundColor": "#090B09"
         }
       ],
-      "expo-sqlite"
-    ]
+      "expo-sqlite",
+      "expo-router"
+    ],
+    "experiments": { "typedRoutes": true }
   }
 }

@@ -9,3 +9,4 @@
 - Added centralized design tokens and reusable foundation UI components.
 - Added an animated Snakeify splash transition with app-readiness gating.
 - Reworked the home screen with the Play hero, selectable game mode previews, and truthful empty statistics.
+- Added Expo Router file-based navigation with Home, Statistics, and Profile tabs plus Setup and Settings stack routes.

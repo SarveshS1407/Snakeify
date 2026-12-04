@@ -2,7 +2,7 @@
 
 ## Application
 
-Snakeify is an Expo React Native app written in TypeScript. `App.tsx` coordinates the home and game screens, game loop, touch gestures, and direction buttons. Semantic colors are currently defined alongside the app screen.
+Snakeify is an Expo React Native app written in TypeScript. Expo Router owns navigation: `app/_layout.tsx` defines the root stack, `app/(tabs)/_layout.tsx` defines the Home, Statistics, and Profile tabs, and the setup and settings routes sit on the root stack. Screen implementations live under `src/screens/`.
 
 ## Game engine
 
@@ -14,7 +14,7 @@ Music playback will sit behind a provider abstraction so local playback and futu
 
 ## State and persistence
 
-React state coordinates the active session and screen. `src/storage/stats.ts` initializes a local SQLite database, records completed Classic sessions, and reads aggregate best score and games played for the dashboard.
+Screen-local React state currently holds transient selections. Zustand stores and persisted preferences are planned for later Phase 1 milestones. `src/storage/stats.ts` initializes a local SQLite database, records completed Classic sessions, and reads aggregate best score and games played for the dashboard. The existing game engine remains in `src/game/engine.ts` but is not currently wired into the Phase 1 route flow.
 
 ## Design system
 
@@ -22,8 +22,16 @@ React state coordinates the active session and screen. `src/storage/stats.ts` in
 
 ## Startup and splash
 
-The native splash uses the shared dark background. `App.tsx` keeps it visible until local game statistics load (or load fails), then the Reanimated overlay reveals the Snakeify mark and fades into the first screen. The transition does not wait on a separate fake loading timer.
+The native splash uses the shared dark background. `app/_layout.tsx` keeps it visible until local storage preparation completes (or fails), then the Reanimated overlay reveals the Snakeify mark and fades into the first route. The transition does not wait on a separate fake loading timer.
 
 ## Home screen
 
-`src/screens/HomeScreen.tsx` composes the logo, mode cards, stat cards, snake trail illustration, and primary action. It receives stats and navigation callbacks from `App.tsx`; modes remain local configuration until the setup and Zustand milestones.
+`src/screens/HomeScreen.tsx` composes the logo, mode cards, stat cards, snake trail illustration, and primary action. It receives stats and navigation callbacks from `app/(tabs)/index.tsx`; mode selection remains local configuration until the setup and Zustand milestones.
+
+## Navigation routes
+
+- `/` — Home tab.
+- `/stats` — Statistics foundation.
+- `/profile` — Profile preview.
+- `/setup` — Labeled Phase 1 setup placeholder, to be implemented in P1-07.
+- `/settings` — Labeled preferences placeholder, to be implemented in P1-10.
