@@ -16,7 +16,7 @@ Provider permissions and the Spotify boundary are detailed in [`src/music/PROVID
 
 ## State and persistence
 
-Zustand stores under `src/stores/` hold game configuration, player profile, and settings. `src/storage/zustandStorage.ts` persists JSON state in the shared SQLite `app_preferences` table. `src/storage/database.ts` owns database initialization and creates the `game_sessions` and `app_preferences` tables. `src/storage/stats.ts` records completed Classic sessions and reads best score, games played, estimated food collected, and the five most recent sessions. Total playtime is not shown as a value until session duration is stored.
+Zustand stores under `src/stores/` hold game configuration, player profile, and settings. `src/storage/zustandStorage.ts` persists JSON state in the shared SQLite `app_preferences` table. `src/storage/database.ts` owns database initialization and runs ordered, transactional schema migrations from `src/storage/migrations.ts` using SQLite `user_version`. Version 1 creates `game_sessions` and `app_preferences`; version 2 adds duration and collection counters to sessions and a mode/date index. Existing version 0 installations upgrade from the current tables without recreating or deleting user data. `src/storage/stats.ts` records completed Classic sessions and reads best score, games played, estimated food collected, and the five most recent sessions. Total playtime is not shown as a value until session duration is stored.
 
 ## Design system
 

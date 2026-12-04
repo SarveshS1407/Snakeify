@@ -237,3 +237,9 @@
 - Enabled all three saved mode choices in setup. Pulse now shows timed event/combo status; Overdrive shows its survival/scoring rules and renders the obstacle field. The start button reflects the chosen mode.
 - Verification: TypeScript passed; all 47 tests passed; Expo web, Android, and iOS exports passed. Live setup taps and HUD behavior remain unverified because the browser preview is blank and no device is available.
 - Commit: `4f8985f` — `feat(game): enable Pulse and Overdrive modes`; push succeeded and `origin/main` was verified at the same hash. P6-04 remains BLOCKED pending interactive runtime verification. Began P7-01 inspection of SQLite schema and migrations.
+
+
+## 2026-12-04 — Versioned SQLite session migrations
+
+- Replaced one-shot table creation with ordered transactional SQLite migrations tracked by `PRAGMA user_version`. Version 1 creates the existing session/preferences schema; version 2 adds session duration, food/track counters, and a mode/date index. Existing sessions retain their score and receive safe zero defaults.
+- Verification: TypeScript passed; all 50 tests passed, including fresh/legacy/current migration paths, rollback/retry, and an in-memory SQLite upgrade that preserved a legacy score; Expo web, Android, and iOS exports passed. P7-01 is VERIFIED before commit.

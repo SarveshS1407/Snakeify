@@ -41,3 +41,4 @@
 - Added deterministic Pulse events, speed changes, combo scoring, golden collectibles, and an event status banner.
 - Overdrive now starts faster, includes a safe obstacle layout, and awards 1.5× score.
 - Pulse and Overdrive are now selectable from setup with mode-specific HUD information and obstacle rendering.
+- SQLite now upgrades session storage through transactional, versioned migrations while preserving existing records.
