@@ -1,3 +1,5 @@
+import { advancePulseState, createPulseState, getPulseEvent, getPulseScoreMultiplier, type PulseState } from './pulse.ts';
+
 export const BOARD_SIZE = 18;
 
 export type Point = { x: number; y: number };
@@ -11,6 +13,8 @@ export type GameState = {
   obstacles: Point[];
   mode: GameMode;
   scoreMultiplier: number;
+  pulse: PulseState | null;
+  foodType: 'standard' | 'golden';
   score: number;
   alive: boolean;
 };
@@ -60,7 +64,18 @@ export function createGame(random: () => number = Math.random, config: GameConfi
     throw new RangeError('Score multiplier must be a finite non-negative number.');
   }
   const food = placeFood(snake, random, obstacles);
-  return { snake, food, obstacles, mode: config.mode ?? 'classic', scoreMultiplier, score: 0, alive: food !== null };
+  const mode = config.mode ?? 'classic';
+  return {
+    snake,
+    food,
+    obstacles,
+    mode,
+    scoreMultiplier,
+    pulse: mode === 'pulse' ? createPulseState() : null,
+    foodType: 'standard',
+    score: 0,
+    alive: food !== null,
+  };
 }
 
 export function step(state: GameState, direction: Direction, random: () => number = Math.random): GameState {
@@ -78,13 +93,20 @@ export function step(state: GameState, direction: Direction, random: () => numbe
   if (hitsWall || hitsSelf || hitsObstacle) return { ...state, alive: false };
   const snake = [next, ...state.snake.slice(0, eating ? undefined : -1)];
   const food = eating ? placeFood(snake, random, state.obstacles) : state.food;
+  const pulse = state.pulse ? advancePulseState(state.pulse, eating) : null;
+  const event = pulse ? getPulseEvent(pulse.tick) : null;
+  const foodType = event?.kind === 'golden-food' ? 'golden' : 'standard';
+  const pulseScoreMultiplier = getPulseScoreMultiplier(pulse);
+  const foodValue = state.foodType === 'golden' ? 30 : 10;
   return {
     snake,
     food,
     obstacles: state.obstacles,
     mode: state.mode,
     scoreMultiplier: state.scoreMultiplier,
-    score: state.score + (eating ? Math.round(10 * state.scoreMultiplier) : 0),
+    pulse,
+    foodType,
+    score: state.score + (eating ? Math.round(foodValue * state.scoreMultiplier * pulseScoreMultiplier) : 0),
     alive: food !== null,
   };
 }

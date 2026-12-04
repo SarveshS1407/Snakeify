@@ -6,9 +6,11 @@ import { PrimaryButton } from '../components/PrimaryButton';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { MusicCollectibleBanner } from '../components/MusicCollectibleBanner';
 import { ThemeSnakeSegment } from '../components/ThemeSnakeSegment';
+import { PulseStatusBanner } from '../components/PulseStatusBanner';
 import { BOARD_SIZE, createGame, step, turn, type Direction, type GameState, type Point } from '../game/engine';
 import { getTickDurationMs } from '../game/difficulty';
 import { advanceFixedTicks } from '../game/fixedTick';
+import { getPulseEvent, getPulseSpeedMultiplier } from '../game/pulse';
 import { useGameStore } from '../stores/gameStore';
 import { useSettingsStore } from '../stores/settingsStore';
 import { musicCatalogue } from '../music/catalogue';
@@ -21,11 +23,14 @@ import { colors, layout, radii, spacing, typography } from '../theme/tokens';
 
 export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish: () => void }) {
   const difficulty = useGameStore((state) => state.difficulty);
+  const mode = useGameStore((state) => state.mode);
   const skin = useGameStore((state) => state.skin);
   const selectedTrackId = useGameStore((state) => state.selectedTrackId);
   const musicPlayback = useMusicPlayback();
   const soundEnabled = useSettingsStore((state) => state.soundEffects);
-  const [game, setGame] = useState<GameState>(() => createGame());
+  const [game, setGame] = useState<GameState>(() => createGame(Math.random, { mode }));
+  const pulseState = useRef(game.pulse);
+  pulseState.current = game.pulse;
   const [running, setRunning] = useState(true);
   const [lastCollectible, setLastCollectible] = useState<MusicCollectibleEvent | null>(null);
   const direction = useRef<Direction>('right');
@@ -42,7 +47,9 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
   const boardBackgroundStyle = useAnimatedThemeColor(theme.board, 'backgroundColor');
   const boardBorderStyle = useAnimatedThemeColor(theme.border, 'borderColor');
   const accentTextStyle = useAnimatedThemeColor(theme.primary, 'color');
-  const foodBackgroundStyle = useAnimatedThemeColor(theme.food, 'backgroundColor');
+  const foodColor = game.foodType === 'golden' ? '#FFD66B' : theme.food;
+  const foodBackgroundStyle = useAnimatedThemeColor(foodColor, 'backgroundColor');
+  const pulseEvent = game.pulse ? getPulseEvent(game.pulse.tick) : null;
 
   useEffect(() => {
     const event = createMusicCollectibleEvent(previousGame.current, game, soundtrack?.id ?? null);
@@ -64,7 +71,8 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
     const animate = (timestamp: number) => {
       if (previousTimestamp !== null) {
         const elapsed = timestamp - previousTimestamp;
-        const advance = advanceFixedTicks(elapsed, remainderMs, getTickDurationMs(difficulty, game.score));
+        const tickDuration = getTickDurationMs(difficulty, game.score) * getPulseSpeedMultiplier(pulseState.current);
+        const advance = advanceFixedTicks(elapsed, remainderMs, tickDuration);
         remainderMs = advance.remainderMs;
         if (advance.tickCount > 0) {
           setGame((current) => {
@@ -111,13 +119,13 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
   const restart = () => {
     direction.current = 'right';
     recorded.current = false;
-    setGame(createGame());
+    setGame(createGame(Math.random, { mode }));
     setRunning(true);
   };
 
   return (
     <AmbientBackground style={styles.screen} backgroundColor={theme.background} glowColor={theme.ambientGlow}>
-      <ScreenHeader theme={theme} title="CLASSIC MODE" onBack={() => { setRunning(false); onBack(); }} right={(
+      <ScreenHeader theme={theme} title={`${mode.toUpperCase()} MODE`} onBack={() => { setRunning(false); onBack(); }} right={(
         <View style={styles.headerActions}>
           <Animated.Text style={[styles.score, { color: theme.primary }, accentTextStyle]}>SCORE {game.score.toString().padStart(2, '0')}</Animated.Text>
           {game.alive ? <Pressable accessibilityRole="button" accessibilityLabel={running ? 'Pause game' : 'Resume game'} onPress={() => setRunning((active) => !active)} style={[styles.pauseButton, { backgroundColor: theme.surface, borderColor: theme.border }]}>
@@ -129,6 +137,7 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
         <Text style={[styles.gameTitle, { color: theme.textPrimary }]}>{game.alive ? 'Stay in the flow.' : 'Nice run.'}</Text>
         <Text style={[styles.gameSubtitle, { color: theme.textSecondary }]}>{game.alive ? 'Swipe the board or use the controls.' : 'Your next high score is waiting.'}</Text>
       </View>
+      {mode === 'pulse' && game.pulse ? <PulseStatusBanner event={pulseEvent} combo={game.pulse.combo} theme={theme} /> : null}
       {soundtrack ? <MusicCollectibleBanner
         track={soundtrack}
         theme={theme}
@@ -139,7 +148,7 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
       <View style={styles.boardWrap}>
         <Animated.View style={[styles.board, { backgroundColor: theme.board, borderColor: theme.border }, boardBackgroundStyle, boardBorderStyle]} onTouchStart={onSwipeStart} onTouchEnd={onSwipeEnd} accessibilityLabel="Snake game board. Swipe to change direction." accessibilityRole="image">
           {game.snake.map((segment, index) => <ThemeSnakeSegment key={`snake-${index}`} color={index === 0 ? snakePalette.head : snakePalette.body} style={[styles.cell, { left: `${(segment.x / BOARD_SIZE) * 100}%`, top: `${(segment.y / BOARD_SIZE) * 100}%` }]} />)}
-          {game.food ? <Animated.View style={[styles.cell, styles.food, { left: `${(game.food.x / BOARD_SIZE) * 100}%`, top: `${(game.food.y / BOARD_SIZE) * 100}%`, backgroundColor: theme.food, borderColor: theme.primarySoft }, foodBackgroundStyle]} /> : null}
+          {game.food ? <Animated.View accessibilityLabel={game.foodType === 'golden' ? 'Golden beat collectible' : 'Food collectible'} style={[styles.cell, styles.food, { left: `${(game.food.x / BOARD_SIZE) * 100}%`, top: `${(game.food.y / BOARD_SIZE) * 100}%`, backgroundColor: foodColor, borderColor: theme.primarySoft }, foodBackgroundStyle]} /> : null}
           {!game.alive ? (
             <View style={styles.gameOverOverlay}>
               <Text style={[styles.gameOverTitle, { color: theme.textPrimary }]}>GAME OVER</Text>
