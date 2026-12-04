@@ -250,3 +250,4 @@
 
 - Game-over writes now record selected mode, score, elapsed run milliseconds, food collected, and food linked to a soundtrack. Restart clears per-run counters. Recent-game queries return duration and collection counts; legacy sessions retain an estimated-food fallback. The legacy `App.tsx` entry was updated to use the session API too.
 - Verification: TypeScript passed; all 52 tests passed; Expo web, Android, and iOS exports passed. A real in-memory SQLite insert/read check confirmed all five session fields persist. P7-02 is VERIFIED before commit.
+- Commit: `90dbfd2` — `feat(storage): persist complete game sessions`; push succeeded and `origin/main` was verified at the same hash. P7-02 is PUSHED. Began P7-03 for achievement rules and unlock tracking.
