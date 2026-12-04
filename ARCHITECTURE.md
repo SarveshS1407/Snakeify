@@ -15,3 +15,7 @@ Music playback will sit behind a provider abstraction so local playback and futu
 ## State and persistence
 
 React state coordinates the active session and screen. `src/storage/stats.ts` initializes a local SQLite database, records completed Classic sessions, and reads aggregate best score and games played for the dashboard.
+
+## Design system
+
+`src/theme/tokens.ts` defines the shared color, type, spacing, radius, elevation, animation, and layout tokens. Shared primitives such as buttons, logo, stats, mode card, ambient background, and settings toggle live under `src/components/`.

@@ -31,4 +31,7 @@
 - Added `PROJECT_STATUS.md` with the requested 12-task Phase 1 checklist and accurate verified progress.
 - Recorded the previously implemented game engine as existing work to preserve; Phase 1 navigation will lead to a setup screen and a clearly labeled temporary placeholder.
 - Verification: repository inspection and remote branch check passed. Tracker commit: `6145b96` — `docs: add Snakeify Phase 1 progress tracker`.
-- Current task: P1-03 — centralize design tokens and reusable UI components.
+- P1-03 design system: centralized design tokens and added reusable UI components.
+- Verification: TypeScript passed; 6 tests passed; Expo public config passed; web export passed; `git diff --check` passed.
+- Commit and push: pending.
+- Current task: P1-04 — animated splash screen.

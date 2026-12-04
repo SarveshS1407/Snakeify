@@ -6,3 +6,4 @@
 - Added the Snakeify dashboard and project setup documentation.
 - Added playable Classic mode with grid movement, food, scoring, touch controls, and collision handling.
 - Added SQLite persistence for game results and dashboard statistics.
+- Added centralized design tokens and reusable foundation UI components.
