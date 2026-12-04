@@ -23,3 +23,7 @@ React state coordinates the active session and screen. `src/storage/stats.ts` in
 ## Startup and splash
 
 The native splash uses the shared dark background. `App.tsx` keeps it visible until local game statistics load (or load fails), then the Reanimated overlay reveals the Snakeify mark and fades into the first screen. The transition does not wait on a separate fake loading timer.
+
+## Home screen
+
+`src/screens/HomeScreen.tsx` composes the logo, mode cards, stat cards, snake trail illustration, and primary action. It receives stats and navigation callbacks from `App.tsx`; modes remain local configuration until the setup and Zustand milestones.

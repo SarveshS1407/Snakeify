@@ -47,3 +47,12 @@
 - Fix: updated React Native to the SDK-compatible 0.81.5.
 - Verification: `npx expo install --check`, `npm run typecheck`, `npm test` (6 passing), Expo config, web export, and `git diff --check` passed.
 - Commit: `08fe066` — `chore: align React Native with Expo SDK 54`; push verified on `main`.
+
+
+## 2026-12-04 — Premium home screen
+
+- Replaced the minimal dashboard with the Phase 1 home experience: welcome hero, snake artwork, Play action, real-or-empty stats, and selectable Classic/Pulse/Overdrive mode cards.
+- Added labeled game and profile placeholder destinations so the visible Play and profile controls have destinations while setup/navigation/profile work proceeds.
+- Verification: `npx expo install --check`, TypeScript, 6 tests, Expo config, web export, and `git diff --check` passed. Browser interaction was not tested: Chrome reported no window; Brave reported an app switch during UI automation.
+- Commit and push: pending.
+- Current task: P1-06 — Expo Router navigation.

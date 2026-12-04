@@ -8,3 +8,4 @@
 - Added SQLite persistence for game results and dashboard statistics.
 - Added centralized design tokens and reusable foundation UI components.
 - Added an animated Snakeify splash transition with app-readiness gating.
+- Reworked the home screen with the Play hero, selectable game mode previews, and truthful empty statistics.

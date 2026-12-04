@@ -36,3 +36,4 @@ Use the Expo Go app to scan the QR code, or run `npm run ios` / `npm run android
 
 For a self-hosted web build, serve the app with `Cross-Origin-Embedder-Policy: credentialless` and `Cross-Origin-Opener-Policy: same-origin` headers to support SQLite's WebAssembly worker. The included Metro config adds these headers to the Expo development server.
 - Animated branded startup transition with ambient particles
+- Premium home dashboard with a prominent Play action, selectable mode previews, and empty states for unearned stats

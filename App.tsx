@@ -10,6 +10,10 @@ import { ScreenHeader } from './src/components/ScreenHeader';
 import { SnakeifyLogo } from './src/components/SnakeifyLogo';
 import { StatCard } from './src/components/StatCard';
 import { AnimatedSplashScreen } from './src/components/AnimatedSplashScreen';
+import { HomeScreen } from './src/screens/HomeScreen';
+import { GamePlaceholderScreen } from './src/screens/GamePlaceholderScreen';
+import { ProfilePlaceholderScreen } from './src/screens/ProfilePlaceholderScreen';
+import type { GameModeId } from './src/components/ModeCard';
 import { colors as tokens, layout, radii, spacing, typography } from './src/theme/tokens';
 
 const colors = { background: tokens.background, surface: tokens.surface, green: tokens.primary, text: tokens.textPrimary, muted: tokens.textSecondary };
@@ -18,7 +22,8 @@ SplashScreen.preventAutoHideAsync().catch(() => undefined);
 SplashScreen.setOptions({ duration: 260, fade: true });
 
 export default function App() {
-  const [screen, setScreen] = useState<'home' | 'game'>('home');
+  const [screen, setScreen] = useState<'home' | 'game' | 'game-placeholder' | 'profile-placeholder'>('home');
+  const [selectedMode, setSelectedMode] = useState<GameModeId>('classic');
   const [game, setGame] = useState<GameState>(() => createGame());
   const [running, setRunning] = useState(false);
   const [stats, setStats] = useState<GameStats>({ bestScore: 0, gamesPlayed: 0 });
@@ -149,41 +154,24 @@ export default function App() {
     );
   }
 
+  if (screen === 'game-placeholder') {
+    return <View style={styles.appRoot}><GamePlaceholderScreen onBack={() => setScreen('home')} />{splash}</View>;
+  }
+
+  if (screen === 'profile-placeholder') {
+    return <View style={styles.appRoot}><ProfilePlaceholderScreen onBack={() => setScreen('home')} />{splash}</View>;
+  }
+
   return (
     <View style={styles.appRoot}>
-    <AmbientBackground style={styles.screen}>
-      <StatusBar style="light" />
-      <View style={styles.header}>
-        <SnakeifyLogo />
-        <View style={styles.avatar}><Text style={styles.avatarText}>S</Text></View>
-      </View>
-
-      <View style={styles.greeting}>
-        <Text style={styles.eyebrow}>YOUR DAILY DOSE OF NOSTALGIA</Text>
-        <Text style={styles.title}>Ready to{`\n`}play?</Text>
-        <Text style={styles.subtitle}>A little focus goes a long way.</Text>
-      </View>
-
-      <View style={styles.card}>
-        <View style={styles.cardTop}>
-          <View>
-            <Text style={styles.cardEyebrow}>CLASSIC MODE</Text>
-            <Text style={styles.cardTitle}>The original.{`\n`}Still the best.</Text>
-          </View>
-          <Text style={styles.snake}>●━━●━━●</Text>
-        </View>
-        <PrimaryButton title="PLAY NOW  →" onPress={startGame} style={styles.playButton} />
-      </View>
-
-      <View style={styles.statsRow}>
-        <StatCard value={stats.bestScore > 0 ? String(stats.bestScore) : '—'} label="BEST SCORE" />
-        <StatCard value={stats.gamesPlayed > 0 ? String(stats.gamesPlayed) : '—'} label="GAMES PLAYED" />
-        <StatCard value={stats.gamesPlayed > 0 ? 'CLASSIC' : '—'} label="TOP MODE" />
-      </View>
-
-      <View style={styles.footer}><Text style={styles.footerText}>TAKE IT ONE BITE AT A TIME</Text><Text style={styles.footerMark}>✳</Text></View>
-    </AmbientBackground>
-    {splash}
+      <HomeScreen
+        stats={stats}
+        selectedMode={selectedMode}
+        onSelectMode={setSelectedMode}
+        onPlay={() => setScreen('game-placeholder')}
+        onProfile={() => setScreen('profile-placeholder')}
+      />
+      {splash}
     </View>
   );
 }
@@ -194,24 +182,6 @@ function DirectionButton({ label, direction, onPress }: { label: string; directi
 
 const styles = StyleSheet.create({
   appRoot: { flex: 1 },
-  screen: { flex: 1, paddingHorizontal: layout.screenPadding, paddingTop: spacing.xxxl + spacing.md, paddingBottom: spacing.lg },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  avatar: { width: 36, height: 36, borderRadius: radii.pill, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: tokens.border },
-  avatarText: { color: colors.green, fontSize: 14, fontWeight: '700' },
-  greeting: { marginTop: spacing.xxxl + spacing.xl },
-  eyebrow: { color: colors.green, fontSize: 10, fontWeight: '700', letterSpacing: 2.1 },
-  title: { color: colors.text, fontSize: typography.display, lineHeight: typography.display + 2, fontWeight: typography.weightBold, letterSpacing: -2.8, marginTop: spacing.md },
-  subtitle: { color: colors.muted, fontSize: 14, marginTop: 12 },
-  card: { backgroundColor: tokens.surfaceElevated, borderRadius: radii.xl, padding: spacing.xl, marginTop: spacing.xxxl, borderWidth: 1, borderColor: tokens.border },
-  cardTop: { minHeight: 142, flexDirection: 'row', justifyContent: 'space-between' },
-  cardEyebrow: { color: colors.green, fontSize: 10, fontWeight: '700', letterSpacing: 1.8 },
-  cardTitle: { color: colors.text, fontSize: 27, lineHeight: 31, fontWeight: '600', letterSpacing: -0.7, marginTop: 14 },
-  snake: { color: colors.green, fontSize: 17, marginTop: 44, letterSpacing: -3 },
-  playButton: { minHeight: 58 },
-  statsRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'stretch', gap: spacing.xs, marginTop: spacing.xl },
-  footer: { marginTop: 'auto', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  footerText: { color: '#666a61', fontSize: 9, fontWeight: '700', letterSpacing: 1.5 },
-  footerMark: { color: colors.green, fontSize: 19 },
   gameScreen: { flex: 1, paddingHorizontal: spacing.lg, paddingTop: spacing.xxxl + spacing.xs, paddingBottom: spacing.lg },
   scorePill: { flexDirection: 'row', backgroundColor: colors.surface, borderRadius: radii.pill, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs },
   scoreLabel: { color: colors.muted, fontSize: 10, fontWeight: '700' },
