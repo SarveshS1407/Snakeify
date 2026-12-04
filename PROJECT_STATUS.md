@@ -16,7 +16,7 @@ Scope expanded on 2026-12-04 per the full-game master prompt. Whole-project prog
 | P1-04 | Animated splash screen | PUSHED | TypeScript, 6 tests, Expo SDK check, config, web export, and browser transition passed; native devices not tested; remote verified | `8e9a9b1` |
 | P1-05 | Premium home screen | PUSHED | TypeScript, 6 tests, Expo SDK/config, web export, and diff check passed; browser interaction not tested after browser became unavailable; remote main verified | `b941aec` |
 | P1-06 | Expo Router navigation | PUSHED | TypeScript, 6 tests, SDK check, config, and web/Android/iOS exports passed. Browser verified Home/Stats/Profile tabs, Play → Setup → Home back, and Profile → Settings → Profile back; remote main verified | `064f58c` |
-| P1-07 | Game setup screen | BLOCKED | TypeScript, 6 engine tests, Expo SDK check, and web/Android/iOS exports pass; browser app renders blank on ports 8084 and 8085, so setup interactions/runtime are unverified | — |
+| P1-07 | Game setup screen | BLOCKED | TypeScript, 6 engine tests, Expo SDK check, and web/Android/iOS exports pass; browser app renders blank on ports 8084 and 8085, so setup interactions/runtime are unverified; implementation commit is pushed | `8ab8ca4` |
 | P1-08 | Statistics screen foundation | IN PROGRESS | SQLite game-result persistence exists; dedicated stats screen remains | — |
 | P1-09 | Profile screen | NOT STARTED | Pending | — |
 | P1-10 | Settings and preferences persistence | IN PROGRESS | Game statistics persist; user preference settings remain | — |
