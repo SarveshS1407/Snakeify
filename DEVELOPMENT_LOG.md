@@ -230,3 +230,10 @@
 - Added an Overdrive-specific six-obstacle field, 1.5× default scoring, and difficulty-scaled 0.78× tick duration with a 55 ms minimum. Callers can still explicitly replace the obstacle field or score multiplier. Obstacle food placement and collision rules remain in the deterministic engine.
 - Verification: TypeScript passed; all 47 tests passed, including mode pace, floor, obstacle safety, override, collision, and score checks; Expo web, Android, and iOS exports passed.
 - Commit: `98dd419` — `feat(game): add Overdrive speed and survival rules`; push succeeded and `origin/main` was verified at the same hash. P6-03 is PUSHED. Began P6-04 for mode selection and HUD integration.
+
+
+## 2026-12-04 — Mode selection and HUD integration
+
+- Enabled all three saved mode choices in setup. Pulse now shows timed event/combo status; Overdrive shows its survival/scoring rules and renders the obstacle field. The start button reflects the chosen mode.
+- Verification: TypeScript passed; all 47 tests passed; Expo web, Android, and iOS exports passed. Live setup taps and HUD behavior remain unverified because the browser preview is blank and no device is available.
+- Commit: `4f8985f` — `feat(game): enable Pulse and Overdrive modes`; push succeeded and `origin/main` was verified at the same hash. P6-04 remains BLOCKED pending interactive runtime verification. Began P7-01 inspection of SQLite schema and migrations.

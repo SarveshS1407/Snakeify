@@ -1,11 +1,11 @@
 # SNAKEIFY — DEVELOPMENT STATUS
 
-Overall Phase: Phase 6 — Game modes
-Current Milestone: P6-04 — Mode UI and setup integration
+Overall Phase: Phase 7 — Progression and persistence
+Current Milestone: P7-01 — Versioned SQLite session schema
 Whole-Project Progress: 32.1% (18/56 verified tasks)
 Phase 1 Progress: 50.0% (6/12 verified tasks)
 Phase 6 Progress: 75.0% (3/4 verified tasks)
-Implementation Progress: 32.1% verified; 12 implemented tasks blocked on live runtime/asset availability
+Implementation Progress: 32.1% verified; 13 implemented tasks blocked on live runtime/asset availability
 
 Scope expanded on 2026-12-04 per the full-game master prompt. Whole-project progress is verified tasks divided by 56 tracked tasks; Phase 1 progress remains verified Phase 1 tasks divided by 12. Existing phase progress is preserved. A task is counted only after relevant checks pass; PUSHED rows require a remote commit check.
 
@@ -85,13 +85,13 @@ All new tasks begin NOT STARTED unless noted. Phase 1 rows above remain the sour
 | P6-01 | Classic mode scoring and gradual difficulty | PUSHED | Classic food scoring, score display, difficulty presets, and score-based tick acceleration are implemented; TypeScript, 38 tests, and web/Android/iOS exports pass; implementation commits verified on remote `main` | `697911d`, `94189db` |
 | P6-02 | Pulse events, speed modifiers, combos, and special collectibles | PUSHED | Deterministic 40-tick event cycle adds 0.75× surge, double-score, golden food, and 1.25× chill windows; combos expire after 12 ticks and cap at 2.5×; TypeScript, 43 tests, and all-platform exports pass; remote verified | `43ffe39` |
 | P6-03 | Overdrive speed, obstacles, multipliers, and survival rules | PUSHED | Overdrive defaults to six collision obstacles, 1.5× scoring, and 0.78× difficulty-scaled tick duration with a 55 ms floor; TypeScript, 47 tests, and all-platform Expo exports pass; remote verified | `98dd419` |
-| P6-04 | Mode-specific UI, setup integration, and tests | IN PROGRESS | Enabling Pulse and Overdrive setup, then exposing each mode’s rules in the run HUD | — |
+| P6-04 | Mode-specific UI, setup integration, and tests | BLOCKED | Pulse and Overdrive are selectable; setup labels and mode-specific HUD/obstacles added; TypeScript, 47 tests, and all-platform Expo exports pass; tapping through mode selection and live HUD behavior remain unverified because the browser preview is blank and no device is available; implementation pushed | `4f8985f` |
 
 ### Phase 7 — Progression and persistence
 
 | ID | Development Task | Status | Verification | Commit |
 | --- | --- | --- | --- | --- |
-| P7-01 | Versioned SQLite schema and migrations for game sessions | NOT STARTED | Pending | — |
+| P7-01 | Versioned SQLite schema and migrations for game sessions | IN PROGRESS | Inspecting the current SQLite statistics/preferences schema before adding session migrations | — |
 | P7-02 | Persist scores, mode, duration, tracks collected, and session history | NOT STARTED | Pending | — |
 | P7-03 | Achievement rules and unlockable skins/themes | NOT STARTED | Pending | — |
 | P7-04 | Real statistics and recent-game queries | NOT STARTED | Pending | — |
