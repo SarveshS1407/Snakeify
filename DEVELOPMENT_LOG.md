@@ -63,4 +63,4 @@
 - Added Expo Router SDK 54 dependencies, app entry, deep-link scheme, typed routes, root stack, Home/Statistics/Profile tabs, and Setup/Settings routes. The Home Play and Profile Settings actions now navigate to their routes.
 - Updated README, architecture notes, and changelog for the route structure.
 - Verification: TypeScript passed; 6 tests passed; Expo SDK compatibility, public config, and web/Android/iOS exports passed. Browser preview displayed Home, Statistics, Profile, Setup, and Settings. CUA accessibility capture became inconsistent after back actions, so the screen-level back transition remains unverified.
-- Commit and push: pending. P1-06 remains IMPLEMENTED (not VERIFIED) until back navigation can be checked reliably.
+- Commit: `064f58c` — `feat(navigation): configure Expo Router application shell`. Push succeeded and `origin/main` was verified at the same hash. P1-06 remains IMPLEMENTED (not VERIFIED) until back navigation can be checked reliably.

@@ -14,7 +14,7 @@ Progress is calculated as verified task count divided by 12. A task is counted o
 | P1-03 | Global design system and reusable UI | PUSHED | TypeScript, 6 tests, Expo config, web export, and diff check passed; remote verified | `e98e853` |
 | P1-04 | Animated splash screen | PUSHED | TypeScript, 6 tests, Expo SDK check, config, web export, and browser transition passed; native devices not tested; remote verified | `8e9a9b1` |
 | P1-05 | Premium home screen | PUSHED | TypeScript, 6 tests, Expo SDK/config, web export, and diff check passed; browser interaction not tested after browser became unavailable; remote main verified | `b941aec` |
-| P1-06 | Expo Router navigation | IMPLEMENTED | TypeScript, 6 tests, SDK check, config, and web/Android/iOS exports passed. Browser showed Home, Statistics, Profile, Setup, and Settings routes; back screen transition remains unverified because browser accessibility capture became inconsistent | Commit pending |
+| P1-06 | Expo Router navigation | IMPLEMENTED | TypeScript, 6 tests, SDK check, config, and web/Android/iOS exports passed. Browser showed Home, Statistics, Profile, Setup, and Settings routes; back screen transition remains unverified because browser accessibility capture became inconsistent; implementation commit pushed and remote verified | `064f58c` |
 | P1-07 | Game setup screen | NOT STARTED | Setup/configuration screen not implemented; existing game screen is prior work | — |
 | P1-08 | Statistics screen foundation | IN PROGRESS | SQLite game-result persistence exists; dedicated stats screen remains | — |
 | P1-09 | Profile screen | NOT STARTED | Pending | — |
