@@ -102,4 +102,5 @@
 
 - Phase 1 stands at 6/12 verified (50%). P1-07 through P1-10 have pushed implementations but remain blocked from verification by the blank app preview. Added three recent SQLite-backed runs and a direct Settings shortcut to Home.
 - Verification: TypeScript passed; 6 engine tests passed; Expo SDK compatibility check passed; web, Android, and iOS exports passed. Live UI interaction remains blocked by the blank preview.
+- Commit: `891cf6a` — `feat(home): show recent runs and settings shortcut`; push succeeded and `origin/main` was verified at the same hash. P2-01 remains BLOCKED and is not counted as verified.
 - Current task: P2-01 — BLOCKED pending a working runtime preview or device test.
