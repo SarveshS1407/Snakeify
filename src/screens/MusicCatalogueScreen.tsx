@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { AmbientBackground } from '../components/AmbientBackground';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { useGameStore } from '../stores/gameStore';
 import { filterTracks, musicCatalogue, type MusicMood, type TrackMetadata } from '../music/catalogue';
 import { colors, radii, spacing, typography } from '../theme/tokens';
+import { getArtworkAsset } from '../music/assets';
 
 const moods: Array<MusicMood | 'All'> = ['All', 'Ambient', 'Focus', 'Energy', 'Warm', 'Night'];
 
@@ -22,7 +23,7 @@ export function MusicCatalogueScreen({ onBack }: { onBack: () => void }) {
         <ScreenHeader title="MUSIC CATALOGUE" onBack={onBack} />
         <Text style={styles.eyebrow}>SNAKEIFY ORIGINAL DEMOS</Text>
         <Text style={styles.title}>Find your{`\n`}next feeling.</Text>
-        <Text style={styles.subtitle}>A local sample catalogue for future music journeys.</Text>
+        <Text style={styles.subtitle}>Twenty original loops, composed for your next run.</Text>
 
         <TextInput
           accessibilityLabel="Search music catalogue"
@@ -61,8 +62,8 @@ export function MusicCatalogueScreen({ onBack }: { onBack: () => void }) {
         {!tracks.length ? <Text style={styles.empty}>No demos match that search. Try another title or mood.</Text> : null}
 
         <View style={styles.disclosure}>
-          <Text style={styles.disclosureTitle}>Audio preview unavailable</Text>
-          <Text style={styles.disclosureBody}>These entries are original Snakeify demo metadata only. No recordings or album artwork files are included yet, so selecting a track saves your choice without claiming playback.</Text>
+          <Text style={styles.disclosureTitle}>Original Snakeify soundtrack</Text>
+          <Text style={styles.disclosureBody}>Every loop and cover is generated for Snakeify. Playback controls are coming in the next music milestone.</Text>
         </View>
       </ScrollView>
     </AmbientBackground>
@@ -83,17 +84,17 @@ function TrackRow({ track, selected, onPress }: { track: TrackMetadata; selected
 }
 
 function AlbumArtwork({ track, size }: { track: TrackMetadata; size: number }) {
+  const source = getArtworkAsset(track.artworkAsset);
   return (
     <View accessibilityLabel={`${track.album} demo artwork`} style={[styles.artwork, { width: size, height: size, backgroundColor: track.artworkColor }]}>
-      <View style={[styles.artworkOrb, { backgroundColor: `${track.artworkColor}CC` }]} />
-      <View style={styles.artworkLine} />
-      <Text style={[styles.artworkMark, { fontSize: Math.max(9, size * 0.14) }]}>S</Text>
+      {source ? <Image source={source} resizeMode="cover" style={StyleSheet.absoluteFill} /> : <Text style={[styles.artworkMark, { fontSize: Math.max(9, size * 0.14) }]}>S</Text>}
     </View>
   );
 }
 
 function formatDuration(value: number): string {
-  return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, '0')}`;
+  const wholeSeconds = Math.ceil(value);
+  return `${Math.floor(wholeSeconds / 60)}:${String(wholeSeconds % 60).padStart(2, '0')}`;
 }
 
 const styles = StyleSheet.create({
@@ -120,8 +121,6 @@ const styles = StyleSheet.create({
   trackMeta: { color: colors.textSecondary, fontSize: typography.micro, marginTop: spacing.xxs },
   duration: { color: colors.textSecondary, fontSize: typography.micro, fontVariant: ['tabular-nums'] },
   artwork: { overflow: 'hidden', alignItems: 'center', justifyContent: 'center', borderRadius: radii.sm, position: 'relative' },
-  artworkOrb: { position: 'absolute', width: '64%', height: '64%', borderRadius: radii.pill, right: '-14%', top: '-12%', opacity: 0.8 },
-  artworkLine: { position: 'absolute', height: 2, width: '72%', bottom: '27%', left: '12%', backgroundColor: 'rgba(255,255,255,0.55)', transform: [{ rotate: '-28deg' }] },
   artworkMark: { color: '#FFFFFF', fontWeight: typography.weightHeavy, letterSpacing: -0.7 },
   empty: { color: colors.textSecondary, fontSize: typography.caption, textAlign: 'center', paddingVertical: spacing.xl },
   disclosure: { padding: spacing.md, borderRadius: radii.md, backgroundColor: colors.surface, marginTop: spacing.xl },

@@ -1,6 +1,7 @@
-import { createAudioPlayer, setAudioModeAsync, type AudioPlayer, type AudioSource, type AudioStatus } from 'expo-audio';
+import { createAudioPlayer, setAudioModeAsync, type AudioPlayer, type AudioStatus } from 'expo-audio';
 import type { TrackMetadata } from './catalogue.ts';
 import type { MusicProvider, PlaybackSnapshot } from './types.ts';
+import { getAudioAsset } from './assets.ts';
 
 const initialSnapshot: PlaybackSnapshot = {
   phase: 'idle',
@@ -35,14 +36,14 @@ export class LocalMusicProvider implements MusicProvider {
   }
 
   async load(track: TrackMetadata): Promise<void> {
-    if (!track.audioAsset) {
+    const source = getAudioAsset(track.audioAsset);
+    if (!source) {
       const error = new MissingTrackAssetError(track.id);
       this.publish({ ...this.snapshot, phase: 'error', track, error: error.message });
       throw error;
     }
     try {
       await setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: false });
-      const source = track.audioAsset as AudioSource;
       if (!this.player) {
         this.player = createAudioPlayer(source, { updateInterval: 250 });
         this.player.loop = true;
