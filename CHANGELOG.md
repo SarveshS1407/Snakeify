@@ -38,3 +38,4 @@
 - Gameplay now maps music-linked themes to the board, snake, food, collectible presentation, controls, and ambient glow.
 - Gameplay theme changes now animate over 900 ms across the ambient backdrop, board, food, and score accent.
 - Snake color transitions now follow the active music palette, and all six themes have automated contrast coverage.
+- Added deterministic Pulse events, speed changes, combo scoring, golden collectibles, and an event status banner.

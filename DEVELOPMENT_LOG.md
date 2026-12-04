@@ -216,3 +216,10 @@
 - Audited existing Classic mode implementation: standard food awards ten points, configured difficulty sets the starting tick pace, and every 50 score points increases speed until the 70 ms floor. No duplicate implementation was needed.
 - Verification: TypeScript passed; all 38 tests passed, including Classic scoring and speed progression; Expo web, Android, and iOS exports passed.
 - Existing implementation commits `697911d` (`feat(game): implement playable Classic mode`) and `94189db` (`feat(game): add pause and difficulty progression`) are present on remote `main`. P6-01 is PUSHED. Began P6-02 for Pulse event and modifier rules.
+
+
+## 2026-12-04 — Pulse mode event system
+
+- Added deterministic 40-tick event windows for surge speed, double score, golden-beat collectibles, and chill speed. Collection combos build within a 12-tick window, cap at 2.5×, and reset after inactivity. Golden food scores 3×. The game loop uses event speed modifiers and the HUD reports active effects and combo count.
+- Verification: TypeScript passed; all 43 tests passed, including event boundaries, speed changes, combo expiry, and scoring; Expo web, Android, and iOS exports passed. Pulse mode is not yet selectable in setup; that integration is planned under P6-04.
+- Commit: `43ffe39` — `feat(game): add deterministic Pulse mode events`; push succeeded and `origin/main` was verified at the same hash. P6-02 is PUSHED. Began P6-03 audit of Overdrive support.
