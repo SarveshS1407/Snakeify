@@ -2,9 +2,9 @@
 
 Overall Phase: Phase 4 — Music System
 Current Milestone: P4-02 — Attributed music catalogue
-Whole-Project Progress: 19.6% (11/56 verified tasks)
+Whole-Project Progress: 21.4% (12/56 verified tasks)
 Phase 1 Progress: 50.0% (6/12 verified tasks)
-Implementation Progress: 19.6% verified; 7 implemented tasks blocked on live runtime/asset availability
+Implementation Progress: 21.4% verified; 7 implemented tasks blocked on live runtime/asset availability
 
 Scope expanded on 2026-12-04 per the full-game master prompt. Whole-project progress is verified tasks divided by 56 tracked tasks; Phase 1 progress remains verified Phase 1 tasks divided by 12. Existing phase progress is preserved. A task is counted only after relevant checks pass; PUSHED rows require a remote commit check.
 
@@ -62,8 +62,8 @@ All new tasks begin NOT STARTED unless noted. Phase 1 rows above remain the sour
 | ID | Development Task | Status | Verification | Commit |
 | --- | --- | --- | --- | --- |
 | P4-01 | Provider interface, catalogue, metadata, queue, and playback controller | PUSHED | TypeScript, 27 tests, Expo SDK compatibility, and web/Android/iOS bundle exports pass; real playback awaits audio assets; remote main verified | `e556b2f` |
-| P4-02 | Catalogue of at least 20 fully attributed sample tracks | VERIFIED | All 20 entries declare creator, original metadata provenance, and no recording included; TypeScript, 27 tests, SDK check, and web/Android/iOS exports pass | — |
-| P4-03 | Original or properly licensed audio and artwork assets | NOT STARTED | Pending | — |
+| P4-02 | Catalogue of at least 20 fully attributed sample tracks | PUSHED | All 20 entries declare creator, original metadata provenance, and no recording included; TypeScript, 27 tests, SDK check, and web/Android/iOS exports pass; remote main verified | `1e97d8b` |
+| P4-03 | Original or properly licensed audio and artwork assets | IN PROGRESS | Creating short, original generated music loops and a reproducible asset generator | — |
 | P4-04 | Playback controls, transitions, interruption handling, and duplicate-playback guard | NOT STARTED | Pending | — |
 | P4-05 | Collectible event integration and reusable music UI components | NOT STARTED | Pending | — |
 | P4-06 | Music tests, missing-asset handling, and authorized-provider boundary documentation | NOT STARTED | Pending | — |

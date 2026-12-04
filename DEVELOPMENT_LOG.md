@@ -151,4 +151,8 @@
 - Began P4-02 by making the creator and recording provenance explicit for every demo catalogue entry. Audio asset availability will remain a separate field and is handled in P4-03.
 - Added structured attribution for all 20 records and a catalogue test that checks creator, metadata provenance, and recording availability.
 - Verification: TypeScript passed; all 27 tests passed; Expo SDK compatibility check and web/Android/iOS exports passed. These are attributed original demo metadata records; audio files remain absent pending P4-03.
-- P4-02 is VERIFIED before commit; commit and push records will follow remote verification.
+- Commit: `1e97d8b` — `feat(music): attribute original demo catalogue metadata`; push succeeded and `origin/main` was verified at the same hash. P4-02 is PUSHED.
+
+## 2026-12-04 — Original audio assets started
+
+- Began P4-03 to create original short loop recordings for the 20-entry local catalogue. Assets will be generated from a checked-in deterministic source script; no third-party recordings will be used.
