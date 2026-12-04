@@ -191,3 +191,7 @@
 ## 2026-12-04 — Gameplay theme mapping started
 
 - Began P5-02 by mapping the selected soundtrack theme's semantic tokens to game surfaces and collectible rendering.
+
+- Mapped selected soundtrack palettes into gameplay: ambient glow, board, snake skin colors, food, collectible banner, header, controls, and buttons now use semantic theme tokens.
+- Verification: TypeScript passed; all 36 tests passed; Expo web, Android, and iOS exports passed. The live preview remains blank and no device is available, so interactive theme rendering remains BLOCKED pending runtime verification.
+- Implementation commit: `982fe5c` — `feat(theme): map soundtrack palettes into gameplay`; push succeeded and `origin/main` was verified at the same hash. P5-02 remains BLOCKED on live interaction verification. Began P5-03 animated theme transitions.
