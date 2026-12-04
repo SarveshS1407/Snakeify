@@ -158,4 +158,8 @@
 - Began P4-03 to create original short loop recordings for the 20-entry local catalogue. Assets will be generated from a checked-in deterministic source script; no third-party recordings will be used.
 - Added a standard-library Python generator that creates 20 short, loopable 16-bit mono WAV pieces and 20 original abstract PNG covers. Updated catalogue paths and recording lengths to match the generated files, wired artwork into the catalogue screen, and statically bundled all local assets for Expo.
 - Verification: WAV and PNG headers, all 40 asset paths, and metadata durations checked; TypeScript passed; all 27 tests passed; Expo config validated with Android recording permission disabled; web, Android, and iOS exports included all 40 assets. Device audio playback was not tested.
-- P4-03 is VERIFIED before commit; commit and push records will follow remote verification.
+- Commit: `87c941d` — `feat(music): add original soundtrack and artwork assets`; push succeeded and `origin/main` was verified at the same hash. P4-03 is PUSHED; device audio playback remains untested.
+
+## 2026-12-04 — Music playback controls started
+
+- Began P4-04 to add one persistent player control surface to the catalogue, transitions between tracks, and pause behavior during app interruptions/backgrounding.
