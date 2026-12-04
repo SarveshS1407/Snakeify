@@ -1,7 +1,7 @@
 # SNAKEIFY — DEVELOPMENT STATUS
 
 Overall Phase: Phase 4 — Music System
-Current Milestone: P4-01 — Local music provider and playback architecture
+Current Milestone: P4-02 — Attributed music catalogue
 Whole-Project Progress: 19.6% (11/56 verified tasks)
 Phase 1 Progress: 50.0% (6/12 verified tasks)
 Implementation Progress: 19.6% verified; 7 implemented tasks blocked on live runtime/asset availability
@@ -62,7 +62,7 @@ All new tasks begin NOT STARTED unless noted. Phase 1 rows above remain the sour
 | ID | Development Task | Status | Verification | Commit |
 | --- | --- | --- | --- | --- |
 | P4-01 | Provider interface, catalogue, metadata, queue, and playback controller | PUSHED | TypeScript, 27 tests, Expo SDK compatibility, and web/Android/iOS bundle exports pass; real playback awaits audio assets; remote main verified | `e556b2f` |
-| P4-02 | Catalogue of at least 20 fully attributed sample tracks | NOT STARTED | Pending | — |
+| P4-02 | Catalogue of at least 20 fully attributed sample tracks | IN PROGRESS | Auditing provenance fields and adding coverage for all 20 catalogue records | — |
 | P4-03 | Original or properly licensed audio and artwork assets | NOT STARTED | Pending | — |
 | P4-04 | Playback controls, transitions, interruption handling, and duplicate-playback guard | NOT STARTED | Pending | — |
 | P4-05 | Collectible event integration and reusable music UI components | NOT STARTED | Pending | — |

@@ -145,3 +145,7 @@
 - Added a single-player local provider, typed playback state, queue manager, serialized playback controller, missing-asset error handling, and fake-provider tests. Added the Expo SDK 54 compatible `expo-asset` peer explicitly after the optional peer resolved to version 58 and broke bundling.
 - Verification: TypeScript passed; all 27 tests passed; `npx expo install --check` passed; web, Android, and iOS bundle exports passed. Real audio playback remains untested because the demo catalogue has no recordings.
 - Commit: `e556b2f` — `feat(music): add local playback provider architecture`; push succeeded and `origin/main` was verified at the same hash. P4-01 is PUSHED. Audio playback itself awaits original or licensed recordings.
+
+## 2026-12-04 — Attributed music catalogue started
+
+- Began P4-02 by making the creator and recording provenance explicit for every demo catalogue entry. Audio asset availability will remain a separate field and is handled in P4-03.
