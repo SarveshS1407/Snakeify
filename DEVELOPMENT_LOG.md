@@ -35,3 +35,10 @@
 - Verification: TypeScript passed; 6 tests passed; Expo public config passed; web export passed; `git diff --check` passed.
 - Commit: `e98e853` — `feat(ui): establish Snakeify design system`; push verified on `main`.
 - Current task: P1-04 — animated splash screen (IN PROGRESS).
+
+
+## 2026-12-04 — Expo SDK compatibility correction
+
+- `npx expo install --check` detected that the pinned React Native 0.81.4 is below the SDK 54 expected patch, 0.81.5.
+- Reopened P1-02 before changing dependencies; exact finding and correction are tracked in `PROJECT_STATUS.md`.
+- Fix and verification: in progress.
