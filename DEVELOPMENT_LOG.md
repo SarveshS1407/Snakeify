@@ -33,5 +33,5 @@
 - Verification: repository inspection and remote branch check passed. Tracker commit: `6145b96` — `docs: add Snakeify Phase 1 progress tracker`.
 - P1-03 design system: centralized design tokens and added reusable UI components.
 - Verification: TypeScript passed; 6 tests passed; Expo public config passed; web export passed; `git diff --check` passed.
-- Commit and push: pending.
-- Current task: P1-04 — animated splash screen.
+- Commit: `e98e853` — `feat(ui): establish Snakeify design system`; push verified on `main`.
+- Current task: P1-04 — animated splash screen (IN PROGRESS).

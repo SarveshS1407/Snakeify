@@ -3,7 +3,7 @@
 Overall Phase: Phase 1 — Project Foundation, Design System & Mobile Application Shell
 Current Milestone: P1-04 — Animated splash screen
 Overall Progress: 25% (3/12 verified tasks)
-Implementation Progress: 25% verified; 0 implemented but unverified; 3 partial tasks in progress
+Implementation Progress: 25% verified; 0 implemented but unverified; 4 tasks in progress
 
 Progress is calculated as verified task count divided by 12. A task is counted only after its relevant checks pass; PUSHED rows include verification and a remote commit check.
 
@@ -11,8 +11,8 @@ Progress is calculated as verified task count divided by 12. A task is counted o
 | --- | --- | --- | --- | --- |
 | P1-01 | Repository inspection | PUSHED | Clean `main`; authenticated GitHub; remote `main` verified | `8c5d034` |
 | P1-02 | Expo configuration and TypeScript | PUSHED | TypeScript, Expo config, and web export passed | `d48ea6f` |
-| P1-03 | Global design system and reusable UI | VERIFIED | TypeScript, 6 tests, Expo config, web export, and diff check passed | Pending commit |
-| P1-04 | Animated splash screen | NOT STARTED | Pending | — |
+| P1-03 | Global design system and reusable UI | PUSHED | TypeScript, 6 tests, Expo config, web export, and diff check passed; remote verified | `e98e853` |
+| P1-04 | Animated splash screen | IN PROGRESS | Starting after design system milestone | — |
 | P1-05 | Premium home screen | IN PROGRESS | Existing dashboard is partial; Phase 1 layout and interactions remain | — |
 | P1-06 | Expo Router navigation | NOT STARTED | Router and screen navigation not configured | — |
 | P1-07 | Game setup screen | NOT STARTED | Setup/configuration screen not implemented; existing game screen is prior work | — |
