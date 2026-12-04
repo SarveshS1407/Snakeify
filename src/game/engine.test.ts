@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createGame, isOpposite, placeFood, step, turn, type GameState } from './engine.ts';
+import { createGame, isOpposite, OVERDRIVE_OBSTACLES, placeFood, step, turn, type GameState } from './engine.ts';
 
 test('initial game starts with a three segment snake and food outside it', () => {
   const game = createGame(() => 0);
@@ -62,6 +62,22 @@ test('mode state filters invalid obstacles and ends a run on obstacle collision'
   assert.deepEqual(game.obstacles, [{ x: 9, y: 9 }]);
   assert.equal(game.food?.x === 9 && game.food.y === 9, false);
   assert.equal(step(game, 'right').alive, false);
+});
+
+test('Overdrive defaults to a safe obstacle field and score bonus', () => {
+  const game = createGame(() => 0, { mode: 'overdrive' });
+  assert.equal(game.scoreMultiplier, 1.5);
+  assert.deepEqual(game.obstacles, OVERDRIVE_OBSTACLES);
+  assert.equal(game.obstacles.some((obstacle) => game.snake.some((segment) => segment.x === obstacle.x && segment.y === obstacle.y)), false);
+  assert.equal(game.obstacles.some((obstacle) => game.food?.x === obstacle.x && game.food.y === obstacle.y), false);
+  const scored = step({ ...game, food: { x: 9, y: 9 } }, 'right', () => 0.99);
+  assert.equal(scored.score, 15);
+});
+
+test('Overdrive callers can explicitly override the default field and multiplier', () => {
+  const game = createGame(() => 0, { mode: 'overdrive', obstacles: [], scoreMultiplier: 2 });
+  assert.deepEqual(game.obstacles, []);
+  assert.equal(game.scoreMultiplier, 2);
 });
 
 test('score multiplier changes food scoring while preserving mode state', () => {

@@ -8,9 +8,9 @@ import { MusicCollectibleBanner } from '../components/MusicCollectibleBanner';
 import { ThemeSnakeSegment } from '../components/ThemeSnakeSegment';
 import { PulseStatusBanner } from '../components/PulseStatusBanner';
 import { BOARD_SIZE, createGame, step, turn, type Direction, type GameState, type Point } from '../game/engine';
-import { getTickDurationMs } from '../game/difficulty';
 import { advanceFixedTicks } from '../game/fixedTick';
-import { getPulseEvent, getPulseSpeedMultiplier } from '../game/pulse';
+import { getPulseEvent } from '../game/pulse';
+import { getModeTickDurationMs } from '../game/modeRules';
 import { useGameStore } from '../stores/gameStore';
 import { useSettingsStore } from '../stores/settingsStore';
 import { musicCatalogue } from '../music/catalogue';
@@ -71,7 +71,7 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
     const animate = (timestamp: number) => {
       if (previousTimestamp !== null) {
         const elapsed = timestamp - previousTimestamp;
-        const tickDuration = getTickDurationMs(difficulty, game.score) * getPulseSpeedMultiplier(pulseState.current);
+        const tickDuration = getModeTickDurationMs(mode, difficulty, game.score, pulseState.current);
         const advance = advanceFixedTicks(elapsed, remainderMs, tickDuration);
         remainderMs = advance.remainderMs;
         if (advance.tickCount > 0) {
@@ -89,7 +89,7 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
     };
     frameId = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(frameId);
-  }, [difficulty, game.alive, game.score, running]);
+  }, [difficulty, game.alive, game.score, mode, running]);
 
   useEffect(() => {
     if (game.alive || recorded.current) return;

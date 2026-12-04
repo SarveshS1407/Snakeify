@@ -7,6 +7,14 @@ export type Direction = 'up' | 'down' | 'left' | 'right';
 export type GameMode = 'classic' | 'pulse' | 'overdrive';
 export type Difficulty = 'easy' | 'normal' | 'hard';
 export type GameConfig = { mode?: GameMode; obstacles?: Point[]; scoreMultiplier?: number };
+export const OVERDRIVE_OBSTACLES: Point[] = [
+  { x: 4, y: 4 },
+  { x: 13, y: 4 },
+  { x: 4, y: 13 },
+  { x: 13, y: 13 },
+  { x: 9, y: 4 },
+  { x: 9, y: 14 },
+];
 export type GameState = {
   snake: Point[];
   food: Point | null;
@@ -53,18 +61,19 @@ export function placeFood(snake: Point[], random: () => number = Math.random, ob
 
 export function createGame(random: () => number = Math.random, config: GameConfig = {}): GameState {
   const snake = [{ x: 8, y: 9 }, { x: 7, y: 9 }, { x: 6, y: 9 }];
-  const obstacles = (config.obstacles ?? []).filter((point, index, points) => {
+  const mode = config.mode ?? 'classic';
+  const configuredObstacles = config.obstacles ?? (mode === 'overdrive' ? OVERDRIVE_OBSTACLES : []);
+  const obstacles = configuredObstacles.filter((point, index, points) => {
     const insideBoard = point.x >= 0 && point.y >= 0 && point.x < BOARD_SIZE && point.y < BOARD_SIZE;
     const overlapsSnake = snake.some((segment) => segment.x === point.x && segment.y === point.y);
     const duplicate = points.findIndex((candidate) => candidate.x === point.x && candidate.y === point.y) !== index;
     return insideBoard && !overlapsSnake && !duplicate;
   });
-  const scoreMultiplier = config.scoreMultiplier ?? 1;
+  const scoreMultiplier = config.scoreMultiplier ?? (mode === 'overdrive' ? 1.5 : 1);
   if (!Number.isFinite(scoreMultiplier) || scoreMultiplier < 0) {
     throw new RangeError('Score multiplier must be a finite non-negative number.');
   }
   const food = placeFood(snake, random, obstacles);
-  const mode = config.mode ?? 'classic';
   return {
     snake,
     food,
