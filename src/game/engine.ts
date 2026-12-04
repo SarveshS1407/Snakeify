@@ -40,7 +40,11 @@ export function placeFood(snake: Point[], random: () => number = Math.random, ob
       if (!occupiedBySnake && !blockedByObstacle) empty.push({ x, y });
     }
   }
-  return empty[Math.floor(random() * empty.length)] ?? null;
+  const suppliedRandom = random();
+  const boundedRandom = Number.isFinite(suppliedRandom)
+    ? Math.min(1 - Number.EPSILON, Math.max(0, suppliedRandom))
+    : 0;
+  return empty[Math.floor(boundedRandom * empty.length)] ?? null;
 }
 
 export function createGame(random: () => number = Math.random, config: GameConfig = {}): GameState {

@@ -131,3 +131,9 @@
 - Added typed mode/obstacle/multiplier configuration, obstacle-aware food placement, no-food full-board handling, obstacle collision, and multiplier scoring.
 - Verification: TypeScript passed; all 20 tests passed; web, Android, and iOS exports passed; `git diff --check` passed.
 - Commit: `c021db0` — `feat(game): add mode obstacles and scoring modifiers`; push succeeded and `origin/main` was verified at the same hash. P3-04 is PUSHED.
+
+## 2026-12-04 — Engine edge-case coverage started
+
+- Began P3-05 to test random bounds, tail-vacating movement, full-board behavior, and repeatable seeded transitions.
+- Added deterministic tests for out-of-range RNG values, tail-vacating movement, full-board completion, and repeatable state transitions. Food placement now clamps injected random values to valid indices.
+- Verification: TypeScript passed; all 24 engine/scheduler/catalogue tests passed; web, Android, and iOS exports passed; `git diff --check` passed.

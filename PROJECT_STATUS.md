@@ -1,10 +1,10 @@
 # SNAKEIFY — DEVELOPMENT STATUS
 
 Overall Phase: Phase 3 — Game Engine
-Current Milestone: P3-04 — Engine mode and obstacle integration
-Whole-Project Progress: 16.1% (9/56 verified tasks)
+Current Milestone: P3-05 — Expanded deterministic engine tests
+Whole-Project Progress: 17.9% (10/56 verified tasks)
 Phase 1 Progress: 50.0% (6/12 verified tasks)
-Implementation Progress: 16.1% verified; 7 implemented tasks blocked on live runtime/asset availability
+Implementation Progress: 17.9% verified; 7 implemented tasks blocked on live runtime/asset availability
 
 Scope expanded on 2026-12-04 per the full-game master prompt. Whole-project progress is verified tasks divided by 56 tracked tasks; Phase 1 progress remains verified Phase 1 tasks divided by 12. Existing phase progress is preserved. A task is counted only after relevant checks pass; PUSHED rows require a remote commit check.
 
@@ -55,7 +55,7 @@ All new tasks begin NOT STARTED unless noted. Phase 1 rows above remain the sour
 | P3-02 | Core movement, turn rules, food, growth, collision, and scoring | PUSHED | Existing six engine tests pass; remote commit verified | `697911d` |
 | P3-03 | Pause, resume, restart, difficulty progression, and single-loop lifecycle | BLOCKED | Pause/resume overlay, restart lifecycle, score-based speed progression, and animation-frame cleanup implemented; TypeScript, 16 tests, and all-platform export pass; live controls remain unverified due blank preview; commit is pushed | `94189db` |
 | P3-04 | Engine state integration for obstacles and mode modifiers | PUSHED | Pure state carries mode, obstacles, and configurable multiplier; obstacle collisions and food exclusion tested; TypeScript, 20 tests, and all-platform export pass; remote verified | `c021db0` |
-| P3-05 | Expanded deterministic engine test coverage | NOT STARTED | Pending | — |
+| P3-05 | Expanded deterministic engine test coverage | VERIFIED | Added random-bound, tail-cell, full-board, and seeded repeatability coverage; TypeScript, 24 tests, and all-platform export pass | — |
 
 ### Phase 4 — Music system
 

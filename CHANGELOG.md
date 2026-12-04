@@ -26,3 +26,4 @@
 - Added Classic pause/resume controls, a resume overlay, and gradual score-based speed progression with a minimum tick duration.
 - Pause/resume runtime verification is blocked by the blank local preview.
 - Extended engine state with mode, obstacle, and score multiplier configuration; obstacles collide and exclude food, and a full board no longer places food on an occupied cell.
+- Expanded deterministic engine tests for RNG bounds, tail-vacating turns, full-board completion, and repeatable seeded transitions.
