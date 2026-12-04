@@ -12,6 +12,6 @@ Snakeify is an Expo React Native app written in TypeScript. `App.tsx` coordinate
 
 Music playback will sit behind a provider abstraction so local playback and future catalogue sources remain decoupled from gameplay. A theme layer will expose semantic colors and mode-specific visual tokens.
 
-## Planned state and persistence
+## State and persistence
 
-React state currently coordinates the active session and screen. Durable scores and preferences will move to SQLite once the game data model is established.
+React state coordinates the active session and screen. `src/storage/stats.ts` initializes a local SQLite database, records completed Classic sessions, and reads aggregate best score and games played for the dashboard.

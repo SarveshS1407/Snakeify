@@ -8,6 +8,11 @@
     "splash": {
       "backgroundColor": "#10110f"
     },
-    "assetBundlePatterns": ["**/*"]
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "plugins": [
+      "expo-sqlite"
+    ]
   }
 }

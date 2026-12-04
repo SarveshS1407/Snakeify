@@ -14,4 +14,12 @@
 - Added a game screen with swipe and button controls, restart flow, and score display.
 - Verification: `npm run typecheck`, `npm test` (6 passing engine tests), `npx expo export --platform web`, and `git diff --check` passed.
 - Commit: `697911d` — `feat(game): implement playable Classic mode`.
-- Remaining: persist scores and session statistics; add music and theme systems.
+- Remaining: add music provider and visual theme variants.
+
+## 2026-12-04 — Persistent game statistics
+
+- Added SQLite storage for completed Classic games and dashboard aggregates for best score and games played.
+- Added the Expo SQLite config plugin.
+- Verification: `npm run typecheck`, `npm test` (6 passing engine tests), `npx expo config --type public`, `npx expo export --platform web`, and `git diff --check` passed.
+- Commit: pending.
+- Remaining: add music provider and visual theme variants.

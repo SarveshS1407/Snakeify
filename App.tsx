@@ -2,6 +2,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View, type NativeTouchEvent } from 'react-native';
 import { BOARD_SIZE, createGame, step, turn, type Direction, type GameState, type Point } from './src/game/engine';
+import { readGameStats, saveGameResult, type GameStats } from './src/storage/stats';
 
 const colors = {
   background: '#10110f',
@@ -15,12 +16,27 @@ export default function App() {
   const [screen, setScreen] = useState<'home' | 'game'>('home');
   const [game, setGame] = useState<GameState>(() => createGame());
   const [running, setRunning] = useState(false);
+  const [stats, setStats] = useState<GameStats>({ bestScore: 0, gamesPlayed: 0 });
+  const sessionRecorded = useRef(false);
   const direction = useRef<Direction>('right');
   const touchStart = useRef<Point | null>(null);
 
   useEffect(() => {
+    void readGameStats().then(setStats).catch((error: unknown) => console.warn('Could not load Snakeify stats.', error));
+  }, []);
+
+  useEffect(() => {
     if (!game.alive) setRunning(false);
   }, [game.alive]);
+
+  useEffect(() => {
+    if (screen !== 'game' || game.alive || sessionRecorded.current) return;
+    sessionRecorded.current = true;
+    void saveGameResult(game.score)
+      .then(readGameStats)
+      .then(setStats)
+      .catch((error: unknown) => console.warn('Could not save Snakeify game result.', error));
+  }, [game.alive, game.score, screen]);
 
   useEffect(() => {
     if (!running) return undefined;
@@ -34,6 +50,7 @@ export default function App() {
 
   const startGame = () => {
     direction.current = 'right';
+    sessionRecorded.current = false;
     setGame(createGame());
     setScreen('game');
     setRunning(true);
@@ -140,11 +157,11 @@ export default function App() {
       </View>
 
       <View style={styles.statsRow}>
-        <View style={styles.stat}><Text style={styles.statValue}>00</Text><Text style={styles.statLabel}>BEST SCORE</Text></View>
+        <View style={styles.stat}><Text style={styles.statValue}>{stats.bestScore.toString().padStart(2, '0')}</Text><Text style={styles.statLabel}>BEST SCORE</Text></View>
         <View style={styles.statDivider} />
-        <View style={styles.stat}><Text style={styles.statValue}>0</Text><Text style={styles.statLabel}>GAMES PLAYED</Text></View>
+        <View style={styles.stat}><Text style={styles.statValue}>{stats.gamesPlayed}</Text><Text style={styles.statLabel}>GAMES PLAYED</Text></View>
         <View style={styles.statDivider} />
-        <View style={styles.stat}><Text style={styles.statValue}>—</Text><Text style={styles.statLabel}>TOP MODE</Text></View>
+        <View style={styles.stat}><Text style={styles.statValue}>{stats.gamesPlayed > 0 ? 'CLASSIC' : '—'}</Text><Text style={styles.statLabel}>TOP MODE</Text></View>
       </View>
 
       <View style={styles.footer}><Text style={styles.footerText}>TAKE IT ONE BITE AT A TIME</Text><Text style={styles.footerMark}>✳</Text></View>

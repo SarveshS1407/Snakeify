@@ -32,3 +32,6 @@ Use the Expo Go app to scan the QR code, or run `npm run ios` / `npm run android
 - Playable grid-based snake game with food, score, and wall/self collision rules
 - Swipe gestures and on-screen direction buttons
 - Restart flow after a game ends
+- Local SQLite persistence for best score and games played
+
+For a self-hosted web build, serve the app with `Cross-Origin-Embedder-Policy: credentialless` and `Cross-Origin-Opener-Policy: same-origin` headers to support SQLite's WebAssembly worker. The included Metro config adds these headers to the Expo development server.
