@@ -83,3 +83,9 @@
 - Verification: TypeScript passed; 6 engine tests passed; web, Android, and iOS Expo exports passed. Runtime display could not be verified because the local browser preview renders blank on both attempted ports.
 - Commit: `5d8dc7a` — `feat(stats): show persisted game history`; push succeeded and `origin/main` was verified at the same hash. P1-08 remains BLOCKED and is not counted as verified.
 - Current task: P1-08 — BLOCKED pending a working runtime preview or device test.
+
+## 2026-12-04 — Profile screen started
+
+- Marked P1-09 IN PROGRESS before inspecting profile implementation. Added editable local player name, live game summaries, available skin presets, settings shortcut, and a Home avatar initial tied to profile state.
+- Verification: TypeScript passed; 6 engine tests passed; all-platform Expo export passed. The screen runtime remains blocked by the blank local browser preview recorded under P1-07/P1-08.
+- Current task: P1-09 — BLOCKED pending a working runtime preview or device test.

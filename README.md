@@ -35,6 +35,7 @@ Use the Expo Go app to scan the QR code, or run `npm run ios` / `npm run android
 - SQLite game history with personal best, games played, food collected, and recent sessions
 - Playable Classic game route using the existing grid-based Snake engine; Pulse and Overdrive remain unavailable while their rules are being built
 - Total playtime remains unreported until session duration tracking is implemented
+- Local profile with editable display name, real game summaries, and available skin presets
 
 - Animated branded startup transition with ambient particles
 

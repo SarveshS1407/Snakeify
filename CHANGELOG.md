@@ -14,3 +14,5 @@
 - Pulse and Overdrive remain unavailable in setup until their gameplay rules are implemented. Live setup interaction verification is blocked by a blank local browser preview.
 - Replaced the statistics placeholder with SQLite-backed best score, games played, food count, best mode, and five recent runs; playtime remains explicitly unavailable until session duration is recorded.
 - Statistics screen runtime verification is blocked by the same blank local browser preview.
+- Replaced the profile preview with a local editable player name, real game summaries, available skin presets, and a settings shortcut; the home avatar now reflects the player's initial.
+- Profile runtime verification is blocked by the same blank local browser preview.

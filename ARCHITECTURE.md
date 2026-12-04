@@ -32,7 +32,7 @@ The native splash uses the shared dark background. `app/_layout.tsx` keeps it vi
 
 - `/` — Home tab.
 - `/stats` — Statistics aggregates and recent sessions from SQLite.
-- `/profile` — Profile preview.
+- `/profile` — Local player name, game summaries, available skin presets, and settings shortcut.
 - `/setup` — Persisted mode, difficulty, skin, and audio preference configuration.
 - `/game` — Existing Classic game engine screen; other modes are unavailable until their rules are implemented.
 - `/settings` — Labeled preferences placeholder, to be implemented in P1-10.

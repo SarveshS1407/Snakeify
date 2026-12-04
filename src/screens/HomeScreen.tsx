@@ -13,9 +13,10 @@ const modeOptions: { id: GameModeId; title: string; description: string; accent:
   { id: 'overdrive', title: 'Overdrive', description: 'A faster challenge for sharp reflexes.', accent: '#FF9A68' },
 ];
 
-export function HomeScreen({ stats, selectedMode, onSelectMode, onPlay, onProfile }: {
+export function HomeScreen({ stats, selectedMode, playerInitial, onSelectMode, onPlay, onProfile }: {
   stats: GameStats;
   selectedMode: GameModeId;
+  playerInitial: string;
   onSelectMode: (mode: GameModeId) => void;
   onPlay: () => void;
   onProfile: () => void;
@@ -28,7 +29,7 @@ export function HomeScreen({ stats, selectedMode, onSelectMode, onPlay, onProfil
         <View style={styles.header}>
           <SnakeifyLogo />
           <Pressable onPress={onProfile} accessibilityRole="button" accessibilityLabel="Open profile" style={styles.avatar}>
-            <Text style={styles.avatarText}>S</Text>
+            <Text style={styles.avatarText}>{playerInitial}</Text>
           </Pressable>
         </View>
 

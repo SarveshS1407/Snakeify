@@ -1,7 +1,7 @@
 # SNAKEIFY — DEVELOPMENT STATUS
 
 Overall Phase: Phase 1 — Project Foundation, Design System & Mobile Application Shell
-Current Milestone: P1-07 — Game setup screen
+Current Milestone: P1-09 — Profile screen
 Whole-Project Progress: 12.5% (7/56 verified tasks)
 Phase 1 Progress: 50.0% (6/12 verified tasks)
 Implementation Progress: 12.5% verified; 3 tasks in progress
@@ -18,7 +18,7 @@ Scope expanded on 2026-12-04 per the full-game master prompt. Whole-project prog
 | P1-06 | Expo Router navigation | PUSHED | TypeScript, 6 tests, SDK check, config, and web/Android/iOS exports passed. Browser verified Home/Stats/Profile tabs, Play → Setup → Home back, and Profile → Settings → Profile back; remote main verified | `064f58c` |
 | P1-07 | Game setup screen | BLOCKED | TypeScript, 6 engine tests, Expo SDK check, and web/Android/iOS exports pass; browser app renders blank on ports 8084 and 8085, so setup interactions/runtime are unverified; implementation commit is pushed | `8ab8ca4` |
 | P1-08 | Statistics screen foundation | BLOCKED | SQLite-backed best score, games, food count, and recent sessions implemented; TypeScript, 6 engine tests, and all-platform export pass; live browser runtime renders blank so UI remains unverified; commit is pushed | `5d8dc7a` |
-| P1-09 | Profile screen | NOT STARTED | Pending | — |
+| P1-09 | Profile screen | BLOCKED | Editable persisted player name, real game summaries, available skin presets, and settings shortcut implemented; TypeScript, 6 engine tests, and all-platform export pass; runtime renders blank | — |
 | P1-10 | Settings and preferences persistence | IN PROGRESS | Game statistics persist; user preference settings remain | — |
 | P1-11 | Responsive layout verification | NOT STARTED | Web bundle passed; device-size and safe-area review pending | — |
 | P1-12 | Final testing and audit | NOT STARTED | Phase completion checks pending | — |

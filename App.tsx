@@ -11,6 +11,7 @@ import { SnakeifyLogo } from './src/components/SnakeifyLogo';
 import { StatCard } from './src/components/StatCard';
 import { AnimatedSplashScreen } from './src/components/AnimatedSplashScreen';
 import { HomeScreen } from './src/screens/HomeScreen';
+import { useProfileStore } from './src/stores/profileStore';
 import { GamePlaceholderScreen } from './src/screens/GamePlaceholderScreen';
 import { ProfilePlaceholderScreen } from './src/screens/ProfilePlaceholderScreen';
 import type { GameModeId } from './src/components/ModeCard';
@@ -27,6 +28,7 @@ export default function App() {
   const [game, setGame] = useState<GameState>(() => createGame());
   const [running, setRunning] = useState(false);
   const [stats, setStats] = useState<GameStats>(EMPTY_GAME_STATS);
+  const displayName = useProfileStore((state) => state.displayName);
   const [appReady, setAppReady] = useState(false);
   const [showSplash, setShowSplash] = useState(true);
   const sessionRecorded = useRef(false);
@@ -167,6 +169,7 @@ export default function App() {
       <HomeScreen
         stats={stats}
         selectedMode={selectedMode}
+      playerInitial={displayName.trim().charAt(0).toUpperCase() || 'P'}
         onSelectMode={setSelectedMode}
         onPlay={() => setScreen('game-placeholder')}
         onProfile={() => setScreen('profile-placeholder')}
