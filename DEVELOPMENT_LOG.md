@@ -81,4 +81,5 @@
 
 - Added SQLite-backed statistics aggregates and five recent sessions, plus a dedicated statistics screen with truthful unavailable states for playtime.
 - Verification: TypeScript passed; 6 engine tests passed; web, Android, and iOS Expo exports passed. Runtime display could not be verified because the local browser preview renders blank on both attempted ports.
+- Commit: `5d8dc7a` — `feat(stats): show persisted game history`; push succeeded and `origin/main` was verified at the same hash. P1-08 remains BLOCKED and is not counted as verified.
 - Current task: P1-08 — BLOCKED pending a working runtime preview or device test.
