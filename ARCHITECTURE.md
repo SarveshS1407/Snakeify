@@ -10,7 +10,7 @@ Snakeify is an Expo React Native app written in TypeScript. Expo Router owns nav
 
 ## Music and theme systems
 
-`src/music/catalogue.ts` holds 20 original Snakeify demo metadata entries, typed moods/themes, and pure search/filter logic. Entries include no audio files and are explicitly labeled as demo metadata. `src/music/types.ts` defines the provider and playback snapshot contract; `LocalMusicProvider` wraps one Expo Audio player and reports when a selected track has no asset; `MusicQueueManager` chooses tracks without immediate repeats; and `PlaybackController` serializes selections to prevent stale loads from starting duplicate playback. The provider is independent of gameplay. Spotify playback is disabled by policy. A theme layer will expose semantic colors and mode-specific visual tokens.
+`src/music/catalogue.ts` holds 20 original Snakeify demo metadata entries, typed moods/themes, and pure search/filter logic. Each explicitly attributes the metadata to Snakeify Studio and states that no recording is included. `src/music/types.ts` defines the provider and playback snapshot contract; `LocalMusicProvider` wraps one Expo Audio player and reports when a selected track has no asset; `MusicQueueManager` chooses tracks without immediate repeats; and `PlaybackController` serializes selections to prevent stale loads from starting duplicate playback. The provider is independent of gameplay. Spotify playback is disabled by policy. A theme layer will expose semantic colors and mode-specific visual tokens.
 
 ## State and persistence
 

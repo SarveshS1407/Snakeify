@@ -62,7 +62,7 @@ All new tasks begin NOT STARTED unless noted. Phase 1 rows above remain the sour
 | ID | Development Task | Status | Verification | Commit |
 | --- | --- | --- | --- | --- |
 | P4-01 | Provider interface, catalogue, metadata, queue, and playback controller | PUSHED | TypeScript, 27 tests, Expo SDK compatibility, and web/Android/iOS bundle exports pass; real playback awaits audio assets; remote main verified | `e556b2f` |
-| P4-02 | Catalogue of at least 20 fully attributed sample tracks | IN PROGRESS | Auditing provenance fields and adding coverage for all 20 catalogue records | — |
+| P4-02 | Catalogue of at least 20 fully attributed sample tracks | VERIFIED | All 20 entries declare creator, original metadata provenance, and no recording included; TypeScript, 27 tests, SDK check, and web/Android/iOS exports pass | — |
 | P4-03 | Original or properly licensed audio and artwork assets | NOT STARTED | Pending | — |
 | P4-04 | Playback controls, transitions, interruption handling, and duplicate-playback guard | NOT STARTED | Pending | — |
 | P4-05 | Collectible event integration and reusable music UI components | NOT STARTED | Pending | — |

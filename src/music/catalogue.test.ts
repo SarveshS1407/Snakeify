@@ -5,7 +5,9 @@ import { filterTracks, musicCatalogue } from './catalogue.ts';
 test('catalogue contains twenty clearly identified original demo entries', () => {
   assert.equal(musicCatalogue.length, 20);
   assert.ok(musicCatalogue.every((track) => track.audioAsset === null));
-  assert.ok(musicCatalogue.every((track) => track.attribution.startsWith('Original Snakeify demo metadata')));
+  assert.ok(musicCatalogue.every((track) => track.attribution.creator === 'Snakeify Studio'));
+  assert.ok(musicCatalogue.every((track) => track.attribution.metadata === 'Original Snakeify demo metadata'));
+  assert.ok(musicCatalogue.every((track) => track.attribution.recording === 'Not included'));
 });
 
 test('catalogue search matches title, artist, and album without case sensitivity', () => {
