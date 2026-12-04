@@ -8,9 +8,9 @@ Snakeify is an Expo React Native app written in TypeScript. Expo Router owns nav
 
 `src/game/engine.ts` is a pure game-state module. It owns the grid size, snake segments, direction rules, food placement, score updates, wall/self/obstacle collision checks, mode, and score multiplier. Food avoids both the snake and configured obstacles; a full board produces no food instead of placing it on an occupied cell. `src/game/fixedTick.ts` converts animation-frame elapsed time into deterministic simulation ticks and caps catch-up at five steps after a delayed frame. `src/game/difficulty.ts` maps the selected difficulty and score to a bounded tick duration. The game screen owns the requestAnimationFrame lifecycle and cancels it on pause/game over/unmount. Engine, scheduler, and speed progression behavior are covered by Node's built-in test runner.
 
-## Planned music and theme systems
+## Music and theme systems
 
-`src/music/catalogue.ts` holds 20 original Snakeify demo metadata entries, typed moods/themes, and pure search/filter logic. Entries include no audio files and are explicitly labeled as demo metadata. Music playback will sit behind a provider abstraction so licensed local playback and future authorized catalogue sources remain decoupled from gameplay. Spotify playback is disabled by policy. A theme layer will expose semantic colors and mode-specific visual tokens.
+`src/music/catalogue.ts` holds 20 original Snakeify demo metadata entries, typed moods/themes, and pure search/filter logic. Entries include no audio files and are explicitly labeled as demo metadata. `src/music/types.ts` defines the provider and playback snapshot contract; `LocalMusicProvider` wraps one Expo Audio player and reports when a selected track has no asset; `MusicQueueManager` chooses tracks without immediate repeats; and `PlaybackController` serializes selections to prevent stale loads from starting duplicate playback. The provider is independent of gameplay. Spotify playback is disabled by policy. A theme layer will expose semantic colors and mode-specific visual tokens.
 
 ## State and persistence
 

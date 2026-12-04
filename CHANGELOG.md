@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added an Expo Audio local provider boundary, playback queue/controller, missing-asset handling, and queue/controller tests. The catalogue still has no recordings, so audible playback is not yet available.
 - Initialized the Expo and TypeScript mobile app.
 - Added the Snakeify dashboard and project setup documentation.
 - Added playable Classic mode with grid movement, food, scoring, touch controls, and collision handling.

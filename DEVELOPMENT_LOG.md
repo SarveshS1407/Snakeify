@@ -138,3 +138,10 @@
 - Added deterministic tests for out-of-range RNG values, tail-vacating movement, full-board completion, and repeatable state transitions. Food placement now clamps injected random values to valid indices.
 - Verification: TypeScript passed; all 24 engine/scheduler/catalogue tests passed; web, Android, and iOS exports passed; `git diff --check` passed.
 - Commit: `186a77f` — `test(game): cover deterministic edge cases`; push succeeded and `origin/main` was verified at the same hash. P3-05 is PUSHED.
+
+## 2026-12-04 — Local music provider started
+
+- Began P4-01 with an SDK-compatible Expo Audio local playback boundary. Official Expo Audio docs confirm local asset playback and direct player lifecycle APIs; authorized Spotify functionality remains disabled.
+- Added a single-player local provider, typed playback state, queue manager, serialized playback controller, missing-asset error handling, and fake-provider tests. Added the Expo SDK 54 compatible `expo-asset` peer explicitly after the optional peer resolved to version 58 and broke bundling.
+- Verification: TypeScript passed; all 27 tests passed; `npx expo install --check` passed; web, Android, and iOS bundle exports passed. Real audio playback remains untested because the demo catalogue has no recordings.
+- P4-01 is VERIFIED before commit; commit and push records will be appended after remote verification.

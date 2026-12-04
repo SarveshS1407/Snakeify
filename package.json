@@ -9,10 +9,12 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test src/game/engine.test.ts src/game/fixedTick.test.ts src/game/difficulty.test.ts src/music/catalogue.test.ts"
+    "test": "node --experimental-strip-types --test src/game/engine.test.ts src/game/fixedTick.test.ts src/game/difficulty.test.ts src/music/catalogue.test.ts src/music/musicSystem.test.ts"
   },
   "dependencies": {
     "expo": "~54.0.0",
+    "expo-asset": "~12.0.14",
+    "expo-audio": "~1.1.1",
     "expo-constants": "~18.0.14",
     "expo-linking": "~8.0.12",
     "expo-router": "~6.0.24",
