@@ -90,3 +90,9 @@
 - Verification: TypeScript passed; 6 engine tests passed; all-platform Expo export passed. The screen runtime remains blocked by the blank local browser preview recorded under P1-07/P1-08.
 - Commit: `31a3f76` — `feat(profile): add local player profile`; push succeeded and `origin/main` was verified at the same hash. P1-09 remains BLOCKED and is not counted as verified.
 - Current task: P1-09 — BLOCKED pending a working runtime preview or device test.
+
+## 2026-12-04 — Settings and preference persistence started
+
+- Replaced the settings placeholder with four SQLite-persisted toggles for sound effects, background music, vibration, and visual effects. Controls stay disabled until saved preferences hydrate.
+- Verification: TypeScript passed; 6 engine tests passed; web, Android, and iOS Expo exports passed. Live interaction remains blocked by the blank local browser preview.
+- Current task: P1-10 — BLOCKED pending a working runtime preview or device test.

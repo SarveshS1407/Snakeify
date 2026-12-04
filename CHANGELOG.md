@@ -16,3 +16,5 @@
 - Statistics screen runtime verification is blocked by the same blank local browser preview.
 - Replaced the profile preview with a local editable player name, real game summaries, available skin presets, and a settings shortcut; the home avatar now reflects the player's initial.
 - Profile runtime verification is blocked by the same blank local browser preview.
+- Added a settings screen with persistent sound, background music, vibration, and visual effects switches; preferences remain clearly separate from audio and haptic playback features still in development.
+- Settings interaction verification is blocked by the same blank local browser preview.

@@ -35,7 +35,7 @@ The native splash uses the shared dark background. `app/_layout.tsx` keeps it vi
 - `/profile` — Local player name, game summaries, available skin presets, and settings shortcut.
 - `/setup` — Persisted mode, difficulty, skin, and audio preference configuration.
 - `/game` — Existing Classic game engine screen; other modes are unavailable until their rules are implemented.
-- `/settings` — Labeled preferences placeholder, to be implemented in P1-10.
+- `/settings` — SQLite-persisted sound, background music, vibration, and visual effects preferences.
 
 
 ## Music providers and Spotify boundary
