@@ -2,9 +2,9 @@
 
 Overall Phase: Phase 5 — Theme Engine
 Current Milestone: P5-01 — Six deterministic track-linked theme presets
-Whole-Project Progress: 25.0% (14/56 verified tasks)
+Whole-Project Progress: 26.8% (15/56 verified tasks)
 Phase 1 Progress: 50.0% (6/12 verified tasks)
-Implementation Progress: 25.0% verified; 9 implemented tasks blocked on live runtime/asset availability
+Implementation Progress: 26.8% verified; 9 implemented tasks blocked on live runtime/asset availability
 
 Scope expanded on 2026-12-04 per the full-game master prompt. Whole-project progress is verified tasks divided by 56 tracked tasks; Phase 1 progress remains verified Phase 1 tasks divided by 12. Existing phase progress is preserved. A task is counted only after relevant checks pass; PUSHED rows require a remote commit check.
 
@@ -72,7 +72,7 @@ All new tasks begin NOT STARTED unless noted. Phase 1 rows above remain the sour
 
 | ID | Development Task | Status | Verification | Commit |
 | --- | --- | --- | --- | --- |
-| P5-01 | Six deterministic track-linked visual theme presets | IN PROGRESS | Defining a pure track-to-semantic-theme mapping from the catalogue theme identifiers | — |
+| P5-01 | Six deterministic track-linked visual theme presets | VERIFIED | Six complete semantic palettes map deterministically to catalogue theme IDs; TypeScript, 35 tests, and web/Android/iOS exports pass | — |
 | P5-02 | Theme selection and gameplay visual token mapping | NOT STARTED | Pending | — |
 | P5-03 | 700–1200 ms animated theme transitions | NOT STARTED | Pending | — |
 | P5-04 | Theme rendering across board, snake, collectible, and ambient effects | NOT STARTED | Pending | — |

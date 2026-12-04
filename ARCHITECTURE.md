@@ -22,6 +22,8 @@ Zustand stores under `src/stores/` hold game configuration, player profile, and 
 
 `src/theme/tokens.ts` defines the shared color, type, spacing, radius, elevation, animation, and layout tokens. Shared primitives such as buttons, logo, stats, mode card, ambient background, and settings toggle live under `src/components/`.
 
+`src/theme/musicThemes.ts` defines six deterministic palettes linked to catalogue theme IDs; UI/gameplay mapping and transitions are implemented in later Phase 5 tasks.
+
 ## Startup and splash
 
 The native splash uses the shared dark background. `app/_layout.tsx` keeps it visible until local storage preparation completes (or fails), then the Reanimated overlay reveals the Snakeify mark and fades into the first route. The transition does not wait on a separate fake loading timer.

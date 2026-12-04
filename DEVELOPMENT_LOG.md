@@ -184,3 +184,5 @@
 ## 2026-12-04 — Theme engine started
 
 - Began P5-01 to define deterministic semantic visual tokens for the six themes already assigned to catalogue tracks.
+- Added six complete palettes with semantic background, surface, border, accent, text, food, snake, and ambient-glow tokens, plus pure track-to-palette selectors.
+- Verification: TypeScript passed; all 35 tests passed, including completeness, accent distinctness, catalogue mapping, and deterministic selection; web, Android, and iOS exports passed. P5-01 is VERIFIED before commit; push records follow remote verification.
