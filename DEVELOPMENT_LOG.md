@@ -21,5 +21,5 @@
 - Added SQLite storage for completed Classic games and dashboard aggregates for best score and games played.
 - Added the Expo SQLite config plugin.
 - Verification: `npm run typecheck`, `npm test` (6 passing engine tests), `npx expo config --type public`, `npx expo export --platform web`, and `git diff --check` passed.
-- Commit: pending.
+- Commit: `0f31d52` — `feat(stats): persist scores with SQLite`.
 - Remaining: add music provider and visual theme variants.
