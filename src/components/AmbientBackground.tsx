@@ -1,12 +1,16 @@
-import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { colors } from '../theme/tokens';
+import { useAnimatedThemeColor } from '../theme/useAnimatedThemeColor';
 
-export function AmbientBackground({ children, style, glowColor = colors.primary }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; glowColor?: string }) {
+export function AmbientBackground({ children, style, glowColor = colors.primary, backgroundColor = colors.background }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; glowColor?: string; backgroundColor?: string }) {
+  const backgroundStyle = useAnimatedThemeColor(backgroundColor, 'backgroundColor');
+  const glowStyle = useAnimatedThemeColor(glowColor, 'backgroundColor');
   return (
-    <View style={[styles.container, style]}>
-      <View pointerEvents="none" style={[styles.glow, { backgroundColor: glowColor }]} />
+    <Animated.View style={[styles.container, { backgroundColor }, backgroundStyle, style]}>
+      <Animated.View pointerEvents="none" style={[styles.glow, { backgroundColor: glowColor }, glowStyle]} />
       {children}
-    </View>
+    </Animated.View>
   );
 }
 

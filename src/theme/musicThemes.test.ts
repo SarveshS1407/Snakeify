@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { musicCatalogue } from '../music/catalogue.ts';
 import { getMusicTheme, getSnakeColors, getTrackTheme, musicThemes } from './musicThemes.ts';
+import { themeTransitionDurationMs } from './themeTransition.ts';
 
 test('theme engine defines six complete semantic palettes', () => {
   const requiredTokens = ['background', 'surface', 'surfaceElevated', 'board', 'border', 'primary', 'primarySoft', 'textPrimary', 'textSecondary', 'food', 'snakeHead', 'snakeBody', 'ambientGlow'] as const;
@@ -25,4 +26,8 @@ test('gameplay snake skins keep their identity while using the selected theme co
     assert.deepEqual(getSnakeColors(palette, 'emerald-glow'), { head: palette.snakeHead, body: palette.snakeBody });
   }
   assert.deepEqual(getSnakeColors(musicThemes.ocean, 'shadow'), { head: '#D0D7D2', body: '#828B85' });
+});
+
+test('theme transitions use a restrained duration within the product range', () => {
+  assert.ok(themeTransitionDurationMs >= 700 && themeTransitionDurationMs <= 1200);
 });

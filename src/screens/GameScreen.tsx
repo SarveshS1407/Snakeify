@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View, type NativeTouchEvent } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { AmbientBackground } from '../components/AmbientBackground';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { ScreenHeader } from '../components/ScreenHeader';
@@ -13,6 +14,7 @@ import { musicCatalogue } from '../music/catalogue';
 import { createMusicCollectibleEvent, type MusicCollectibleEvent } from '../music/collectibleEvents';
 import { useMusicPlayback } from '../music/useMusicPlayback';
 import { getMusicTheme, getSnakeColors, getTrackTheme } from '../theme/musicThemes';
+import { useAnimatedThemeColor } from '../theme/useAnimatedThemeColor';
 import { readGameStats, saveGameResult } from '../storage/stats';
 import { colors, layout, radii, spacing, typography } from '../theme/tokens';
 
@@ -36,6 +38,10 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
     ?? null;
   const theme = soundtrack ? getTrackTheme(soundtrack) : getMusicTheme('emerald');
   const snakePalette = getSnakeColors(theme, skin);
+  const boardBackgroundStyle = useAnimatedThemeColor(theme.board, 'backgroundColor');
+  const boardBorderStyle = useAnimatedThemeColor(theme.border, 'borderColor');
+  const accentTextStyle = useAnimatedThemeColor(theme.primary, 'color');
+  const foodBackgroundStyle = useAnimatedThemeColor(theme.food, 'backgroundColor');
 
   useEffect(() => {
     const event = createMusicCollectibleEvent(previousGame.current, game, soundtrack?.id ?? null);
@@ -109,10 +115,10 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
   };
 
   return (
-    <AmbientBackground style={[styles.screen, { backgroundColor: theme.background }]} glowColor={theme.ambientGlow}>
+    <AmbientBackground style={styles.screen} backgroundColor={theme.background} glowColor={theme.ambientGlow}>
       <ScreenHeader theme={theme} title="CLASSIC MODE" onBack={() => { setRunning(false); onBack(); }} right={(
         <View style={styles.headerActions}>
-          <Text style={[styles.score, { color: theme.primary }]}>SCORE {game.score.toString().padStart(2, '0')}</Text>
+          <Animated.Text style={[styles.score, { color: theme.primary }, accentTextStyle]}>SCORE {game.score.toString().padStart(2, '0')}</Animated.Text>
           {game.alive ? <Pressable accessibilityRole="button" accessibilityLabel={running ? 'Pause game' : 'Resume game'} onPress={() => setRunning((active) => !active)} style={[styles.pauseButton, { backgroundColor: theme.surface, borderColor: theme.border }]}>
             <Text style={[styles.pauseText, { color: theme.primarySoft }]}>{running ? 'Ⅱ' : '▶'}</Text>
           </Pressable> : null}
@@ -130,9 +136,9 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
         playing={musicPlayback.snapshot.phase === 'playing'}
       /> : null}
       <View style={styles.boardWrap}>
-        <View style={[styles.board, { backgroundColor: theme.board, borderColor: theme.border }]} onTouchStart={onSwipeStart} onTouchEnd={onSwipeEnd} accessibilityLabel="Snake game board. Swipe to change direction." accessibilityRole="image">
+        <Animated.View style={[styles.board, { backgroundColor: theme.board, borderColor: theme.border }, boardBackgroundStyle, boardBorderStyle]} onTouchStart={onSwipeStart} onTouchEnd={onSwipeEnd} accessibilityLabel="Snake game board. Swipe to change direction." accessibilityRole="image">
           {game.snake.map((segment, index) => <View key={`snake-${index}`} style={[styles.cell, { left: `${(segment.x / BOARD_SIZE) * 100}%`, top: `${(segment.y / BOARD_SIZE) * 100}%`, backgroundColor: index === 0 ? snakePalette.head : snakePalette.body }]} />)}
-          {game.food ? <View style={[styles.cell, styles.food, { left: `${(game.food.x / BOARD_SIZE) * 100}%`, top: `${(game.food.y / BOARD_SIZE) * 100}%`, backgroundColor: theme.food, borderColor: theme.primarySoft }]} /> : null}
+          {game.food ? <Animated.View style={[styles.cell, styles.food, { left: `${(game.food.x / BOARD_SIZE) * 100}%`, top: `${(game.food.y / BOARD_SIZE) * 100}%`, backgroundColor: theme.food, borderColor: theme.primarySoft }, foodBackgroundStyle]} /> : null}
           {!game.alive ? (
             <View style={styles.gameOverOverlay}>
               <Text style={[styles.gameOverTitle, { color: theme.textPrimary }]}>GAME OVER</Text>
@@ -148,7 +154,7 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
               <PrimaryButton title="RESUME RUN  →" onPress={() => setRunning(true)} backgroundColor={theme.primary} textColor={theme.background} />
             </View>
           ) : null}
-        </View>
+        </Animated.View>
       </View>
       <View style={styles.controls}>
         <DirectionButton theme={theme} label="↑" direction="up" onPress={changeDirection} />
