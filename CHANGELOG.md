@@ -25,3 +25,4 @@
 - Added a deterministic fixed-tick accumulator for Classic movement and moved the game loop to animation-frame timing with a five-step catch-up cap.
 - Added Classic pause/resume controls, a resume overlay, and gradual score-based speed progression with a minimum tick duration.
 - Pause/resume runtime verification is blocked by the blank local preview.
+- Extended engine state with mode, obstacle, and score multiplier configuration; obstacles collide and exclude food, and a full board no longer places food on an occupied cell.

@@ -1,9 +1,9 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import type { Difficulty, GameMode } from '../game/engine';
 import { sqliteStateStorage } from '../storage/zustandStorage';
 
-export type GameMode = 'classic' | 'pulse' | 'overdrive';
-export type Difficulty = 'easy' | 'normal' | 'hard';
+export type { Difficulty, GameMode } from '../game/engine';
 export type SnakeSkin = 'classic-green' | 'emerald-glow' | 'shadow';
 
 type GameConfigStore = {

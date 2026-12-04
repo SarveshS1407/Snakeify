@@ -1,4 +1,4 @@
-import type { Difficulty } from '../stores/gameStore';
+import type { Difficulty } from './engine';
 
 const startingTickDuration: Record<Difficulty, number> = { easy: 230, normal: 160, hard: 105 };
 const scoreStep = 50;

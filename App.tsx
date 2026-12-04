@@ -131,7 +131,7 @@ export default function App() {
                 ]}
               />
             ))}
-            <View style={[styles.cell, styles.food, { left: `${(game.food.x / BOARD_SIZE) * 100}%`, top: `${(game.food.y / BOARD_SIZE) * 100}%` }]} />
+            {game.food ? <View style={[styles.cell, styles.food, { left: `${(game.food.x / BOARD_SIZE) * 100}%`, top: `${(game.food.y / BOARD_SIZE) * 100}%` }]} /> : null}
             {!game.alive && (
               <View style={styles.gameOverOverlay}>
                 <Text style={styles.gameOverTitle}>GAME OVER</Text>

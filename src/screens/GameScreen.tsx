@@ -104,7 +104,7 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
       <View style={styles.boardWrap}>
         <View style={styles.board} onTouchStart={onSwipeStart} onTouchEnd={onSwipeEnd} accessibilityLabel="Snake game board. Swipe to change direction." accessibilityRole="image">
           {game.snake.map((segment, index) => <View key={`snake-${index}`} style={[styles.cell, { left: `${(segment.x / BOARD_SIZE) * 100}%`, top: `${(segment.y / BOARD_SIZE) * 100}%`, backgroundColor: index === 0 ? palette.head : palette.body }]} />)}
-          <View style={[styles.cell, styles.food, { left: `${(game.food.x / BOARD_SIZE) * 100}%`, top: `${(game.food.y / BOARD_SIZE) * 100}%` }]} />
+          {game.food ? <View style={[styles.cell, styles.food, { left: `${(game.food.x / BOARD_SIZE) * 100}%`, top: `${(game.food.y / BOARD_SIZE) * 100}%` }]} /> : null}
           {!game.alive ? (
             <View style={styles.gameOverOverlay}>
               <Text style={styles.gameOverTitle}>GAME OVER</Text>

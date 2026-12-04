@@ -124,3 +124,9 @@
 - Verification: TypeScript passed; all 16 tests passed, including fixed tick and difficulty progression; web, Android, and iOS exports passed. Live pause/resume controls remain unverified because the browser preview renders blank.
 - Commit: `94189db` — `feat(game): add pause and difficulty progression`; push succeeded and `origin/main` was verified at the same hash. P3-03 remains BLOCKED and is not counted as verified.
 - Current task: P3-03 — BLOCKED pending runtime controls verification.
+
+## 2026-12-04 — Engine mode modifiers started
+
+- Began P3-04 to keep mode data, obstacle collisions, and score multipliers in the pure game engine, independent of React UI.
+- Added typed mode/obstacle/multiplier configuration, obstacle-aware food placement, no-food full-board handling, obstacle collision, and multiplier scoring.
+- Verification: TypeScript passed; all 20 tests passed; web, Android, and iOS exports passed; `git diff --check` passed.
