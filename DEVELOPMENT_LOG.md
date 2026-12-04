@@ -177,3 +177,5 @@
 ## 2026-12-04 — Music provider boundary audit started
 
 - Began P4-06 to test missing-asset behavior without importing the native audio module and confirm provider policy boundaries are clearly documented.
+- Extracted the track-specific missing-asset error into a pure helper and tested both missing and available sources. Added `src/music/PROVIDER_POLICY.md` to document local/original audio requirements and the disabled Spotify gameplay boundary.
+- Verification: TypeScript passed; all 33 tests passed; Expo SDK compatibility check and web/Android/iOS exports passed, including local audio/artwork bundling. P4-06 is VERIFIED before commit; commit and push records follow remote verification.

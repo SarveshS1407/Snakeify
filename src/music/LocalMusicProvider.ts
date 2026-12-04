@@ -1,7 +1,8 @@
-import { createAudioPlayer, setAudioModeAsync, type AudioPlayer, type AudioStatus } from 'expo-audio';
+import { createAudioPlayer, setAudioModeAsync, type AudioPlayer, type AudioSource, type AudioStatus } from 'expo-audio';
 import type { TrackMetadata } from './catalogue.ts';
 import type { MusicProvider, PlaybackSnapshot } from './types.ts';
 import { getAudioAsset } from './assets.ts';
+import { requireTrackAudioAsset } from './trackAssets.ts';
 
 const initialSnapshot: PlaybackSnapshot = {
   phase: 'idle',
@@ -11,13 +12,6 @@ const initialSnapshot: PlaybackSnapshot = {
   volume: 0.7,
   error: null,
 };
-
-export class MissingTrackAssetError extends Error {
-  constructor(trackId: string) {
-    super(`No local audio asset is available for track ${trackId}.`);
-    this.name = 'MissingTrackAssetError';
-  }
-}
 
 export class LocalMusicProvider implements MusicProvider {
   private player: AudioPlayer | null = null;
@@ -36,9 +30,11 @@ export class LocalMusicProvider implements MusicProvider {
   }
 
   async load(track: TrackMetadata): Promise<void> {
-    const source = getAudioAsset(track.audioAsset);
-    if (!source) {
-      const error = new MissingTrackAssetError(track.id);
+    let source: AudioSource;
+    try {
+      source = requireTrackAudioAsset(track.id, getAudioAsset(track.audioAsset));
+    } catch (cause) {
+      const error = cause instanceof Error ? cause : new Error('The local music asset is unavailable.');
       this.publish({ ...this.snapshot, phase: 'error', track, error: error.message });
       throw error;
     }

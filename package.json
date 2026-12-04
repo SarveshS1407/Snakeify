@@ -9,7 +9,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test src/game/engine.test.ts src/game/fixedTick.test.ts src/game/difficulty.test.ts src/music/catalogue.test.ts src/music/musicSystem.test.ts src/music/collectibleEvents.test.ts"
+    "test": "node --experimental-strip-types --test src/game/engine.test.ts src/game/fixedTick.test.ts src/game/difficulty.test.ts src/music/catalogue.test.ts src/music/musicSystem.test.ts src/music/collectibleEvents.test.ts src/music/trackAssets.test.ts"
   },
   "dependencies": {
     "expo": "~54.0.0",
