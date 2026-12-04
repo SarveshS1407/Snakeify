@@ -1,10 +1,10 @@
 # SNAKEIFY — DEVELOPMENT STATUS
 
-Overall Phase: Phase 5 — Theme Engine
-Current Milestone: P5-04 — Theme rendering coverage
+Overall Phase: Phase 6 — Game modes
+Current Milestone: P6-01 — Classic mode scoring and gradual difficulty
 Whole-Project Progress: 26.8% (15/56 verified tasks)
 Phase 1 Progress: 50.0% (6/12 verified tasks)
-Implementation Progress: 26.8% verified; 9 implemented tasks blocked on live runtime/asset availability
+Implementation Progress: 26.8% verified; 12 implemented tasks blocked on live runtime/asset availability
 
 Scope expanded on 2026-12-04 per the full-game master prompt. Whole-project progress is verified tasks divided by 56 tracked tasks; Phase 1 progress remains verified Phase 1 tasks divided by 12. Existing phase progress is preserved. A task is counted only after relevant checks pass; PUSHED rows require a remote commit check.
 
@@ -75,13 +75,13 @@ All new tasks begin NOT STARTED unless noted. Phase 1 rows above remain the sour
 | P5-01 | Six deterministic track-linked visual theme presets | PUSHED | Six complete semantic palettes map deterministically to catalogue theme IDs; TypeScript, 35 tests, and web/Android/iOS exports pass; remote main verified | `229a20e` |
 | P5-02 | Theme selection and gameplay visual token mapping | BLOCKED | Semantic palette drives board, snake skin, food, banner, header, controls, buttons, and ambient glow; TypeScript, 36 tests, and web/Android/iOS exports pass; live interaction remains unverified because the browser preview is blank and no device is available; implementation commit is pushed | `982fe5c` |
 | P5-03 | 700–1200 ms animated theme transitions | BLOCKED | 900 ms Reanimated color interpolation covers backdrop, ambient glow, board, food, border, and score accent; TypeScript, 37 tests, and web/Android/iOS exports pass; live transition remains unobserved because the browser preview is blank and no device is available; implementation pushed | `50e7029` |
-| P5-04 | Theme rendering across board, snake, collectible, and ambient effects | IN PROGRESS | Reviewing theme contrast and extending consistent semantic color coverage across gameplay UI | — |
+| P5-04 | Theme rendering across board, snake, collectible, and ambient effects | BLOCKED | Track palettes render through board, animated snake segments, food, collectible banner, controls, and ambient background; TypeScript, 38 tests including palette contrast targets, and web/Android/iOS exports pass; live visual observation remains unavailable because the browser preview is blank and no device is available; implementation pushed | `504931f` |
 
 ### Phase 6 — Game modes
 
 | ID | Development Task | Status | Verification | Commit |
 | --- | --- | --- | --- | --- |
-| P6-01 | Classic mode scoring and gradual difficulty | NOT STARTED | Pending | — |
+| P6-01 | Classic mode scoring and gradual difficulty | IN PROGRESS | Auditing existing score and difficulty progression implementation against Phase 6 criteria | — |
 | P6-02 | Pulse events, speed modifiers, combos, and special collectibles | NOT STARTED | Pending | — |
 | P6-03 | Overdrive speed, obstacles, multipliers, and survival rules | NOT STARTED | Pending | — |
 | P6-04 | Mode-specific UI, setup integration, and tests | NOT STARTED | Pending | — |
