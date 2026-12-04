@@ -23,3 +23,5 @@
 - Added 20 original Snakeify demo catalogue entries with search, mood filters, selectable track cards, and persisted selection. No audio preview is claimed because demo recordings and artwork files are not yet included.
 - Catalogue runtime verification is blocked by the blank local browser preview.
 - Added a deterministic fixed-tick accumulator for Classic movement and moved the game loop to animation-frame timing with a five-step catch-up cap.
+- Added Classic pause/resume controls, a resume overlay, and gradual score-based speed progression with a minimum tick duration.
+- Pause/resume runtime verification is blocked by the blank local preview.

@@ -4,13 +4,13 @@ import { AmbientBackground } from '../components/AmbientBackground';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { BOARD_SIZE, createGame, step, turn, type Direction, type GameState, type Point } from '../game/engine';
+import { getTickDurationMs } from '../game/difficulty';
 import { advanceFixedTicks } from '../game/fixedTick';
 import { useGameStore } from '../stores/gameStore';
 import { useSettingsStore } from '../stores/settingsStore';
 import { readGameStats, saveGameResult } from '../storage/stats';
 import { colors, layout, radii, spacing, typography } from '../theme/tokens';
 
-const speeds = { easy: 230, normal: 160, hard: 105 } as const;
 const skinColors = {
   'classic-green': { head: colors.primarySoft, body: colors.primary },
   'emerald-glow': { head: '#9AF4D5', body: '#24B989' },
@@ -36,7 +36,7 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
     const animate = (timestamp: number) => {
       if (previousTimestamp !== null) {
         const elapsed = timestamp - previousTimestamp;
-        const advance = advanceFixedTicks(elapsed, remainderMs, speeds[difficulty]);
+        const advance = advanceFixedTicks(elapsed, remainderMs, getTickDurationMs(difficulty, game.score));
         remainderMs = advance.remainderMs;
         if (advance.tickCount > 0) {
           setGame((current) => {
@@ -53,7 +53,7 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
     };
     frameId = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(frameId);
-  }, [difficulty, game.alive, running]);
+  }, [difficulty, game.alive, game.score, running]);
 
   useEffect(() => {
     if (game.alive || recorded.current) return;
@@ -89,7 +89,14 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
 
   return (
     <AmbientBackground style={styles.screen}>
-      <ScreenHeader title="CLASSIC MODE" onBack={() => { setRunning(false); onBack(); }} right={<Text style={styles.score}>SCORE {game.score.toString().padStart(2, '0')}</Text>} />
+      <ScreenHeader title="CLASSIC MODE" onBack={() => { setRunning(false); onBack(); }} right={(
+        <View style={styles.headerActions}>
+          <Text style={styles.score}>SCORE {game.score.toString().padStart(2, '0')}</Text>
+          {game.alive ? <Pressable accessibilityRole="button" accessibilityLabel={running ? 'Pause game' : 'Resume game'} onPress={() => setRunning((active) => !active)} style={styles.pauseButton}>
+            <Text style={styles.pauseText}>{running ? 'Ⅱ' : '▶'}</Text>
+          </Pressable> : null}
+        </View>
+      )} />
       <View style={styles.gameIntro}>
         <Text style={styles.gameTitle}>{game.alive ? 'Stay in the flow.' : 'Nice run.'}</Text>
         <Text style={styles.gameSubtitle}>{game.alive ? 'Swipe the board or use the controls.' : 'Your next high score is waiting.'}</Text>
@@ -104,6 +111,13 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
               <Text style={styles.finalScore}>FINAL SCORE {game.score.toString().padStart(2, '0')}</Text>
               <PrimaryButton title="PLAY AGAIN  →" onPress={restart} />
               <Pressable accessibilityRole="button" onPress={onFinish} style={styles.homeButton}><Text style={styles.homeButtonText}>BACK TO HOME</Text></Pressable>
+            </View>
+          ) : null}
+          {game.alive && !running ? (
+            <View style={styles.pauseOverlay}>
+              <Text style={styles.pauseTitle}>PAUSED</Text>
+              <Text style={styles.pauseSubtitle}>Take a breath. Your run is right here.</Text>
+              <PrimaryButton title="RESUME RUN  →" onPress={() => setRunning(true)} />
             </View>
           ) : null}
         </View>
@@ -127,6 +141,9 @@ function DirectionButton({ label, direction, onPress }: { label: string; directi
 const styles = StyleSheet.create({
   screen: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.lg },
   score: { color: colors.primary, fontSize: typography.micro, fontWeight: typography.weightBold, letterSpacing: 0.6 },
+  headerActions: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  pauseButton: { width: 36, height: 36, borderRadius: radii.pill, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
+  pauseText: { color: colors.primarySoft, fontSize: 14, fontWeight: typography.weightBold },
   gameIntro: { marginTop: spacing.xl, marginBottom: spacing.md },
   gameTitle: { color: colors.textPrimary, fontSize: 27, fontWeight: typography.weightBold, letterSpacing: -0.7 },
   gameSubtitle: { color: colors.textSecondary, fontSize: typography.caption, marginTop: spacing.xs },
@@ -135,6 +152,9 @@ const styles = StyleSheet.create({
   cell: { position: 'absolute', width: `${100 / BOARD_SIZE}%`, height: `${100 / BOARD_SIZE}%`, borderRadius: 4 },
   food: { backgroundColor: colors.food, borderRadius: radii.pill, borderWidth: 3, borderColor: '#FFD3BB' },
   gameOverOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(9,11,9,0.86)', alignItems: 'center', justifyContent: 'center', padding: spacing.lg, gap: spacing.sm },
+  pauseOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(9,11,9,0.86)', alignItems: 'center', justifyContent: 'center', padding: spacing.lg, gap: spacing.sm },
+  pauseTitle: { color: colors.textPrimary, fontSize: 25, fontWeight: typography.weightHeavy, letterSpacing: 1.5 },
+  pauseSubtitle: { color: colors.textSecondary, fontSize: typography.caption, textAlign: 'center', marginBottom: spacing.sm },
   gameOverTitle: { color: colors.textPrimary, fontSize: 25, fontWeight: typography.weightHeavy, letterSpacing: 1.5 },
   finalScore: { color: colors.primarySoft, fontSize: typography.caption, fontWeight: typography.weightBold, letterSpacing: 0.8, marginBottom: spacing.sm },
   homeButton: { minHeight: 42, paddingHorizontal: spacing.md, justifyContent: 'center' },

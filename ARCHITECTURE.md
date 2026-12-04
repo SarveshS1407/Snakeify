@@ -6,7 +6,7 @@ Snakeify is an Expo React Native app written in TypeScript. Expo Router owns nav
 
 ## Game engine
 
-`src/game/engine.ts` is a pure game-state module. It owns the grid size, snake segments, direction rules, food placement, score updates, and wall/self collision checks. `src/game/fixedTick.ts` converts animation-frame elapsed time into deterministic simulation ticks and caps catch-up at five steps after a delayed frame. The game screen advances the pure engine from those ticks. Engine and scheduler behavior are covered by Node's built-in test runner.
+`src/game/engine.ts` is a pure game-state module. It owns the grid size, snake segments, direction rules, food placement, score updates, and wall/self collision checks. `src/game/fixedTick.ts` converts animation-frame elapsed time into deterministic simulation ticks and caps catch-up at five steps after a delayed frame. `src/game/difficulty.ts` maps the selected difficulty and score to a bounded tick duration. The game screen owns the requestAnimationFrame lifecycle and cancels it on pause/game over/unmount. Engine, scheduler, and speed progression behavior are covered by Node's built-in test runner.
 
 ## Planned music and theme systems
 
