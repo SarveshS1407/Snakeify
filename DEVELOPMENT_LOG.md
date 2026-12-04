@@ -170,3 +170,9 @@
 ## 2026-12-04 — Collectible music integration started
 
 - Began P4-05 by reviewing the game state and screen boundaries for a collectible event that can link the current soundtrack to gameplay without putting audio playback code in the engine.
+- Moved the single Expo Audio provider into a root context so route changes do not dispose the music before gameplay. Added a typed food/music event derived from snake growth, two event tests, and a reusable track-artwork/collectible-count banner in the game HUD.
+- Verification: TypeScript passed; all 31 tests passed; web, Android, and iOS bundle exports passed. The browser preview remains blank and no device audio runtime is available, so live music persistence and HUD behavior are BLOCKED pending runtime verification.
+
+## 2026-12-04 — Music provider boundary audit started
+
+- Began P4-06 to test missing-asset behavior without importing the native audio module and confirm provider policy boundaries are clearly documented.

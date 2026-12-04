@@ -1,10 +1,10 @@
 # SNAKEIFY — DEVELOPMENT STATUS
 
 Overall Phase: Phase 4 — Music System
-Current Milestone: P4-05 — Collectible integration and shared music UI
+Current Milestone: P4-06 — Music tests and provider boundary audit
 Whole-Project Progress: 23.2% (13/56 verified tasks)
 Phase 1 Progress: 50.0% (6/12 verified tasks)
-Implementation Progress: 23.2% verified; 8 implemented tasks blocked on live runtime/asset availability
+Implementation Progress: 23.2% verified; 9 implemented tasks blocked on live runtime/asset availability
 
 Scope expanded on 2026-12-04 per the full-game master prompt. Whole-project progress is verified tasks divided by 56 tracked tasks; Phase 1 progress remains verified Phase 1 tasks divided by 12. Existing phase progress is preserved. A task is counted only after relevant checks pass; PUSHED rows require a remote commit check.
 
@@ -65,8 +65,8 @@ All new tasks begin NOT STARTED unless noted. Phase 1 rows above remain the sour
 | P4-02 | Catalogue of at least 20 fully attributed sample tracks | PUSHED | All 20 entries declare creator, original metadata provenance, and no recording included; TypeScript, 27 tests, SDK check, and web/Android/iOS exports pass; remote main verified | `1e97d8b` |
 | P4-03 | Original or properly licensed audio and artwork assets | PUSHED | 20 original WAV loops and 20 PNG covers generated; file headers/durations, TypeScript, 27 tests, Expo config, and web/Android/iOS asset exports pass; remote main verified; device playback not tested | `87c941d` |
 | P4-04 | Playback controls, transitions, interruption handling, and duplicate-playback guard | BLOCKED | Single-player controls, queue transitions, persisted volume, background-music gating, app-state pause, and stale-load cancellation implemented; TypeScript, 29 tests, and all-platform exports pass; live playback/runtime not verified because preview is blank and no device is available; implementation pushed to main | `a4525ae` |
-| P4-05 | Collectible event integration and reusable music UI components | IN PROGRESS | Reviewing game session state and UI boundaries for track-linked collectible events | — |
-| P4-06 | Music tests, missing-asset handling, and authorized-provider boundary documentation | NOT STARTED | Pending | — |
+| P4-05 | Collectible event integration and reusable music UI components | BLOCKED | Root-scoped player persists into gameplay; food growth creates typed track-linked events and a reusable artwork/count HUD; TypeScript, 31 tests, and all-platform exports pass; live UI/audio runtime still unavailable | — |
+| P4-06 | Music tests, missing-asset handling, and authorized-provider boundary documentation | IN PROGRESS | Adding isolated missing-asset tests and reviewing the provider/Spotify boundary | — |
 
 ### Phase 5 — Theme engine
 

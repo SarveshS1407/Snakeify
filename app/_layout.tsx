@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { AnimatedSplashScreen } from '../src/components/AnimatedSplashScreen';
+import { MusicPlaybackProvider } from '../src/music/MusicPlaybackProvider';
 import { readGameStats } from '../src/storage/stats';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
@@ -26,13 +27,15 @@ export default function RootLayout() {
   return (
     <View style={{ flex: 1 }}>
       <StatusBar style="light" />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#090B09' } }}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="setup" options={{ presentation: 'card' }} />
-        <Stack.Screen name="game" options={{ presentation: 'card', gestureEnabled: false }} />
-        <Stack.Screen name="music" options={{ presentation: 'card' }} />
-        <Stack.Screen name="settings" options={{ presentation: 'card' }} />
-      </Stack>
+      <MusicPlaybackProvider>
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#090B09' } }}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="setup" options={{ presentation: 'card' }} />
+          <Stack.Screen name="game" options={{ presentation: 'card', gestureEnabled: false }} />
+          <Stack.Screen name="music" options={{ presentation: 'card' }} />
+          <Stack.Screen name="settings" options={{ presentation: 'card' }} />
+        </Stack>
+      </MusicPlaybackProvider>
       {showSplash ? <AnimatedSplashScreen ready={ready} onFinished={() => setShowSplash(false)} /> : null}
     </View>
   );

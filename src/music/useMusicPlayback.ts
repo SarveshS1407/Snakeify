@@ -1,33 +1,15 @@
-import { useCallback, useEffect, useState } from 'react';
-import { AppState } from 'react-native';
+import { useCallback, useEffect } from 'react';
 import { musicCatalogue, type TrackMetadata } from './catalogue';
-import { LocalMusicProvider } from './LocalMusicProvider';
-import { MusicQueueManager } from './MusicQueueManager';
-import { PlaybackController } from './PlaybackController';
-import type { PlaybackSnapshot } from './types';
+import { useMusicPlaybackContext } from './MusicPlaybackProvider';
 import { useGameStore } from '../stores/gameStore';
 import { useSettingsStore } from '../stores/settingsStore';
 
 export function useMusicPlayback() {
-  const [controller] = useState(() => new PlaybackController(new LocalMusicProvider(), new MusicQueueManager(musicCatalogue)));
-  const [snapshot, setSnapshot] = useState<PlaybackSnapshot>(() => controller.getSnapshot());
-  const [error, setError] = useState<string | null>(null);
+  const { controller, snapshot, error, setError } = useMusicPlaybackContext();
   const backgroundMusic = useSettingsStore((state) => state.backgroundMusic);
   const musicVolume = useSettingsStore((state) => state.musicVolume);
   const selectedTrackId = useGameStore((state) => state.selectedTrackId);
   const setSelectedTrackId = useGameStore((state) => state.setSelectedTrackId);
-
-  useEffect(() => {
-    const unsubscribe = controller.subscribe(setSnapshot);
-    const appStateListener = AppState.addEventListener('change', (state) => {
-      if (state !== 'active') controller.pause();
-    });
-    return () => {
-      appStateListener.remove();
-      unsubscribe();
-      void controller.dispose().catch(() => undefined);
-    };
-  }, [controller]);
 
   useEffect(() => {
     controller.setVolume(musicVolume);

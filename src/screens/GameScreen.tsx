@@ -3,11 +3,15 @@ import { Pressable, StyleSheet, Text, View, type NativeTouchEvent } from 'react-
 import { AmbientBackground } from '../components/AmbientBackground';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { ScreenHeader } from '../components/ScreenHeader';
+import { MusicCollectibleBanner } from '../components/MusicCollectibleBanner';
 import { BOARD_SIZE, createGame, step, turn, type Direction, type GameState, type Point } from '../game/engine';
 import { getTickDurationMs } from '../game/difficulty';
 import { advanceFixedTicks } from '../game/fixedTick';
 import { useGameStore } from '../stores/gameStore';
 import { useSettingsStore } from '../stores/settingsStore';
+import { musicCatalogue } from '../music/catalogue';
+import { createMusicCollectibleEvent, type MusicCollectibleEvent } from '../music/collectibleEvents';
+import { useMusicPlayback } from '../music/useMusicPlayback';
 import { readGameStats, saveGameResult } from '../storage/stats';
 import { colors, layout, radii, spacing, typography } from '../theme/tokens';
 
@@ -20,13 +24,34 @@ const skinColors = {
 export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish: () => void }) {
   const difficulty = useGameStore((state) => state.difficulty);
   const skin = useGameStore((state) => state.skin);
+  const selectedTrackId = useGameStore((state) => state.selectedTrackId);
+  const musicPlayback = useMusicPlayback();
   const soundEnabled = useSettingsStore((state) => state.soundEffects);
   const [game, setGame] = useState<GameState>(() => createGame());
   const [running, setRunning] = useState(true);
+  const [lastCollectible, setLastCollectible] = useState<MusicCollectibleEvent | null>(null);
   const direction = useRef<Direction>('right');
   const touchStart = useRef<Point | null>(null);
   const recorded = useRef(false);
+  const previousGame = useRef(game);
   const palette = skinColors[skin];
+  const eventTrack = musicCatalogue.find((track) => track.id === lastCollectible?.trackId) ?? null;
+  const soundtrack = eventTrack
+    ?? musicPlayback.snapshot.track
+    ?? musicCatalogue.find((track) => track.id === selectedTrackId)
+    ?? null;
+
+  useEffect(() => {
+    const event = createMusicCollectibleEvent(previousGame.current, game, soundtrack?.id ?? null);
+    previousGame.current = game;
+    if (event) setLastCollectible(event);
+  }, [game, soundtrack?.id]);
+
+  useEffect(() => {
+    if (!lastCollectible) return undefined;
+    const timeout = setTimeout(() => setLastCollectible(null), 1400);
+    return () => clearTimeout(timeout);
+  }, [lastCollectible]);
 
   useEffect(() => {
     if (!running || !game.alive) return undefined;
@@ -101,6 +126,12 @@ export function GameScreen({ onBack, onFinish }: { onBack: () => void; onFinish:
         <Text style={styles.gameTitle}>{game.alive ? 'Stay in the flow.' : 'Nice run.'}</Text>
         <Text style={styles.gameSubtitle}>{game.alive ? 'Swipe the board or use the controls.' : 'Your next high score is waiting.'}</Text>
       </View>
+      {soundtrack ? <MusicCollectibleBanner
+        track={soundtrack}
+        collectionNumber={lastCollectible?.collectionNumber ?? Math.max(0, game.snake.length - 3)}
+        score={lastCollectible?.score ?? game.score}
+        playing={musicPlayback.snapshot.phase === 'playing'}
+      /> : null}
       <View style={styles.boardWrap}>
         <View style={styles.board} onTouchStart={onSwipeStart} onTouchEnd={onSwipeEnd} accessibilityLabel="Snake game board. Swipe to change direction." accessibilityRole="image">
           {game.snake.map((segment, index) => <View key={`snake-${index}`} style={[styles.cell, { left: `${(segment.x / BOARD_SIZE) * 100}%`, top: `${(segment.y / BOARD_SIZE) * 100}%`, backgroundColor: index === 0 ? palette.head : palette.body }]} />)}

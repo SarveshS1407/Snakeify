@@ -6,6 +6,7 @@
 - Added explicit creator and recording provenance to all 20 original Snakeify metadata entries.
 - Added 20 original synthesized loop recordings and matching generated PNG cover art, plus a deterministic asset-generation script.
 - Added catalogue play/pause, previous/next, seek, volume, playback progress, and app-background pause controls for local music.
+- Kept the local player alive across route changes and linked food pickups to a reusable soundtrack/collectible HUD banner.
 - Initialized the Expo and TypeScript mobile app.
 - Added the Snakeify dashboard and project setup documentation.
 - Added playable Classic mode with grid movement, food, scoring, touch controls, and collision handling.
